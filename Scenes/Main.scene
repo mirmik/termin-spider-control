@@ -1,0 +1,4882 @@
+{
+  "version": "1.0",
+  "scene": {
+    "uuid": "",
+    "fixed_timestep": 0.002,
+    "entities": [
+      {
+        "uuid": "spider-ground",
+        "name": "Static Ground",
+        "priority": 0.0,
+        "visible": true,
+        "enabled": true,
+        "pickable": true,
+        "selectable": true,
+        "layer": 0.0,
+        "flags": 0.0,
+        "pose": {
+          "position": [
+            0.0,
+            0.0,
+            -0.25
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "source_id": "spider-ground-mesh",
+            "type": "MeshComponent",
+            "data": {
+              "enabled": true,
+              "mesh_generated": false,
+              "mesh": {
+                "uuid": "00000000-0000-0000-0003-000000000001",
+                "name": "Cube",
+                "type": "uuid",
+                "kind": "tc_mesh"
+              },
+              "mesh_offset_enabled": true,
+              "mesh_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_scale": [
+                9.0,
+                9.0,
+                0.5
+              ]
+            }
+          },
+          {
+            "source_id": "spider-ground-renderer",
+            "type": "MeshRenderer",
+            "data": {
+              "enabled": true,
+              "material": {
+                "uuid": "spider-ground-material",
+                "name": "Ground",
+                "type": "uuid",
+                "kind": "tc_material"
+              },
+              "cast_shadow": false,
+              "_override_material": false,
+              "materials": []
+            }
+          },
+          {
+            "source_id": "spider-ground-collider",
+            "type": "ColliderComponent",
+            "data": {
+              "enabled": true,
+              "collider_type": "Box",
+              "convex_hull_mesh_source": "Field",
+              "box_size": [
+                9.0,
+                9.0,
+                0.5
+              ],
+              "convex_hull_mesh": {
+                "type": "none"
+              },
+              "collider_offset_enabled": false,
+              "collider_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "collider_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "uuid": "spider-robot-root",
+        "name": "Spider Body",
+        "priority": 0.0,
+        "visible": true,
+        "enabled": true,
+        "pickable": true,
+        "selectable": true,
+        "layer": 0.0,
+        "flags": 0.0,
+        "pose": {
+          "position": [
+            0.0,
+            0.0,
+            1.62
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "source_id": "spider-body-mesh",
+            "type": "MeshComponent",
+            "data": {
+              "enabled": true,
+              "mesh_generated": false,
+              "mesh": {
+                "uuid": "00000000-0000-0000-0003-000000000001",
+                "name": "Cube",
+                "type": "uuid",
+                "kind": "tc_mesh"
+              },
+              "mesh_offset_enabled": true,
+              "mesh_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_scale": [
+                1.55,
+                1.05,
+                0.4
+              ]
+            }
+          },
+          {
+            "source_id": "spider-body-renderer",
+            "type": "MeshRenderer",
+            "data": {
+              "enabled": true,
+              "material": {
+                "uuid": "spider-body-material",
+                "name": "Body",
+                "type": "uuid",
+                "kind": "tc_material"
+              },
+              "cast_shadow": true,
+              "_override_material": false,
+              "materials": []
+            }
+          },
+          {
+            "source_id": "spider-fem-articulation",
+            "type": "FEMArticulationComponent",
+            "data": {
+              "enabled": true,
+              "base_mode": 1.0
+            }
+          },
+          {
+            "source_id": "spider-body-body",
+            "type": "FEMRigidBodyComponent",
+            "data": {
+              "enabled": true,
+              "mass": 8.0,
+              "inertia_diagonal": [
+                1.2,
+                1.7,
+                2.0
+              ],
+              "linear_damping": 0.0,
+              "angular_damping": 0.0
+            }
+          },
+          {
+            "source_id": "spider-body-collider",
+            "type": "ColliderComponent",
+            "data": {
+              "enabled": true,
+              "collider_type": "Box",
+              "convex_hull_mesh_source": "Field",
+              "box_size": [
+                1.55,
+                1.05,
+                0.4
+              ],
+              "convex_hull_mesh": {
+                "type": "none"
+              },
+              "collider_offset_enabled": false,
+              "collider_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "collider_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        ],
+        "children": [
+          {
+            "uuid": "spider-front-left-hip",
+            "name": "Front Left Hip",
+            "priority": 0.0,
+            "visible": true,
+            "enabled": true,
+            "pickable": true,
+            "selectable": true,
+            "layer": 0.0,
+            "flags": 0.0,
+            "pose": {
+              "position": [
+                -0.62,
+                -0.42,
+                -0.1
+              ],
+              "rotation": [
+                -0.0,
+                -0.15643446504023087,
+                -0.0,
+                0.9876883405951378
+              ]
+            },
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "components": [
+              {
+                "source_id": "spider-front-left-hip-mesh",
+                "type": "MeshComponent",
+                "data": {
+                  "enabled": true,
+                  "mesh_generated": false,
+                  "mesh": {
+                    "uuid": "00000000-0000-0000-0003-000000000002",
+                    "name": "Sphere",
+                    "type": "uuid",
+                    "kind": "tc_mesh"
+                  },
+                  "mesh_offset_enabled": true,
+                  "mesh_offset_position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "mesh_offset_euler": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "mesh_offset_scale": [
+                    0.16,
+                    0.16,
+                    0.16
+                  ]
+                }
+              },
+              {
+                "source_id": "spider-front-left-hip-renderer",
+                "type": "MeshRenderer",
+                "data": {
+                  "enabled": true,
+                  "material": {
+                    "uuid": "spider-joint-material",
+                    "name": "Joint",
+                    "type": "uuid",
+                    "kind": "tc_material"
+                  },
+                  "cast_shadow": true,
+                  "_override_material": false,
+                  "materials": []
+                }
+              },
+              {
+                "source_id": "spider-front-left-hip-rotator",
+                "type": "RotatorComponent",
+                "data": {
+                  "enabled": true,
+                  "axis": [
+                    0.0,
+                    1.0,
+                    0.0
+                  ],
+                  "coordinate": [
+                    -18.0,
+                    -85.0,
+                    85.0
+                  ],
+                  "origin_position": [
+                    -0.62,
+                    -0.42,
+                    -0.1
+                  ],
+                  "origin_rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "coordinate_scale": "0.017453292519943295"
+                }
+              },
+              {
+                "source_id": "spider-front-left-hip-motor",
+                "type": "FEMArticulationMotorComponent",
+                "data": {
+                  "enabled": true,
+                  "commanded_effort": 0.0,
+                  "maximum_effort": 42.0
+                }
+              },
+              {
+                "source_id": "spider-front-left-hip-servo",
+                "type": "FEMJointServoComponent",
+                "data": {
+                  "enabled": true,
+                  "position_control_enabled": true,
+                  "integral_control_enabled": false,
+                  "target_coordinate": -18.0,
+                  "target_velocity": 0.0,
+                  "position_gain": 110.0,
+                  "integral_gain": 0.0,
+                  "maximum_integral_effort": 10.0,
+                  "velocity_gain": 16.0,
+                  "feed_forward_effort": 0.0
+                }
+              }
+            ],
+            "children": [
+              {
+                "uuid": "spider-front-left-upper-leg",
+                "name": "Front Left Upper Leg",
+                "priority": 0.0,
+                "visible": true,
+                "enabled": true,
+                "pickable": true,
+                "selectable": true,
+                "layer": 0.0,
+                "flags": 0.0,
+                "pose": {
+                  "position": [
+                    0.0,
+                    0.0,
+                    -0.35
+                  ],
+                  "rotation": [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                  ]
+                },
+                "scale": [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "components": [
+                  {
+                    "source_id": "spider-front-left-upper-leg-mesh",
+                    "type": "MeshComponent",
+                    "data": {
+                      "enabled": true,
+                      "mesh_generated": false,
+                      "mesh": {
+                        "uuid": "00000000-0000-0000-0003-000000000001",
+                        "name": "Cube",
+                        "type": "uuid",
+                        "kind": "tc_mesh"
+                      },
+                      "mesh_offset_enabled": true,
+                      "mesh_offset_position": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "mesh_offset_euler": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "mesh_offset_scale": [
+                        0.19,
+                        0.19,
+                        0.7
+                      ]
+                    }
+                  },
+                  {
+                    "source_id": "spider-front-left-upper-leg-renderer",
+                    "type": "MeshRenderer",
+                    "data": {
+                      "enabled": true,
+                      "material": {
+                        "uuid": "spider-leg-material",
+                        "name": "Leg",
+                        "type": "uuid",
+                        "kind": "tc_material"
+                      },
+                      "cast_shadow": true,
+                      "_override_material": false,
+                      "materials": []
+                    }
+                  },
+                  {
+                    "source_id": "spider-front-left-upper-leg-body",
+                    "type": "FEMRigidBodyComponent",
+                    "data": {
+                      "enabled": true,
+                      "mass": 0.42,
+                      "inertia_diagonal": [
+                        0.02,
+                        0.02,
+                        0.0035
+                      ],
+                      "linear_damping": 0.0,
+                      "angular_damping": 0.0
+                    }
+                  }
+                ],
+                "children": [
+                  {
+                    "uuid": "spider-front-left-knee",
+                    "name": "Front Left Knee",
+                    "priority": 0.0,
+                    "visible": true,
+                    "enabled": true,
+                    "pickable": true,
+                    "selectable": true,
+                    "layer": 0.0,
+                    "flags": 0.0,
+                    "pose": {
+                      "position": [
+                        0.0,
+                        0.0,
+                        -0.35
+                      ],
+                      "rotation": [
+                        0.0,
+                        0.3090169943749474,
+                        0.0,
+                        0.9510565162951535
+                      ]
+                    },
+                    "scale": [
+                      1.0,
+                      1.0,
+                      1.0
+                    ],
+                    "components": [
+                      {
+                        "source_id": "spider-front-left-knee-mesh",
+                        "type": "MeshComponent",
+                        "data": {
+                          "enabled": true,
+                          "mesh_generated": false,
+                          "mesh": {
+                            "uuid": "00000000-0000-0000-0003-000000000002",
+                            "name": "Sphere",
+                            "type": "uuid",
+                            "kind": "tc_mesh"
+                          },
+                          "mesh_offset_enabled": true,
+                          "mesh_offset_position": [
+                            0.0,
+                            0.0,
+                            0.0
+                          ],
+                          "mesh_offset_euler": [
+                            0.0,
+                            0.0,
+                            0.0
+                          ],
+                          "mesh_offset_scale": [
+                            0.16,
+                            0.16,
+                            0.16
+                          ]
+                        }
+                      },
+                      {
+                        "source_id": "spider-front-left-knee-renderer",
+                        "type": "MeshRenderer",
+                        "data": {
+                          "enabled": true,
+                          "material": {
+                            "uuid": "spider-joint-material",
+                            "name": "Joint",
+                            "type": "uuid",
+                            "kind": "tc_material"
+                          },
+                          "cast_shadow": true,
+                          "_override_material": false,
+                          "materials": []
+                        }
+                      },
+                      {
+                        "source_id": "spider-front-left-knee-rotator",
+                        "type": "RotatorComponent",
+                        "data": {
+                          "enabled": true,
+                          "axis": [
+                            0.0,
+                            1.0,
+                            0.0
+                          ],
+                          "coordinate": [
+                            36.0,
+                            -85.0,
+                            85.0
+                          ],
+                          "origin_position": [
+                            0.0,
+                            0.0,
+                            -0.35
+                          ],
+                          "origin_rotation": [
+                            0.0,
+                            0.0,
+                            0.0
+                          ],
+                          "coordinate_scale": "0.017453292519943295"
+                        }
+                      },
+                      {
+                        "source_id": "spider-front-left-knee-motor",
+                        "type": "FEMArticulationMotorComponent",
+                        "data": {
+                          "enabled": true,
+                          "commanded_effort": 0.0,
+                          "maximum_effort": 42.0
+                        }
+                      },
+                      {
+                        "source_id": "spider-front-left-knee-servo",
+                        "type": "FEMJointServoComponent",
+                        "data": {
+                          "enabled": true,
+                          "position_control_enabled": true,
+                          "integral_control_enabled": false,
+                          "target_coordinate": 36.0,
+                          "target_velocity": 0.0,
+                          "position_gain": 110.0,
+                          "integral_gain": 0.0,
+                          "maximum_integral_effort": 10.0,
+                          "velocity_gain": 16.0,
+                          "feed_forward_effort": 0.0
+                        }
+                      }
+                    ],
+                    "children": [
+                      {
+                        "uuid": "spider-front-left-lower-leg",
+                        "name": "Front Left Lower Leg",
+                        "priority": 0.0,
+                        "visible": true,
+                        "enabled": true,
+                        "pickable": true,
+                        "selectable": true,
+                        "layer": 0.0,
+                        "flags": 0.0,
+                        "pose": {
+                          "position": [
+                            0.0,
+                            0.0,
+                            -0.35
+                          ],
+                          "rotation": [
+                            0.0,
+                            0.0,
+                            0.0,
+                            1.0
+                          ]
+                        },
+                        "scale": [
+                          1.0,
+                          1.0,
+                          1.0
+                        ],
+                        "components": [
+                          {
+                            "source_id": "spider-front-left-lower-leg-mesh",
+                            "type": "MeshComponent",
+                            "data": {
+                              "enabled": true,
+                              "mesh_generated": false,
+                              "mesh": {
+                                "uuid": "00000000-0000-0000-0003-000000000001",
+                                "name": "Cube",
+                                "type": "uuid",
+                                "kind": "tc_mesh"
+                              },
+                              "mesh_offset_enabled": true,
+                              "mesh_offset_position": [
+                                0.0,
+                                0.0,
+                                0.0
+                              ],
+                              "mesh_offset_euler": [
+                                0.0,
+                                0.0,
+                                0.0
+                              ],
+                              "mesh_offset_scale": [
+                                0.17,
+                                0.17,
+                                0.7
+                              ]
+                            }
+                          },
+                          {
+                            "source_id": "spider-front-left-lower-leg-renderer",
+                            "type": "MeshRenderer",
+                            "data": {
+                              "enabled": true,
+                              "material": {
+                                "uuid": "spider-leg-material",
+                                "name": "Leg",
+                                "type": "uuid",
+                                "kind": "tc_material"
+                              },
+                              "cast_shadow": true,
+                              "_override_material": false,
+                              "materials": []
+                            }
+                          },
+                          {
+                            "source_id": "spider-front-left-lower-leg-body",
+                            "type": "FEMRigidBodyComponent",
+                            "data": {
+                              "enabled": true,
+                              "mass": 0.38,
+                              "inertia_diagonal": [
+                                0.018,
+                                0.018,
+                                0.003
+                              ],
+                              "linear_damping": 0.0,
+                              "angular_damping": 0.0
+                            }
+                          }
+                        ],
+                        "children": [
+                          {
+                            "uuid": "spider-front-left-foot-effector",
+                            "name": "Front Left Foot Effector",
+                            "priority": 0.0,
+                            "visible": true,
+                            "enabled": true,
+                            "pickable": true,
+                            "selectable": true,
+                            "layer": 0.0,
+                            "flags": 0.0,
+                            "pose": {
+                              "position": [
+                                0.0,
+                                0.0,
+                                -0.35
+                              ],
+                              "rotation": [
+                                0.0,
+                                0.0,
+                                0.0,
+                                1.0
+                              ]
+                            },
+                            "scale": [
+                              1.0,
+                              1.0,
+                              1.0
+                            ],
+                            "components": [
+                              {
+                                "source_id": "spider-front-left-foot-mesh",
+                                "type": "MeshComponent",
+                                "data": {
+                                  "enabled": true,
+                                  "mesh_generated": false,
+                                  "mesh": {
+                                    "uuid": "00000000-0000-0000-0003-000000000002",
+                                    "name": "Sphere",
+                                    "type": "uuid",
+                                    "kind": "tc_mesh"
+                                  },
+                                  "mesh_offset_enabled": true,
+                                  "mesh_offset_position": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                  ],
+                                  "mesh_offset_euler": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                  ],
+                                  "mesh_offset_scale": [
+                                    0.24,
+                                    0.24,
+                                    0.24
+                                  ]
+                                }
+                              },
+                              {
+                                "source_id": "spider-front-left-foot-renderer",
+                                "type": "MeshRenderer",
+                                "data": {
+                                  "enabled": true,
+                                  "material": {
+                                    "uuid": "spider-leg-material",
+                                    "name": "Leg",
+                                    "type": "uuid",
+                                    "kind": "tc_material"
+                                  },
+                                  "cast_shadow": true,
+                                  "_override_material": false,
+                                  "materials": []
+                                }
+                              },
+                              {
+                                "source_id": "spider-front-left-foot-collider",
+                                "type": "ColliderComponent",
+                                "data": {
+                                  "enabled": true,
+                                  "collider_type": "Sphere",
+                                  "convex_hull_mesh_source": "Field",
+                                  "box_size": [
+                                    0.24,
+                                    0.24,
+                                    0.24
+                                  ],
+                                  "convex_hull_mesh": {
+                                    "type": "none"
+                                  },
+                                  "collider_offset_enabled": false,
+                                  "collider_offset_position": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                  ],
+                                  "collider_offset_euler": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "uuid": "spider-front-right-hip",
+            "name": "Front Right Hip",
+            "priority": 0.0,
+            "visible": true,
+            "enabled": true,
+            "pickable": true,
+            "selectable": true,
+            "layer": 0.0,
+            "flags": 0.0,
+            "pose": {
+              "position": [
+                0.62,
+                -0.42,
+                -0.1
+              ],
+              "rotation": [
+                0.0,
+                0.15643446504023087,
+                0.0,
+                0.9876883405951378
+              ]
+            },
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "components": [
+              {
+                "source_id": "spider-front-right-hip-mesh",
+                "type": "MeshComponent",
+                "data": {
+                  "enabled": true,
+                  "mesh_generated": false,
+                  "mesh": {
+                    "uuid": "00000000-0000-0000-0003-000000000002",
+                    "name": "Sphere",
+                    "type": "uuid",
+                    "kind": "tc_mesh"
+                  },
+                  "mesh_offset_enabled": true,
+                  "mesh_offset_position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "mesh_offset_euler": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "mesh_offset_scale": [
+                    0.16,
+                    0.16,
+                    0.16
+                  ]
+                }
+              },
+              {
+                "source_id": "spider-front-right-hip-renderer",
+                "type": "MeshRenderer",
+                "data": {
+                  "enabled": true,
+                  "material": {
+                    "uuid": "spider-joint-material",
+                    "name": "Joint",
+                    "type": "uuid",
+                    "kind": "tc_material"
+                  },
+                  "cast_shadow": true,
+                  "_override_material": false,
+                  "materials": []
+                }
+              },
+              {
+                "source_id": "spider-front-right-hip-rotator",
+                "type": "RotatorComponent",
+                "data": {
+                  "enabled": true,
+                  "axis": [
+                    0.0,
+                    1.0,
+                    0.0
+                  ],
+                  "coordinate": [
+                    18.0,
+                    -85.0,
+                    85.0
+                  ],
+                  "origin_position": [
+                    0.62,
+                    -0.42,
+                    -0.1
+                  ],
+                  "origin_rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "coordinate_scale": "0.017453292519943295"
+                }
+              },
+              {
+                "source_id": "spider-front-right-hip-motor",
+                "type": "FEMArticulationMotorComponent",
+                "data": {
+                  "enabled": true,
+                  "commanded_effort": 0.0,
+                  "maximum_effort": 42.0
+                }
+              },
+              {
+                "source_id": "spider-front-right-hip-servo",
+                "type": "FEMJointServoComponent",
+                "data": {
+                  "enabled": true,
+                  "position_control_enabled": true,
+                  "integral_control_enabled": false,
+                  "target_coordinate": 18.0,
+                  "target_velocity": 0.0,
+                  "position_gain": 110.0,
+                  "integral_gain": 0.0,
+                  "maximum_integral_effort": 10.0,
+                  "velocity_gain": 16.0,
+                  "feed_forward_effort": 0.0
+                }
+              }
+            ],
+            "children": [
+              {
+                "uuid": "spider-front-right-upper-leg",
+                "name": "Front Right Upper Leg",
+                "priority": 0.0,
+                "visible": true,
+                "enabled": true,
+                "pickable": true,
+                "selectable": true,
+                "layer": 0.0,
+                "flags": 0.0,
+                "pose": {
+                  "position": [
+                    0.0,
+                    0.0,
+                    -0.35
+                  ],
+                  "rotation": [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                  ]
+                },
+                "scale": [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "components": [
+                  {
+                    "source_id": "spider-front-right-upper-leg-mesh",
+                    "type": "MeshComponent",
+                    "data": {
+                      "enabled": true,
+                      "mesh_generated": false,
+                      "mesh": {
+                        "uuid": "00000000-0000-0000-0003-000000000001",
+                        "name": "Cube",
+                        "type": "uuid",
+                        "kind": "tc_mesh"
+                      },
+                      "mesh_offset_enabled": true,
+                      "mesh_offset_position": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "mesh_offset_euler": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "mesh_offset_scale": [
+                        0.19,
+                        0.19,
+                        0.7
+                      ]
+                    }
+                  },
+                  {
+                    "source_id": "spider-front-right-upper-leg-renderer",
+                    "type": "MeshRenderer",
+                    "data": {
+                      "enabled": true,
+                      "material": {
+                        "uuid": "spider-leg-material",
+                        "name": "Leg",
+                        "type": "uuid",
+                        "kind": "tc_material"
+                      },
+                      "cast_shadow": true,
+                      "_override_material": false,
+                      "materials": []
+                    }
+                  },
+                  {
+                    "source_id": "spider-front-right-upper-leg-body",
+                    "type": "FEMRigidBodyComponent",
+                    "data": {
+                      "enabled": true,
+                      "mass": 0.42,
+                      "inertia_diagonal": [
+                        0.02,
+                        0.02,
+                        0.0035
+                      ],
+                      "linear_damping": 0.0,
+                      "angular_damping": 0.0
+                    }
+                  }
+                ],
+                "children": [
+                  {
+                    "uuid": "spider-front-right-knee",
+                    "name": "Front Right Knee",
+                    "priority": 0.0,
+                    "visible": true,
+                    "enabled": true,
+                    "pickable": true,
+                    "selectable": true,
+                    "layer": 0.0,
+                    "flags": 0.0,
+                    "pose": {
+                      "position": [
+                        0.0,
+                        0.0,
+                        -0.35
+                      ],
+                      "rotation": [
+                        -0.0,
+                        -0.3090169943749474,
+                        -0.0,
+                        0.9510565162951535
+                      ]
+                    },
+                    "scale": [
+                      1.0,
+                      1.0,
+                      1.0
+                    ],
+                    "components": [
+                      {
+                        "source_id": "spider-front-right-knee-mesh",
+                        "type": "MeshComponent",
+                        "data": {
+                          "enabled": true,
+                          "mesh_generated": false,
+                          "mesh": {
+                            "uuid": "00000000-0000-0000-0003-000000000002",
+                            "name": "Sphere",
+                            "type": "uuid",
+                            "kind": "tc_mesh"
+                          },
+                          "mesh_offset_enabled": true,
+                          "mesh_offset_position": [
+                            0.0,
+                            0.0,
+                            0.0
+                          ],
+                          "mesh_offset_euler": [
+                            0.0,
+                            0.0,
+                            0.0
+                          ],
+                          "mesh_offset_scale": [
+                            0.16,
+                            0.16,
+                            0.16
+                          ]
+                        }
+                      },
+                      {
+                        "source_id": "spider-front-right-knee-renderer",
+                        "type": "MeshRenderer",
+                        "data": {
+                          "enabled": true,
+                          "material": {
+                            "uuid": "spider-joint-material",
+                            "name": "Joint",
+                            "type": "uuid",
+                            "kind": "tc_material"
+                          },
+                          "cast_shadow": true,
+                          "_override_material": false,
+                          "materials": []
+                        }
+                      },
+                      {
+                        "source_id": "spider-front-right-knee-rotator",
+                        "type": "RotatorComponent",
+                        "data": {
+                          "enabled": true,
+                          "axis": [
+                            0.0,
+                            1.0,
+                            0.0
+                          ],
+                          "coordinate": [
+                            -36.0,
+                            -85.0,
+                            85.0
+                          ],
+                          "origin_position": [
+                            0.0,
+                            0.0,
+                            -0.35
+                          ],
+                          "origin_rotation": [
+                            0.0,
+                            0.0,
+                            0.0
+                          ],
+                          "coordinate_scale": "0.017453292519943295"
+                        }
+                      },
+                      {
+                        "source_id": "spider-front-right-knee-motor",
+                        "type": "FEMArticulationMotorComponent",
+                        "data": {
+                          "enabled": true,
+                          "commanded_effort": 0.0,
+                          "maximum_effort": 42.0
+                        }
+                      },
+                      {
+                        "source_id": "spider-front-right-knee-servo",
+                        "type": "FEMJointServoComponent",
+                        "data": {
+                          "enabled": true,
+                          "position_control_enabled": true,
+                          "integral_control_enabled": false,
+                          "target_coordinate": -36.0,
+                          "target_velocity": 0.0,
+                          "position_gain": 110.0,
+                          "integral_gain": 0.0,
+                          "maximum_integral_effort": 10.0,
+                          "velocity_gain": 16.0,
+                          "feed_forward_effort": 0.0
+                        }
+                      }
+                    ],
+                    "children": [
+                      {
+                        "uuid": "spider-front-right-lower-leg",
+                        "name": "Front Right Lower Leg",
+                        "priority": 0.0,
+                        "visible": true,
+                        "enabled": true,
+                        "pickable": true,
+                        "selectable": true,
+                        "layer": 0.0,
+                        "flags": 0.0,
+                        "pose": {
+                          "position": [
+                            0.0,
+                            0.0,
+                            -0.35
+                          ],
+                          "rotation": [
+                            0.0,
+                            0.0,
+                            0.0,
+                            1.0
+                          ]
+                        },
+                        "scale": [
+                          1.0,
+                          1.0,
+                          1.0
+                        ],
+                        "components": [
+                          {
+                            "source_id": "spider-front-right-lower-leg-mesh",
+                            "type": "MeshComponent",
+                            "data": {
+                              "enabled": true,
+                              "mesh_generated": false,
+                              "mesh": {
+                                "uuid": "00000000-0000-0000-0003-000000000001",
+                                "name": "Cube",
+                                "type": "uuid",
+                                "kind": "tc_mesh"
+                              },
+                              "mesh_offset_enabled": true,
+                              "mesh_offset_position": [
+                                0.0,
+                                0.0,
+                                0.0
+                              ],
+                              "mesh_offset_euler": [
+                                0.0,
+                                0.0,
+                                0.0
+                              ],
+                              "mesh_offset_scale": [
+                                0.17,
+                                0.17,
+                                0.7
+                              ]
+                            }
+                          },
+                          {
+                            "source_id": "spider-front-right-lower-leg-renderer",
+                            "type": "MeshRenderer",
+                            "data": {
+                              "enabled": true,
+                              "material": {
+                                "uuid": "spider-leg-material",
+                                "name": "Leg",
+                                "type": "uuid",
+                                "kind": "tc_material"
+                              },
+                              "cast_shadow": true,
+                              "_override_material": false,
+                              "materials": []
+                            }
+                          },
+                          {
+                            "source_id": "spider-front-right-lower-leg-body",
+                            "type": "FEMRigidBodyComponent",
+                            "data": {
+                              "enabled": true,
+                              "mass": 0.38,
+                              "inertia_diagonal": [
+                                0.018,
+                                0.018,
+                                0.003
+                              ],
+                              "linear_damping": 0.0,
+                              "angular_damping": 0.0
+                            }
+                          }
+                        ],
+                        "children": [
+                          {
+                            "uuid": "spider-front-right-foot-effector",
+                            "name": "Front Right Foot Effector",
+                            "priority": 0.0,
+                            "visible": true,
+                            "enabled": true,
+                            "pickable": true,
+                            "selectable": true,
+                            "layer": 0.0,
+                            "flags": 0.0,
+                            "pose": {
+                              "position": [
+                                0.0,
+                                0.0,
+                                -0.35
+                              ],
+                              "rotation": [
+                                0.0,
+                                0.0,
+                                0.0,
+                                1.0
+                              ]
+                            },
+                            "scale": [
+                              1.0,
+                              1.0,
+                              1.0
+                            ],
+                            "components": [
+                              {
+                                "source_id": "spider-front-right-foot-mesh",
+                                "type": "MeshComponent",
+                                "data": {
+                                  "enabled": true,
+                                  "mesh_generated": false,
+                                  "mesh": {
+                                    "uuid": "00000000-0000-0000-0003-000000000002",
+                                    "name": "Sphere",
+                                    "type": "uuid",
+                                    "kind": "tc_mesh"
+                                  },
+                                  "mesh_offset_enabled": true,
+                                  "mesh_offset_position": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                  ],
+                                  "mesh_offset_euler": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                  ],
+                                  "mesh_offset_scale": [
+                                    0.24,
+                                    0.24,
+                                    0.24
+                                  ]
+                                }
+                              },
+                              {
+                                "source_id": "spider-front-right-foot-renderer",
+                                "type": "MeshRenderer",
+                                "data": {
+                                  "enabled": true,
+                                  "material": {
+                                    "uuid": "spider-leg-material",
+                                    "name": "Leg",
+                                    "type": "uuid",
+                                    "kind": "tc_material"
+                                  },
+                                  "cast_shadow": true,
+                                  "_override_material": false,
+                                  "materials": []
+                                }
+                              },
+                              {
+                                "source_id": "spider-front-right-foot-collider",
+                                "type": "ColliderComponent",
+                                "data": {
+                                  "enabled": true,
+                                  "collider_type": "Sphere",
+                                  "convex_hull_mesh_source": "Field",
+                                  "box_size": [
+                                    0.24,
+                                    0.24,
+                                    0.24
+                                  ],
+                                  "convex_hull_mesh": {
+                                    "type": "none"
+                                  },
+                                  "collider_offset_enabled": false,
+                                  "collider_offset_position": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                  ],
+                                  "collider_offset_euler": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "uuid": "spider-middle-left-hip",
+            "name": "Middle Left Hip",
+            "priority": 0.0,
+            "visible": true,
+            "enabled": true,
+            "pickable": true,
+            "selectable": true,
+            "layer": 0.0,
+            "flags": 0.0,
+            "pose": {
+              "position": [
+                -0.7,
+                0.0,
+                -0.1
+              ],
+              "rotation": [
+                -0.0,
+                -0.15643446504023087,
+                -0.0,
+                0.9876883405951378
+              ]
+            },
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "components": [
+              {
+                "source_id": "spider-middle-left-hip-mesh",
+                "type": "MeshComponent",
+                "data": {
+                  "enabled": true,
+                  "mesh_generated": false,
+                  "mesh": {
+                    "uuid": "00000000-0000-0000-0003-000000000002",
+                    "name": "Sphere",
+                    "type": "uuid",
+                    "kind": "tc_mesh"
+                  },
+                  "mesh_offset_enabled": true,
+                  "mesh_offset_position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "mesh_offset_euler": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "mesh_offset_scale": [
+                    0.16,
+                    0.16,
+                    0.16
+                  ]
+                }
+              },
+              {
+                "source_id": "spider-middle-left-hip-renderer",
+                "type": "MeshRenderer",
+                "data": {
+                  "enabled": true,
+                  "material": {
+                    "uuid": "spider-joint-material",
+                    "name": "Joint",
+                    "type": "uuid",
+                    "kind": "tc_material"
+                  },
+                  "cast_shadow": true,
+                  "_override_material": false,
+                  "materials": []
+                }
+              },
+              {
+                "source_id": "spider-middle-left-hip-rotator",
+                "type": "RotatorComponent",
+                "data": {
+                  "enabled": true,
+                  "axis": [
+                    0.0,
+                    1.0,
+                    0.0
+                  ],
+                  "coordinate": [
+                    -18.0,
+                    -85.0,
+                    85.0
+                  ],
+                  "origin_position": [
+                    -0.7,
+                    0.0,
+                    -0.1
+                  ],
+                  "origin_rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "coordinate_scale": "0.017453292519943295"
+                }
+              },
+              {
+                "source_id": "spider-middle-left-hip-motor",
+                "type": "FEMArticulationMotorComponent",
+                "data": {
+                  "enabled": true,
+                  "commanded_effort": 0.0,
+                  "maximum_effort": 42.0
+                }
+              },
+              {
+                "source_id": "spider-middle-left-hip-servo",
+                "type": "FEMJointServoComponent",
+                "data": {
+                  "enabled": true,
+                  "position_control_enabled": true,
+                  "integral_control_enabled": false,
+                  "target_coordinate": -18.0,
+                  "target_velocity": 0.0,
+                  "position_gain": 110.0,
+                  "integral_gain": 0.0,
+                  "maximum_integral_effort": 10.0,
+                  "velocity_gain": 16.0,
+                  "feed_forward_effort": 0.0
+                }
+              }
+            ],
+            "children": [
+              {
+                "uuid": "spider-middle-left-upper-leg",
+                "name": "Middle Left Upper Leg",
+                "priority": 0.0,
+                "visible": true,
+                "enabled": true,
+                "pickable": true,
+                "selectable": true,
+                "layer": 0.0,
+                "flags": 0.0,
+                "pose": {
+                  "position": [
+                    0.0,
+                    0.0,
+                    -0.35
+                  ],
+                  "rotation": [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                  ]
+                },
+                "scale": [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "components": [
+                  {
+                    "source_id": "spider-middle-left-upper-leg-mesh",
+                    "type": "MeshComponent",
+                    "data": {
+                      "enabled": true,
+                      "mesh_generated": false,
+                      "mesh": {
+                        "uuid": "00000000-0000-0000-0003-000000000001",
+                        "name": "Cube",
+                        "type": "uuid",
+                        "kind": "tc_mesh"
+                      },
+                      "mesh_offset_enabled": true,
+                      "mesh_offset_position": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "mesh_offset_euler": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "mesh_offset_scale": [
+                        0.19,
+                        0.19,
+                        0.7
+                      ]
+                    }
+                  },
+                  {
+                    "source_id": "spider-middle-left-upper-leg-renderer",
+                    "type": "MeshRenderer",
+                    "data": {
+                      "enabled": true,
+                      "material": {
+                        "uuid": "spider-leg-material",
+                        "name": "Leg",
+                        "type": "uuid",
+                        "kind": "tc_material"
+                      },
+                      "cast_shadow": true,
+                      "_override_material": false,
+                      "materials": []
+                    }
+                  },
+                  {
+                    "source_id": "spider-middle-left-upper-leg-body",
+                    "type": "FEMRigidBodyComponent",
+                    "data": {
+                      "enabled": true,
+                      "mass": 0.42,
+                      "inertia_diagonal": [
+                        0.02,
+                        0.02,
+                        0.0035
+                      ],
+                      "linear_damping": 0.0,
+                      "angular_damping": 0.0
+                    }
+                  }
+                ],
+                "children": [
+                  {
+                    "uuid": "spider-middle-left-knee",
+                    "name": "Middle Left Knee",
+                    "priority": 0.0,
+                    "visible": true,
+                    "enabled": true,
+                    "pickable": true,
+                    "selectable": true,
+                    "layer": 0.0,
+                    "flags": 0.0,
+                    "pose": {
+                      "position": [
+                        0.0,
+                        0.0,
+                        -0.35
+                      ],
+                      "rotation": [
+                        0.0,
+                        0.3090169943749474,
+                        0.0,
+                        0.9510565162951535
+                      ]
+                    },
+                    "scale": [
+                      1.0,
+                      1.0,
+                      1.0
+                    ],
+                    "components": [
+                      {
+                        "source_id": "spider-middle-left-knee-mesh",
+                        "type": "MeshComponent",
+                        "data": {
+                          "enabled": true,
+                          "mesh_generated": false,
+                          "mesh": {
+                            "uuid": "00000000-0000-0000-0003-000000000002",
+                            "name": "Sphere",
+                            "type": "uuid",
+                            "kind": "tc_mesh"
+                          },
+                          "mesh_offset_enabled": true,
+                          "mesh_offset_position": [
+                            0.0,
+                            0.0,
+                            0.0
+                          ],
+                          "mesh_offset_euler": [
+                            0.0,
+                            0.0,
+                            0.0
+                          ],
+                          "mesh_offset_scale": [
+                            0.16,
+                            0.16,
+                            0.16
+                          ]
+                        }
+                      },
+                      {
+                        "source_id": "spider-middle-left-knee-renderer",
+                        "type": "MeshRenderer",
+                        "data": {
+                          "enabled": true,
+                          "material": {
+                            "uuid": "spider-joint-material",
+                            "name": "Joint",
+                            "type": "uuid",
+                            "kind": "tc_material"
+                          },
+                          "cast_shadow": true,
+                          "_override_material": false,
+                          "materials": []
+                        }
+                      },
+                      {
+                        "source_id": "spider-middle-left-knee-rotator",
+                        "type": "RotatorComponent",
+                        "data": {
+                          "enabled": true,
+                          "axis": [
+                            0.0,
+                            1.0,
+                            0.0
+                          ],
+                          "coordinate": [
+                            36.0,
+                            -85.0,
+                            85.0
+                          ],
+                          "origin_position": [
+                            0.0,
+                            0.0,
+                            -0.35
+                          ],
+                          "origin_rotation": [
+                            0.0,
+                            0.0,
+                            0.0
+                          ],
+                          "coordinate_scale": "0.017453292519943295"
+                        }
+                      },
+                      {
+                        "source_id": "spider-middle-left-knee-motor",
+                        "type": "FEMArticulationMotorComponent",
+                        "data": {
+                          "enabled": true,
+                          "commanded_effort": 0.0,
+                          "maximum_effort": 42.0
+                        }
+                      },
+                      {
+                        "source_id": "spider-middle-left-knee-servo",
+                        "type": "FEMJointServoComponent",
+                        "data": {
+                          "enabled": true,
+                          "position_control_enabled": true,
+                          "integral_control_enabled": false,
+                          "target_coordinate": 36.0,
+                          "target_velocity": 0.0,
+                          "position_gain": 110.0,
+                          "integral_gain": 0.0,
+                          "maximum_integral_effort": 10.0,
+                          "velocity_gain": 16.0,
+                          "feed_forward_effort": 0.0
+                        }
+                      }
+                    ],
+                    "children": [
+                      {
+                        "uuid": "spider-middle-left-lower-leg",
+                        "name": "Middle Left Lower Leg",
+                        "priority": 0.0,
+                        "visible": true,
+                        "enabled": true,
+                        "pickable": true,
+                        "selectable": true,
+                        "layer": 0.0,
+                        "flags": 0.0,
+                        "pose": {
+                          "position": [
+                            0.0,
+                            0.0,
+                            -0.35
+                          ],
+                          "rotation": [
+                            0.0,
+                            0.0,
+                            0.0,
+                            1.0
+                          ]
+                        },
+                        "scale": [
+                          1.0,
+                          1.0,
+                          1.0
+                        ],
+                        "components": [
+                          {
+                            "source_id": "spider-middle-left-lower-leg-mesh",
+                            "type": "MeshComponent",
+                            "data": {
+                              "enabled": true,
+                              "mesh_generated": false,
+                              "mesh": {
+                                "uuid": "00000000-0000-0000-0003-000000000001",
+                                "name": "Cube",
+                                "type": "uuid",
+                                "kind": "tc_mesh"
+                              },
+                              "mesh_offset_enabled": true,
+                              "mesh_offset_position": [
+                                0.0,
+                                0.0,
+                                0.0
+                              ],
+                              "mesh_offset_euler": [
+                                0.0,
+                                0.0,
+                                0.0
+                              ],
+                              "mesh_offset_scale": [
+                                0.17,
+                                0.17,
+                                0.7
+                              ]
+                            }
+                          },
+                          {
+                            "source_id": "spider-middle-left-lower-leg-renderer",
+                            "type": "MeshRenderer",
+                            "data": {
+                              "enabled": true,
+                              "material": {
+                                "uuid": "spider-leg-material",
+                                "name": "Leg",
+                                "type": "uuid",
+                                "kind": "tc_material"
+                              },
+                              "cast_shadow": true,
+                              "_override_material": false,
+                              "materials": []
+                            }
+                          },
+                          {
+                            "source_id": "spider-middle-left-lower-leg-body",
+                            "type": "FEMRigidBodyComponent",
+                            "data": {
+                              "enabled": true,
+                              "mass": 0.38,
+                              "inertia_diagonal": [
+                                0.018,
+                                0.018,
+                                0.003
+                              ],
+                              "linear_damping": 0.0,
+                              "angular_damping": 0.0
+                            }
+                          }
+                        ],
+                        "children": [
+                          {
+                            "uuid": "spider-middle-left-foot-effector",
+                            "name": "Middle Left Foot Effector",
+                            "priority": 0.0,
+                            "visible": true,
+                            "enabled": true,
+                            "pickable": true,
+                            "selectable": true,
+                            "layer": 0.0,
+                            "flags": 0.0,
+                            "pose": {
+                              "position": [
+                                0.0,
+                                0.0,
+                                -0.35
+                              ],
+                              "rotation": [
+                                0.0,
+                                0.0,
+                                0.0,
+                                1.0
+                              ]
+                            },
+                            "scale": [
+                              1.0,
+                              1.0,
+                              1.0
+                            ],
+                            "components": [
+                              {
+                                "source_id": "spider-middle-left-foot-mesh",
+                                "type": "MeshComponent",
+                                "data": {
+                                  "enabled": true,
+                                  "mesh_generated": false,
+                                  "mesh": {
+                                    "uuid": "00000000-0000-0000-0003-000000000002",
+                                    "name": "Sphere",
+                                    "type": "uuid",
+                                    "kind": "tc_mesh"
+                                  },
+                                  "mesh_offset_enabled": true,
+                                  "mesh_offset_position": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                  ],
+                                  "mesh_offset_euler": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                  ],
+                                  "mesh_offset_scale": [
+                                    0.24,
+                                    0.24,
+                                    0.24
+                                  ]
+                                }
+                              },
+                              {
+                                "source_id": "spider-middle-left-foot-renderer",
+                                "type": "MeshRenderer",
+                                "data": {
+                                  "enabled": true,
+                                  "material": {
+                                    "uuid": "spider-leg-material",
+                                    "name": "Leg",
+                                    "type": "uuid",
+                                    "kind": "tc_material"
+                                  },
+                                  "cast_shadow": true,
+                                  "_override_material": false,
+                                  "materials": []
+                                }
+                              },
+                              {
+                                "source_id": "spider-middle-left-foot-collider",
+                                "type": "ColliderComponent",
+                                "data": {
+                                  "enabled": true,
+                                  "collider_type": "Sphere",
+                                  "convex_hull_mesh_source": "Field",
+                                  "box_size": [
+                                    0.24,
+                                    0.24,
+                                    0.24
+                                  ],
+                                  "convex_hull_mesh": {
+                                    "type": "none"
+                                  },
+                                  "collider_offset_enabled": false,
+                                  "collider_offset_position": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                  ],
+                                  "collider_offset_euler": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "uuid": "spider-middle-right-hip",
+            "name": "Middle Right Hip",
+            "priority": 0.0,
+            "visible": true,
+            "enabled": true,
+            "pickable": true,
+            "selectable": true,
+            "layer": 0.0,
+            "flags": 0.0,
+            "pose": {
+              "position": [
+                0.7,
+                0.0,
+                -0.1
+              ],
+              "rotation": [
+                0.0,
+                0.15643446504023087,
+                0.0,
+                0.9876883405951378
+              ]
+            },
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "components": [
+              {
+                "source_id": "spider-middle-right-hip-mesh",
+                "type": "MeshComponent",
+                "data": {
+                  "enabled": true,
+                  "mesh_generated": false,
+                  "mesh": {
+                    "uuid": "00000000-0000-0000-0003-000000000002",
+                    "name": "Sphere",
+                    "type": "uuid",
+                    "kind": "tc_mesh"
+                  },
+                  "mesh_offset_enabled": true,
+                  "mesh_offset_position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "mesh_offset_euler": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "mesh_offset_scale": [
+                    0.16,
+                    0.16,
+                    0.16
+                  ]
+                }
+              },
+              {
+                "source_id": "spider-middle-right-hip-renderer",
+                "type": "MeshRenderer",
+                "data": {
+                  "enabled": true,
+                  "material": {
+                    "uuid": "spider-joint-material",
+                    "name": "Joint",
+                    "type": "uuid",
+                    "kind": "tc_material"
+                  },
+                  "cast_shadow": true,
+                  "_override_material": false,
+                  "materials": []
+                }
+              },
+              {
+                "source_id": "spider-middle-right-hip-rotator",
+                "type": "RotatorComponent",
+                "data": {
+                  "enabled": true,
+                  "axis": [
+                    0.0,
+                    1.0,
+                    0.0
+                  ],
+                  "coordinate": [
+                    18.0,
+                    -85.0,
+                    85.0
+                  ],
+                  "origin_position": [
+                    0.7,
+                    0.0,
+                    -0.1
+                  ],
+                  "origin_rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "coordinate_scale": "0.017453292519943295"
+                }
+              },
+              {
+                "source_id": "spider-middle-right-hip-motor",
+                "type": "FEMArticulationMotorComponent",
+                "data": {
+                  "enabled": true,
+                  "commanded_effort": 0.0,
+                  "maximum_effort": 42.0
+                }
+              },
+              {
+                "source_id": "spider-middle-right-hip-servo",
+                "type": "FEMJointServoComponent",
+                "data": {
+                  "enabled": true,
+                  "position_control_enabled": true,
+                  "integral_control_enabled": false,
+                  "target_coordinate": 18.0,
+                  "target_velocity": 0.0,
+                  "position_gain": 110.0,
+                  "integral_gain": 0.0,
+                  "maximum_integral_effort": 10.0,
+                  "velocity_gain": 16.0,
+                  "feed_forward_effort": 0.0
+                }
+              }
+            ],
+            "children": [
+              {
+                "uuid": "spider-middle-right-upper-leg",
+                "name": "Middle Right Upper Leg",
+                "priority": 0.0,
+                "visible": true,
+                "enabled": true,
+                "pickable": true,
+                "selectable": true,
+                "layer": 0.0,
+                "flags": 0.0,
+                "pose": {
+                  "position": [
+                    0.0,
+                    0.0,
+                    -0.35
+                  ],
+                  "rotation": [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                  ]
+                },
+                "scale": [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "components": [
+                  {
+                    "source_id": "spider-middle-right-upper-leg-mesh",
+                    "type": "MeshComponent",
+                    "data": {
+                      "enabled": true,
+                      "mesh_generated": false,
+                      "mesh": {
+                        "uuid": "00000000-0000-0000-0003-000000000001",
+                        "name": "Cube",
+                        "type": "uuid",
+                        "kind": "tc_mesh"
+                      },
+                      "mesh_offset_enabled": true,
+                      "mesh_offset_position": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "mesh_offset_euler": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "mesh_offset_scale": [
+                        0.19,
+                        0.19,
+                        0.7
+                      ]
+                    }
+                  },
+                  {
+                    "source_id": "spider-middle-right-upper-leg-renderer",
+                    "type": "MeshRenderer",
+                    "data": {
+                      "enabled": true,
+                      "material": {
+                        "uuid": "spider-leg-material",
+                        "name": "Leg",
+                        "type": "uuid",
+                        "kind": "tc_material"
+                      },
+                      "cast_shadow": true,
+                      "_override_material": false,
+                      "materials": []
+                    }
+                  },
+                  {
+                    "source_id": "spider-middle-right-upper-leg-body",
+                    "type": "FEMRigidBodyComponent",
+                    "data": {
+                      "enabled": true,
+                      "mass": 0.42,
+                      "inertia_diagonal": [
+                        0.02,
+                        0.02,
+                        0.0035
+                      ],
+                      "linear_damping": 0.0,
+                      "angular_damping": 0.0
+                    }
+                  }
+                ],
+                "children": [
+                  {
+                    "uuid": "spider-middle-right-knee",
+                    "name": "Middle Right Knee",
+                    "priority": 0.0,
+                    "visible": true,
+                    "enabled": true,
+                    "pickable": true,
+                    "selectable": true,
+                    "layer": 0.0,
+                    "flags": 0.0,
+                    "pose": {
+                      "position": [
+                        0.0,
+                        0.0,
+                        -0.35
+                      ],
+                      "rotation": [
+                        -0.0,
+                        -0.3090169943749474,
+                        -0.0,
+                        0.9510565162951535
+                      ]
+                    },
+                    "scale": [
+                      1.0,
+                      1.0,
+                      1.0
+                    ],
+                    "components": [
+                      {
+                        "source_id": "spider-middle-right-knee-mesh",
+                        "type": "MeshComponent",
+                        "data": {
+                          "enabled": true,
+                          "mesh_generated": false,
+                          "mesh": {
+                            "uuid": "00000000-0000-0000-0003-000000000002",
+                            "name": "Sphere",
+                            "type": "uuid",
+                            "kind": "tc_mesh"
+                          },
+                          "mesh_offset_enabled": true,
+                          "mesh_offset_position": [
+                            0.0,
+                            0.0,
+                            0.0
+                          ],
+                          "mesh_offset_euler": [
+                            0.0,
+                            0.0,
+                            0.0
+                          ],
+                          "mesh_offset_scale": [
+                            0.16,
+                            0.16,
+                            0.16
+                          ]
+                        }
+                      },
+                      {
+                        "source_id": "spider-middle-right-knee-renderer",
+                        "type": "MeshRenderer",
+                        "data": {
+                          "enabled": true,
+                          "material": {
+                            "uuid": "spider-joint-material",
+                            "name": "Joint",
+                            "type": "uuid",
+                            "kind": "tc_material"
+                          },
+                          "cast_shadow": true,
+                          "_override_material": false,
+                          "materials": []
+                        }
+                      },
+                      {
+                        "source_id": "spider-middle-right-knee-rotator",
+                        "type": "RotatorComponent",
+                        "data": {
+                          "enabled": true,
+                          "axis": [
+                            0.0,
+                            1.0,
+                            0.0
+                          ],
+                          "coordinate": [
+                            -36.0,
+                            -85.0,
+                            85.0
+                          ],
+                          "origin_position": [
+                            0.0,
+                            0.0,
+                            -0.35
+                          ],
+                          "origin_rotation": [
+                            0.0,
+                            0.0,
+                            0.0
+                          ],
+                          "coordinate_scale": "0.017453292519943295"
+                        }
+                      },
+                      {
+                        "source_id": "spider-middle-right-knee-motor",
+                        "type": "FEMArticulationMotorComponent",
+                        "data": {
+                          "enabled": true,
+                          "commanded_effort": 0.0,
+                          "maximum_effort": 42.0
+                        }
+                      },
+                      {
+                        "source_id": "spider-middle-right-knee-servo",
+                        "type": "FEMJointServoComponent",
+                        "data": {
+                          "enabled": true,
+                          "position_control_enabled": true,
+                          "integral_control_enabled": false,
+                          "target_coordinate": -36.0,
+                          "target_velocity": 0.0,
+                          "position_gain": 110.0,
+                          "integral_gain": 0.0,
+                          "maximum_integral_effort": 10.0,
+                          "velocity_gain": 16.0,
+                          "feed_forward_effort": 0.0
+                        }
+                      }
+                    ],
+                    "children": [
+                      {
+                        "uuid": "spider-middle-right-lower-leg",
+                        "name": "Middle Right Lower Leg",
+                        "priority": 0.0,
+                        "visible": true,
+                        "enabled": true,
+                        "pickable": true,
+                        "selectable": true,
+                        "layer": 0.0,
+                        "flags": 0.0,
+                        "pose": {
+                          "position": [
+                            0.0,
+                            0.0,
+                            -0.35
+                          ],
+                          "rotation": [
+                            0.0,
+                            0.0,
+                            0.0,
+                            1.0
+                          ]
+                        },
+                        "scale": [
+                          1.0,
+                          1.0,
+                          1.0
+                        ],
+                        "components": [
+                          {
+                            "source_id": "spider-middle-right-lower-leg-mesh",
+                            "type": "MeshComponent",
+                            "data": {
+                              "enabled": true,
+                              "mesh_generated": false,
+                              "mesh": {
+                                "uuid": "00000000-0000-0000-0003-000000000001",
+                                "name": "Cube",
+                                "type": "uuid",
+                                "kind": "tc_mesh"
+                              },
+                              "mesh_offset_enabled": true,
+                              "mesh_offset_position": [
+                                0.0,
+                                0.0,
+                                0.0
+                              ],
+                              "mesh_offset_euler": [
+                                0.0,
+                                0.0,
+                                0.0
+                              ],
+                              "mesh_offset_scale": [
+                                0.17,
+                                0.17,
+                                0.7
+                              ]
+                            }
+                          },
+                          {
+                            "source_id": "spider-middle-right-lower-leg-renderer",
+                            "type": "MeshRenderer",
+                            "data": {
+                              "enabled": true,
+                              "material": {
+                                "uuid": "spider-leg-material",
+                                "name": "Leg",
+                                "type": "uuid",
+                                "kind": "tc_material"
+                              },
+                              "cast_shadow": true,
+                              "_override_material": false,
+                              "materials": []
+                            }
+                          },
+                          {
+                            "source_id": "spider-middle-right-lower-leg-body",
+                            "type": "FEMRigidBodyComponent",
+                            "data": {
+                              "enabled": true,
+                              "mass": 0.38,
+                              "inertia_diagonal": [
+                                0.018,
+                                0.018,
+                                0.003
+                              ],
+                              "linear_damping": 0.0,
+                              "angular_damping": 0.0
+                            }
+                          }
+                        ],
+                        "children": [
+                          {
+                            "uuid": "spider-middle-right-foot-effector",
+                            "name": "Middle Right Foot Effector",
+                            "priority": 0.0,
+                            "visible": true,
+                            "enabled": true,
+                            "pickable": true,
+                            "selectable": true,
+                            "layer": 0.0,
+                            "flags": 0.0,
+                            "pose": {
+                              "position": [
+                                0.0,
+                                0.0,
+                                -0.35
+                              ],
+                              "rotation": [
+                                0.0,
+                                0.0,
+                                0.0,
+                                1.0
+                              ]
+                            },
+                            "scale": [
+                              1.0,
+                              1.0,
+                              1.0
+                            ],
+                            "components": [
+                              {
+                                "source_id": "spider-middle-right-foot-mesh",
+                                "type": "MeshComponent",
+                                "data": {
+                                  "enabled": true,
+                                  "mesh_generated": false,
+                                  "mesh": {
+                                    "uuid": "00000000-0000-0000-0003-000000000002",
+                                    "name": "Sphere",
+                                    "type": "uuid",
+                                    "kind": "tc_mesh"
+                                  },
+                                  "mesh_offset_enabled": true,
+                                  "mesh_offset_position": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                  ],
+                                  "mesh_offset_euler": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                  ],
+                                  "mesh_offset_scale": [
+                                    0.24,
+                                    0.24,
+                                    0.24
+                                  ]
+                                }
+                              },
+                              {
+                                "source_id": "spider-middle-right-foot-renderer",
+                                "type": "MeshRenderer",
+                                "data": {
+                                  "enabled": true,
+                                  "material": {
+                                    "uuid": "spider-leg-material",
+                                    "name": "Leg",
+                                    "type": "uuid",
+                                    "kind": "tc_material"
+                                  },
+                                  "cast_shadow": true,
+                                  "_override_material": false,
+                                  "materials": []
+                                }
+                              },
+                              {
+                                "source_id": "spider-middle-right-foot-collider",
+                                "type": "ColliderComponent",
+                                "data": {
+                                  "enabled": true,
+                                  "collider_type": "Sphere",
+                                  "convex_hull_mesh_source": "Field",
+                                  "box_size": [
+                                    0.24,
+                                    0.24,
+                                    0.24
+                                  ],
+                                  "convex_hull_mesh": {
+                                    "type": "none"
+                                  },
+                                  "collider_offset_enabled": false,
+                                  "collider_offset_position": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                  ],
+                                  "collider_offset_euler": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "uuid": "spider-rear-left-hip",
+            "name": "Rear Left Hip",
+            "priority": 0.0,
+            "visible": true,
+            "enabled": true,
+            "pickable": true,
+            "selectable": true,
+            "layer": 0.0,
+            "flags": 0.0,
+            "pose": {
+              "position": [
+                -0.62,
+                0.42,
+                -0.1
+              ],
+              "rotation": [
+                -0.0,
+                -0.15643446504023087,
+                -0.0,
+                0.9876883405951378
+              ]
+            },
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "components": [
+              {
+                "source_id": "spider-rear-left-hip-mesh",
+                "type": "MeshComponent",
+                "data": {
+                  "enabled": true,
+                  "mesh_generated": false,
+                  "mesh": {
+                    "uuid": "00000000-0000-0000-0003-000000000002",
+                    "name": "Sphere",
+                    "type": "uuid",
+                    "kind": "tc_mesh"
+                  },
+                  "mesh_offset_enabled": true,
+                  "mesh_offset_position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "mesh_offset_euler": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "mesh_offset_scale": [
+                    0.16,
+                    0.16,
+                    0.16
+                  ]
+                }
+              },
+              {
+                "source_id": "spider-rear-left-hip-renderer",
+                "type": "MeshRenderer",
+                "data": {
+                  "enabled": true,
+                  "material": {
+                    "uuid": "spider-joint-material",
+                    "name": "Joint",
+                    "type": "uuid",
+                    "kind": "tc_material"
+                  },
+                  "cast_shadow": true,
+                  "_override_material": false,
+                  "materials": []
+                }
+              },
+              {
+                "source_id": "spider-rear-left-hip-rotator",
+                "type": "RotatorComponent",
+                "data": {
+                  "enabled": true,
+                  "axis": [
+                    0.0,
+                    1.0,
+                    0.0
+                  ],
+                  "coordinate": [
+                    -18.0,
+                    -85.0,
+                    85.0
+                  ],
+                  "origin_position": [
+                    -0.62,
+                    0.42,
+                    -0.1
+                  ],
+                  "origin_rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "coordinate_scale": "0.017453292519943295"
+                }
+              },
+              {
+                "source_id": "spider-rear-left-hip-motor",
+                "type": "FEMArticulationMotorComponent",
+                "data": {
+                  "enabled": true,
+                  "commanded_effort": 0.0,
+                  "maximum_effort": 42.0
+                }
+              },
+              {
+                "source_id": "spider-rear-left-hip-servo",
+                "type": "FEMJointServoComponent",
+                "data": {
+                  "enabled": true,
+                  "position_control_enabled": true,
+                  "integral_control_enabled": false,
+                  "target_coordinate": -18.0,
+                  "target_velocity": 0.0,
+                  "position_gain": 110.0,
+                  "integral_gain": 0.0,
+                  "maximum_integral_effort": 10.0,
+                  "velocity_gain": 16.0,
+                  "feed_forward_effort": 0.0
+                }
+              }
+            ],
+            "children": [
+              {
+                "uuid": "spider-rear-left-upper-leg",
+                "name": "Rear Left Upper Leg",
+                "priority": 0.0,
+                "visible": true,
+                "enabled": true,
+                "pickable": true,
+                "selectable": true,
+                "layer": 0.0,
+                "flags": 0.0,
+                "pose": {
+                  "position": [
+                    0.0,
+                    0.0,
+                    -0.35
+                  ],
+                  "rotation": [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                  ]
+                },
+                "scale": [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "components": [
+                  {
+                    "source_id": "spider-rear-left-upper-leg-mesh",
+                    "type": "MeshComponent",
+                    "data": {
+                      "enabled": true,
+                      "mesh_generated": false,
+                      "mesh": {
+                        "uuid": "00000000-0000-0000-0003-000000000001",
+                        "name": "Cube",
+                        "type": "uuid",
+                        "kind": "tc_mesh"
+                      },
+                      "mesh_offset_enabled": true,
+                      "mesh_offset_position": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "mesh_offset_euler": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "mesh_offset_scale": [
+                        0.19,
+                        0.19,
+                        0.7
+                      ]
+                    }
+                  },
+                  {
+                    "source_id": "spider-rear-left-upper-leg-renderer",
+                    "type": "MeshRenderer",
+                    "data": {
+                      "enabled": true,
+                      "material": {
+                        "uuid": "spider-leg-material",
+                        "name": "Leg",
+                        "type": "uuid",
+                        "kind": "tc_material"
+                      },
+                      "cast_shadow": true,
+                      "_override_material": false,
+                      "materials": []
+                    }
+                  },
+                  {
+                    "source_id": "spider-rear-left-upper-leg-body",
+                    "type": "FEMRigidBodyComponent",
+                    "data": {
+                      "enabled": true,
+                      "mass": 0.42,
+                      "inertia_diagonal": [
+                        0.02,
+                        0.02,
+                        0.0035
+                      ],
+                      "linear_damping": 0.0,
+                      "angular_damping": 0.0
+                    }
+                  }
+                ],
+                "children": [
+                  {
+                    "uuid": "spider-rear-left-knee",
+                    "name": "Rear Left Knee",
+                    "priority": 0.0,
+                    "visible": true,
+                    "enabled": true,
+                    "pickable": true,
+                    "selectable": true,
+                    "layer": 0.0,
+                    "flags": 0.0,
+                    "pose": {
+                      "position": [
+                        0.0,
+                        0.0,
+                        -0.35
+                      ],
+                      "rotation": [
+                        0.0,
+                        0.3090169943749474,
+                        0.0,
+                        0.9510565162951535
+                      ]
+                    },
+                    "scale": [
+                      1.0,
+                      1.0,
+                      1.0
+                    ],
+                    "components": [
+                      {
+                        "source_id": "spider-rear-left-knee-mesh",
+                        "type": "MeshComponent",
+                        "data": {
+                          "enabled": true,
+                          "mesh_generated": false,
+                          "mesh": {
+                            "uuid": "00000000-0000-0000-0003-000000000002",
+                            "name": "Sphere",
+                            "type": "uuid",
+                            "kind": "tc_mesh"
+                          },
+                          "mesh_offset_enabled": true,
+                          "mesh_offset_position": [
+                            0.0,
+                            0.0,
+                            0.0
+                          ],
+                          "mesh_offset_euler": [
+                            0.0,
+                            0.0,
+                            0.0
+                          ],
+                          "mesh_offset_scale": [
+                            0.16,
+                            0.16,
+                            0.16
+                          ]
+                        }
+                      },
+                      {
+                        "source_id": "spider-rear-left-knee-renderer",
+                        "type": "MeshRenderer",
+                        "data": {
+                          "enabled": true,
+                          "material": {
+                            "uuid": "spider-joint-material",
+                            "name": "Joint",
+                            "type": "uuid",
+                            "kind": "tc_material"
+                          },
+                          "cast_shadow": true,
+                          "_override_material": false,
+                          "materials": []
+                        }
+                      },
+                      {
+                        "source_id": "spider-rear-left-knee-rotator",
+                        "type": "RotatorComponent",
+                        "data": {
+                          "enabled": true,
+                          "axis": [
+                            0.0,
+                            1.0,
+                            0.0
+                          ],
+                          "coordinate": [
+                            36.0,
+                            -85.0,
+                            85.0
+                          ],
+                          "origin_position": [
+                            0.0,
+                            0.0,
+                            -0.35
+                          ],
+                          "origin_rotation": [
+                            0.0,
+                            0.0,
+                            0.0
+                          ],
+                          "coordinate_scale": "0.017453292519943295"
+                        }
+                      },
+                      {
+                        "source_id": "spider-rear-left-knee-motor",
+                        "type": "FEMArticulationMotorComponent",
+                        "data": {
+                          "enabled": true,
+                          "commanded_effort": 0.0,
+                          "maximum_effort": 42.0
+                        }
+                      },
+                      {
+                        "source_id": "spider-rear-left-knee-servo",
+                        "type": "FEMJointServoComponent",
+                        "data": {
+                          "enabled": true,
+                          "position_control_enabled": true,
+                          "integral_control_enabled": false,
+                          "target_coordinate": 36.0,
+                          "target_velocity": 0.0,
+                          "position_gain": 110.0,
+                          "integral_gain": 0.0,
+                          "maximum_integral_effort": 10.0,
+                          "velocity_gain": 16.0,
+                          "feed_forward_effort": 0.0
+                        }
+                      }
+                    ],
+                    "children": [
+                      {
+                        "uuid": "spider-rear-left-lower-leg",
+                        "name": "Rear Left Lower Leg",
+                        "priority": 0.0,
+                        "visible": true,
+                        "enabled": true,
+                        "pickable": true,
+                        "selectable": true,
+                        "layer": 0.0,
+                        "flags": 0.0,
+                        "pose": {
+                          "position": [
+                            0.0,
+                            0.0,
+                            -0.35
+                          ],
+                          "rotation": [
+                            0.0,
+                            0.0,
+                            0.0,
+                            1.0
+                          ]
+                        },
+                        "scale": [
+                          1.0,
+                          1.0,
+                          1.0
+                        ],
+                        "components": [
+                          {
+                            "source_id": "spider-rear-left-lower-leg-mesh",
+                            "type": "MeshComponent",
+                            "data": {
+                              "enabled": true,
+                              "mesh_generated": false,
+                              "mesh": {
+                                "uuid": "00000000-0000-0000-0003-000000000001",
+                                "name": "Cube",
+                                "type": "uuid",
+                                "kind": "tc_mesh"
+                              },
+                              "mesh_offset_enabled": true,
+                              "mesh_offset_position": [
+                                0.0,
+                                0.0,
+                                0.0
+                              ],
+                              "mesh_offset_euler": [
+                                0.0,
+                                0.0,
+                                0.0
+                              ],
+                              "mesh_offset_scale": [
+                                0.17,
+                                0.17,
+                                0.7
+                              ]
+                            }
+                          },
+                          {
+                            "source_id": "spider-rear-left-lower-leg-renderer",
+                            "type": "MeshRenderer",
+                            "data": {
+                              "enabled": true,
+                              "material": {
+                                "uuid": "spider-leg-material",
+                                "name": "Leg",
+                                "type": "uuid",
+                                "kind": "tc_material"
+                              },
+                              "cast_shadow": true,
+                              "_override_material": false,
+                              "materials": []
+                            }
+                          },
+                          {
+                            "source_id": "spider-rear-left-lower-leg-body",
+                            "type": "FEMRigidBodyComponent",
+                            "data": {
+                              "enabled": true,
+                              "mass": 0.38,
+                              "inertia_diagonal": [
+                                0.018,
+                                0.018,
+                                0.003
+                              ],
+                              "linear_damping": 0.0,
+                              "angular_damping": 0.0
+                            }
+                          }
+                        ],
+                        "children": [
+                          {
+                            "uuid": "spider-rear-left-foot-effector",
+                            "name": "Rear Left Foot Effector",
+                            "priority": 0.0,
+                            "visible": true,
+                            "enabled": true,
+                            "pickable": true,
+                            "selectable": true,
+                            "layer": 0.0,
+                            "flags": 0.0,
+                            "pose": {
+                              "position": [
+                                0.0,
+                                0.0,
+                                -0.35
+                              ],
+                              "rotation": [
+                                0.0,
+                                0.0,
+                                0.0,
+                                1.0
+                              ]
+                            },
+                            "scale": [
+                              1.0,
+                              1.0,
+                              1.0
+                            ],
+                            "components": [
+                              {
+                                "source_id": "spider-rear-left-foot-mesh",
+                                "type": "MeshComponent",
+                                "data": {
+                                  "enabled": true,
+                                  "mesh_generated": false,
+                                  "mesh": {
+                                    "uuid": "00000000-0000-0000-0003-000000000002",
+                                    "name": "Sphere",
+                                    "type": "uuid",
+                                    "kind": "tc_mesh"
+                                  },
+                                  "mesh_offset_enabled": true,
+                                  "mesh_offset_position": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                  ],
+                                  "mesh_offset_euler": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                  ],
+                                  "mesh_offset_scale": [
+                                    0.24,
+                                    0.24,
+                                    0.24
+                                  ]
+                                }
+                              },
+                              {
+                                "source_id": "spider-rear-left-foot-renderer",
+                                "type": "MeshRenderer",
+                                "data": {
+                                  "enabled": true,
+                                  "material": {
+                                    "uuid": "spider-leg-material",
+                                    "name": "Leg",
+                                    "type": "uuid",
+                                    "kind": "tc_material"
+                                  },
+                                  "cast_shadow": true,
+                                  "_override_material": false,
+                                  "materials": []
+                                }
+                              },
+                              {
+                                "source_id": "spider-rear-left-foot-collider",
+                                "type": "ColliderComponent",
+                                "data": {
+                                  "enabled": true,
+                                  "collider_type": "Sphere",
+                                  "convex_hull_mesh_source": "Field",
+                                  "box_size": [
+                                    0.24,
+                                    0.24,
+                                    0.24
+                                  ],
+                                  "convex_hull_mesh": {
+                                    "type": "none"
+                                  },
+                                  "collider_offset_enabled": false,
+                                  "collider_offset_position": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                  ],
+                                  "collider_offset_euler": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "uuid": "spider-rear-right-hip",
+            "name": "Rear Right Hip",
+            "priority": 0.0,
+            "visible": true,
+            "enabled": true,
+            "pickable": true,
+            "selectable": true,
+            "layer": 0.0,
+            "flags": 0.0,
+            "pose": {
+              "position": [
+                0.62,
+                0.42,
+                -0.1
+              ],
+              "rotation": [
+                0.0,
+                0.15643446504023087,
+                0.0,
+                0.9876883405951378
+              ]
+            },
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "components": [
+              {
+                "source_id": "spider-rear-right-hip-mesh",
+                "type": "MeshComponent",
+                "data": {
+                  "enabled": true,
+                  "mesh_generated": false,
+                  "mesh": {
+                    "uuid": "00000000-0000-0000-0003-000000000002",
+                    "name": "Sphere",
+                    "type": "uuid",
+                    "kind": "tc_mesh"
+                  },
+                  "mesh_offset_enabled": true,
+                  "mesh_offset_position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "mesh_offset_euler": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "mesh_offset_scale": [
+                    0.16,
+                    0.16,
+                    0.16
+                  ]
+                }
+              },
+              {
+                "source_id": "spider-rear-right-hip-renderer",
+                "type": "MeshRenderer",
+                "data": {
+                  "enabled": true,
+                  "material": {
+                    "uuid": "spider-joint-material",
+                    "name": "Joint",
+                    "type": "uuid",
+                    "kind": "tc_material"
+                  },
+                  "cast_shadow": true,
+                  "_override_material": false,
+                  "materials": []
+                }
+              },
+              {
+                "source_id": "spider-rear-right-hip-rotator",
+                "type": "RotatorComponent",
+                "data": {
+                  "enabled": true,
+                  "axis": [
+                    0.0,
+                    1.0,
+                    0.0
+                  ],
+                  "coordinate": [
+                    18.0,
+                    -85.0,
+                    85.0
+                  ],
+                  "origin_position": [
+                    0.62,
+                    0.42,
+                    -0.1
+                  ],
+                  "origin_rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "coordinate_scale": "0.017453292519943295"
+                }
+              },
+              {
+                "source_id": "spider-rear-right-hip-motor",
+                "type": "FEMArticulationMotorComponent",
+                "data": {
+                  "enabled": true,
+                  "commanded_effort": 0.0,
+                  "maximum_effort": 42.0
+                }
+              },
+              {
+                "source_id": "spider-rear-right-hip-servo",
+                "type": "FEMJointServoComponent",
+                "data": {
+                  "enabled": true,
+                  "position_control_enabled": true,
+                  "integral_control_enabled": false,
+                  "target_coordinate": 18.0,
+                  "target_velocity": 0.0,
+                  "position_gain": 110.0,
+                  "integral_gain": 0.0,
+                  "maximum_integral_effort": 10.0,
+                  "velocity_gain": 16.0,
+                  "feed_forward_effort": 0.0
+                }
+              }
+            ],
+            "children": [
+              {
+                "uuid": "spider-rear-right-upper-leg",
+                "name": "Rear Right Upper Leg",
+                "priority": 0.0,
+                "visible": true,
+                "enabled": true,
+                "pickable": true,
+                "selectable": true,
+                "layer": 0.0,
+                "flags": 0.0,
+                "pose": {
+                  "position": [
+                    0.0,
+                    0.0,
+                    -0.35
+                  ],
+                  "rotation": [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                  ]
+                },
+                "scale": [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "components": [
+                  {
+                    "source_id": "spider-rear-right-upper-leg-mesh",
+                    "type": "MeshComponent",
+                    "data": {
+                      "enabled": true,
+                      "mesh_generated": false,
+                      "mesh": {
+                        "uuid": "00000000-0000-0000-0003-000000000001",
+                        "name": "Cube",
+                        "type": "uuid",
+                        "kind": "tc_mesh"
+                      },
+                      "mesh_offset_enabled": true,
+                      "mesh_offset_position": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "mesh_offset_euler": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "mesh_offset_scale": [
+                        0.19,
+                        0.19,
+                        0.7
+                      ]
+                    }
+                  },
+                  {
+                    "source_id": "spider-rear-right-upper-leg-renderer",
+                    "type": "MeshRenderer",
+                    "data": {
+                      "enabled": true,
+                      "material": {
+                        "uuid": "spider-leg-material",
+                        "name": "Leg",
+                        "type": "uuid",
+                        "kind": "tc_material"
+                      },
+                      "cast_shadow": true,
+                      "_override_material": false,
+                      "materials": []
+                    }
+                  },
+                  {
+                    "source_id": "spider-rear-right-upper-leg-body",
+                    "type": "FEMRigidBodyComponent",
+                    "data": {
+                      "enabled": true,
+                      "mass": 0.42,
+                      "inertia_diagonal": [
+                        0.02,
+                        0.02,
+                        0.0035
+                      ],
+                      "linear_damping": 0.0,
+                      "angular_damping": 0.0
+                    }
+                  }
+                ],
+                "children": [
+                  {
+                    "uuid": "spider-rear-right-knee",
+                    "name": "Rear Right Knee",
+                    "priority": 0.0,
+                    "visible": true,
+                    "enabled": true,
+                    "pickable": true,
+                    "selectable": true,
+                    "layer": 0.0,
+                    "flags": 0.0,
+                    "pose": {
+                      "position": [
+                        0.0,
+                        0.0,
+                        -0.35
+                      ],
+                      "rotation": [
+                        -0.0,
+                        -0.3090169943749474,
+                        -0.0,
+                        0.9510565162951535
+                      ]
+                    },
+                    "scale": [
+                      1.0,
+                      1.0,
+                      1.0
+                    ],
+                    "components": [
+                      {
+                        "source_id": "spider-rear-right-knee-mesh",
+                        "type": "MeshComponent",
+                        "data": {
+                          "enabled": true,
+                          "mesh_generated": false,
+                          "mesh": {
+                            "uuid": "00000000-0000-0000-0003-000000000002",
+                            "name": "Sphere",
+                            "type": "uuid",
+                            "kind": "tc_mesh"
+                          },
+                          "mesh_offset_enabled": true,
+                          "mesh_offset_position": [
+                            0.0,
+                            0.0,
+                            0.0
+                          ],
+                          "mesh_offset_euler": [
+                            0.0,
+                            0.0,
+                            0.0
+                          ],
+                          "mesh_offset_scale": [
+                            0.16,
+                            0.16,
+                            0.16
+                          ]
+                        }
+                      },
+                      {
+                        "source_id": "spider-rear-right-knee-renderer",
+                        "type": "MeshRenderer",
+                        "data": {
+                          "enabled": true,
+                          "material": {
+                            "uuid": "spider-joint-material",
+                            "name": "Joint",
+                            "type": "uuid",
+                            "kind": "tc_material"
+                          },
+                          "cast_shadow": true,
+                          "_override_material": false,
+                          "materials": []
+                        }
+                      },
+                      {
+                        "source_id": "spider-rear-right-knee-rotator",
+                        "type": "RotatorComponent",
+                        "data": {
+                          "enabled": true,
+                          "axis": [
+                            0.0,
+                            1.0,
+                            0.0
+                          ],
+                          "coordinate": [
+                            -36.0,
+                            -85.0,
+                            85.0
+                          ],
+                          "origin_position": [
+                            0.0,
+                            0.0,
+                            -0.35
+                          ],
+                          "origin_rotation": [
+                            0.0,
+                            0.0,
+                            0.0
+                          ],
+                          "coordinate_scale": "0.017453292519943295"
+                        }
+                      },
+                      {
+                        "source_id": "spider-rear-right-knee-motor",
+                        "type": "FEMArticulationMotorComponent",
+                        "data": {
+                          "enabled": true,
+                          "commanded_effort": 0.0,
+                          "maximum_effort": 42.0
+                        }
+                      },
+                      {
+                        "source_id": "spider-rear-right-knee-servo",
+                        "type": "FEMJointServoComponent",
+                        "data": {
+                          "enabled": true,
+                          "position_control_enabled": true,
+                          "integral_control_enabled": false,
+                          "target_coordinate": -36.0,
+                          "target_velocity": 0.0,
+                          "position_gain": 110.0,
+                          "integral_gain": 0.0,
+                          "maximum_integral_effort": 10.0,
+                          "velocity_gain": 16.0,
+                          "feed_forward_effort": 0.0
+                        }
+                      }
+                    ],
+                    "children": [
+                      {
+                        "uuid": "spider-rear-right-lower-leg",
+                        "name": "Rear Right Lower Leg",
+                        "priority": 0.0,
+                        "visible": true,
+                        "enabled": true,
+                        "pickable": true,
+                        "selectable": true,
+                        "layer": 0.0,
+                        "flags": 0.0,
+                        "pose": {
+                          "position": [
+                            0.0,
+                            0.0,
+                            -0.35
+                          ],
+                          "rotation": [
+                            0.0,
+                            0.0,
+                            0.0,
+                            1.0
+                          ]
+                        },
+                        "scale": [
+                          1.0,
+                          1.0,
+                          1.0
+                        ],
+                        "components": [
+                          {
+                            "source_id": "spider-rear-right-lower-leg-mesh",
+                            "type": "MeshComponent",
+                            "data": {
+                              "enabled": true,
+                              "mesh_generated": false,
+                              "mesh": {
+                                "uuid": "00000000-0000-0000-0003-000000000001",
+                                "name": "Cube",
+                                "type": "uuid",
+                                "kind": "tc_mesh"
+                              },
+                              "mesh_offset_enabled": true,
+                              "mesh_offset_position": [
+                                0.0,
+                                0.0,
+                                0.0
+                              ],
+                              "mesh_offset_euler": [
+                                0.0,
+                                0.0,
+                                0.0
+                              ],
+                              "mesh_offset_scale": [
+                                0.17,
+                                0.17,
+                                0.7
+                              ]
+                            }
+                          },
+                          {
+                            "source_id": "spider-rear-right-lower-leg-renderer",
+                            "type": "MeshRenderer",
+                            "data": {
+                              "enabled": true,
+                              "material": {
+                                "uuid": "spider-leg-material",
+                                "name": "Leg",
+                                "type": "uuid",
+                                "kind": "tc_material"
+                              },
+                              "cast_shadow": true,
+                              "_override_material": false,
+                              "materials": []
+                            }
+                          },
+                          {
+                            "source_id": "spider-rear-right-lower-leg-body",
+                            "type": "FEMRigidBodyComponent",
+                            "data": {
+                              "enabled": true,
+                              "mass": 0.38,
+                              "inertia_diagonal": [
+                                0.018,
+                                0.018,
+                                0.003
+                              ],
+                              "linear_damping": 0.0,
+                              "angular_damping": 0.0
+                            }
+                          }
+                        ],
+                        "children": [
+                          {
+                            "uuid": "spider-rear-right-foot-effector",
+                            "name": "Rear Right Foot Effector",
+                            "priority": 0.0,
+                            "visible": true,
+                            "enabled": true,
+                            "pickable": true,
+                            "selectable": true,
+                            "layer": 0.0,
+                            "flags": 0.0,
+                            "pose": {
+                              "position": [
+                                0.0,
+                                0.0,
+                                -0.35
+                              ],
+                              "rotation": [
+                                0.0,
+                                0.0,
+                                0.0,
+                                1.0
+                              ]
+                            },
+                            "scale": [
+                              1.0,
+                              1.0,
+                              1.0
+                            ],
+                            "components": [
+                              {
+                                "source_id": "spider-rear-right-foot-mesh",
+                                "type": "MeshComponent",
+                                "data": {
+                                  "enabled": true,
+                                  "mesh_generated": false,
+                                  "mesh": {
+                                    "uuid": "00000000-0000-0000-0003-000000000002",
+                                    "name": "Sphere",
+                                    "type": "uuid",
+                                    "kind": "tc_mesh"
+                                  },
+                                  "mesh_offset_enabled": true,
+                                  "mesh_offset_position": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                  ],
+                                  "mesh_offset_euler": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                  ],
+                                  "mesh_offset_scale": [
+                                    0.24,
+                                    0.24,
+                                    0.24
+                                  ]
+                                }
+                              },
+                              {
+                                "source_id": "spider-rear-right-foot-renderer",
+                                "type": "MeshRenderer",
+                                "data": {
+                                  "enabled": true,
+                                  "material": {
+                                    "uuid": "spider-leg-material",
+                                    "name": "Leg",
+                                    "type": "uuid",
+                                    "kind": "tc_material"
+                                  },
+                                  "cast_shadow": true,
+                                  "_override_material": false,
+                                  "materials": []
+                                }
+                              },
+                              {
+                                "source_id": "spider-rear-right-foot-collider",
+                                "type": "ColliderComponent",
+                                "data": {
+                                  "enabled": true,
+                                  "collider_type": "Sphere",
+                                  "convex_hull_mesh_source": "Field",
+                                  "box_size": [
+                                    0.24,
+                                    0.24,
+                                    0.24
+                                  ],
+                                  "convex_hull_mesh": {
+                                    "type": "none"
+                                  },
+                                  "collider_offset_enabled": false,
+                                  "collider_offset_position": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                  ],
+                                  "collider_offset_euler": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "uuid": "spider-left-arm-shoulder",
+            "name": "Left Shoulder",
+            "priority": 0.0,
+            "visible": true,
+            "enabled": true,
+            "pickable": true,
+            "selectable": true,
+            "layer": 0.0,
+            "flags": 0.0,
+            "pose": {
+              "position": [
+                -0.34,
+                -0.52,
+                0.02
+              ],
+              "rotation": [
+                -0.48480962024633706,
+                -0.0,
+                -0.0,
+                0.8746197071393957
+              ]
+            },
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "components": [
+              {
+                "source_id": "spider-left-arm-shoulder-mesh",
+                "type": "MeshComponent",
+                "data": {
+                  "enabled": true,
+                  "mesh_generated": false,
+                  "mesh": {
+                    "uuid": "00000000-0000-0000-0003-000000000002",
+                    "name": "Sphere",
+                    "type": "uuid",
+                    "kind": "tc_mesh"
+                  },
+                  "mesh_offset_enabled": true,
+                  "mesh_offset_position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "mesh_offset_euler": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "mesh_offset_scale": [
+                    0.16,
+                    0.16,
+                    0.16
+                  ]
+                }
+              },
+              {
+                "source_id": "spider-left-arm-shoulder-renderer",
+                "type": "MeshRenderer",
+                "data": {
+                  "enabled": true,
+                  "material": {
+                    "uuid": "spider-joint-material",
+                    "name": "Joint",
+                    "type": "uuid",
+                    "kind": "tc_material"
+                  },
+                  "cast_shadow": true,
+                  "_override_material": false,
+                  "materials": []
+                }
+              },
+              {
+                "source_id": "spider-left-arm-shoulder-rotator",
+                "type": "RotatorComponent",
+                "data": {
+                  "enabled": true,
+                  "axis": [
+                    1.0,
+                    0.0,
+                    0.0
+                  ],
+                  "coordinate": [
+                    -58.0,
+                    -85.0,
+                    85.0
+                  ],
+                  "origin_position": [
+                    -0.34,
+                    -0.52,
+                    0.02
+                  ],
+                  "origin_rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "coordinate_scale": "0.017453292519943295"
+                }
+              },
+              {
+                "source_id": "spider-left-arm-shoulder-motor",
+                "type": "FEMArticulationMotorComponent",
+                "data": {
+                  "enabled": true,
+                  "commanded_effort": 0.0,
+                  "maximum_effort": 24.0
+                }
+              },
+              {
+                "source_id": "spider-left-arm-shoulder-servo",
+                "type": "FEMJointServoComponent",
+                "data": {
+                  "enabled": true,
+                  "position_control_enabled": true,
+                  "integral_control_enabled": false,
+                  "target_coordinate": -58.0,
+                  "target_velocity": 0.0,
+                  "position_gain": 110.0,
+                  "integral_gain": 0.0,
+                  "maximum_integral_effort": 10.0,
+                  "velocity_gain": 16.0,
+                  "feed_forward_effort": 0.0
+                }
+              }
+            ],
+            "children": [
+              {
+                "uuid": "spider-left-arm-upper-arm",
+                "name": "Left Upper Arm",
+                "priority": 0.0,
+                "visible": true,
+                "enabled": true,
+                "pickable": true,
+                "selectable": true,
+                "layer": 0.0,
+                "flags": 0.0,
+                "pose": {
+                  "position": [
+                    0.0,
+                    0.0,
+                    -0.3
+                  ],
+                  "rotation": [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                  ]
+                },
+                "scale": [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "components": [
+                  {
+                    "source_id": "spider-left-arm-upper-arm-mesh",
+                    "type": "MeshComponent",
+                    "data": {
+                      "enabled": true,
+                      "mesh_generated": false,
+                      "mesh": {
+                        "uuid": "00000000-0000-0000-0003-000000000001",
+                        "name": "Cube",
+                        "type": "uuid",
+                        "kind": "tc_mesh"
+                      },
+                      "mesh_offset_enabled": true,
+                      "mesh_offset_position": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "mesh_offset_euler": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "mesh_offset_scale": [
+                        0.17,
+                        0.17,
+                        0.6
+                      ]
+                    }
+                  },
+                  {
+                    "source_id": "spider-left-arm-upper-arm-renderer",
+                    "type": "MeshRenderer",
+                    "data": {
+                      "enabled": true,
+                      "material": {
+                        "uuid": "spider-arm-material",
+                        "name": "Arm",
+                        "type": "uuid",
+                        "kind": "tc_material"
+                      },
+                      "cast_shadow": true,
+                      "_override_material": false,
+                      "materials": []
+                    }
+                  },
+                  {
+                    "source_id": "spider-left-arm-upper-arm-body",
+                    "type": "FEMRigidBodyComponent",
+                    "data": {
+                      "enabled": true,
+                      "mass": 0.32,
+                      "inertia_diagonal": [
+                        0.012,
+                        0.012,
+                        0.0025
+                      ],
+                      "linear_damping": 0.0,
+                      "angular_damping": 0.0
+                    }
+                  }
+                ],
+                "children": [
+                  {
+                    "uuid": "spider-left-arm-elbow",
+                    "name": "Left Elbow",
+                    "priority": 0.0,
+                    "visible": true,
+                    "enabled": true,
+                    "pickable": true,
+                    "selectable": true,
+                    "layer": 0.0,
+                    "flags": 0.0,
+                    "pose": {
+                      "position": [
+                        0.0,
+                        0.0,
+                        -0.3
+                      ],
+                      "rotation": [
+                        0.5877852522924731,
+                        0.0,
+                        0.0,
+                        0.8090169943749475
+                      ]
+                    },
+                    "scale": [
+                      1.0,
+                      1.0,
+                      1.0
+                    ],
+                    "components": [
+                      {
+                        "source_id": "spider-left-arm-elbow-mesh",
+                        "type": "MeshComponent",
+                        "data": {
+                          "enabled": true,
+                          "mesh_generated": false,
+                          "mesh": {
+                            "uuid": "00000000-0000-0000-0003-000000000002",
+                            "name": "Sphere",
+                            "type": "uuid",
+                            "kind": "tc_mesh"
+                          },
+                          "mesh_offset_enabled": true,
+                          "mesh_offset_position": [
+                            0.0,
+                            0.0,
+                            0.0
+                          ],
+                          "mesh_offset_euler": [
+                            0.0,
+                            0.0,
+                            0.0
+                          ],
+                          "mesh_offset_scale": [
+                            0.16,
+                            0.16,
+                            0.16
+                          ]
+                        }
+                      },
+                      {
+                        "source_id": "spider-left-arm-elbow-renderer",
+                        "type": "MeshRenderer",
+                        "data": {
+                          "enabled": true,
+                          "material": {
+                            "uuid": "spider-joint-material",
+                            "name": "Joint",
+                            "type": "uuid",
+                            "kind": "tc_material"
+                          },
+                          "cast_shadow": true,
+                          "_override_material": false,
+                          "materials": []
+                        }
+                      },
+                      {
+                        "source_id": "spider-left-arm-elbow-rotator",
+                        "type": "RotatorComponent",
+                        "data": {
+                          "enabled": true,
+                          "axis": [
+                            1.0,
+                            0.0,
+                            0.0
+                          ],
+                          "coordinate": [
+                            72.0,
+                            -85.0,
+                            85.0
+                          ],
+                          "origin_position": [
+                            0.0,
+                            0.0,
+                            -0.3
+                          ],
+                          "origin_rotation": [
+                            0.0,
+                            0.0,
+                            0.0
+                          ],
+                          "coordinate_scale": "0.017453292519943295"
+                        }
+                      },
+                      {
+                        "source_id": "spider-left-arm-elbow-motor",
+                        "type": "FEMArticulationMotorComponent",
+                        "data": {
+                          "enabled": true,
+                          "commanded_effort": 0.0,
+                          "maximum_effort": 24.0
+                        }
+                      },
+                      {
+                        "source_id": "spider-left-arm-elbow-servo",
+                        "type": "FEMJointServoComponent",
+                        "data": {
+                          "enabled": true,
+                          "position_control_enabled": true,
+                          "integral_control_enabled": false,
+                          "target_coordinate": 72.0,
+                          "target_velocity": 0.0,
+                          "position_gain": 110.0,
+                          "integral_gain": 0.0,
+                          "maximum_integral_effort": 10.0,
+                          "velocity_gain": 16.0,
+                          "feed_forward_effort": 0.0
+                        }
+                      }
+                    ],
+                    "children": [
+                      {
+                        "uuid": "spider-left-arm-forearm",
+                        "name": "Left Forearm",
+                        "priority": 0.0,
+                        "visible": true,
+                        "enabled": true,
+                        "pickable": true,
+                        "selectable": true,
+                        "layer": 0.0,
+                        "flags": 0.0,
+                        "pose": {
+                          "position": [
+                            0.0,
+                            0.0,
+                            -0.3
+                          ],
+                          "rotation": [
+                            0.0,
+                            0.0,
+                            0.0,
+                            1.0
+                          ]
+                        },
+                        "scale": [
+                          1.0,
+                          1.0,
+                          1.0
+                        ],
+                        "components": [
+                          {
+                            "source_id": "spider-left-arm-forearm-mesh",
+                            "type": "MeshComponent",
+                            "data": {
+                              "enabled": true,
+                              "mesh_generated": false,
+                              "mesh": {
+                                "uuid": "00000000-0000-0000-0003-000000000001",
+                                "name": "Cube",
+                                "type": "uuid",
+                                "kind": "tc_mesh"
+                              },
+                              "mesh_offset_enabled": true,
+                              "mesh_offset_position": [
+                                0.0,
+                                0.0,
+                                0.0
+                              ],
+                              "mesh_offset_euler": [
+                                0.0,
+                                0.0,
+                                0.0
+                              ],
+                              "mesh_offset_scale": [
+                                0.15,
+                                0.15,
+                                0.6
+                              ]
+                            }
+                          },
+                          {
+                            "source_id": "spider-left-arm-forearm-renderer",
+                            "type": "MeshRenderer",
+                            "data": {
+                              "enabled": true,
+                              "material": {
+                                "uuid": "spider-arm-material",
+                                "name": "Arm",
+                                "type": "uuid",
+                                "kind": "tc_material"
+                              },
+                              "cast_shadow": true,
+                              "_override_material": false,
+                              "materials": []
+                            }
+                          },
+                          {
+                            "source_id": "spider-left-arm-forearm-body",
+                            "type": "FEMRigidBodyComponent",
+                            "data": {
+                              "enabled": true,
+                              "mass": 0.28,
+                              "inertia_diagonal": [
+                                0.01,
+                                0.01,
+                                0.002
+                              ],
+                              "linear_damping": 0.0,
+                              "angular_damping": 0.0
+                            }
+                          }
+                        ],
+                        "children": [
+                          {
+                            "uuid": "spider-left-arm-hand-effector",
+                            "name": "Left Hand Effector",
+                            "priority": 0.0,
+                            "visible": true,
+                            "enabled": true,
+                            "pickable": true,
+                            "selectable": true,
+                            "layer": 0.0,
+                            "flags": 0.0,
+                            "pose": {
+                              "position": [
+                                0.0,
+                                0.0,
+                                -0.3
+                              ],
+                              "rotation": [
+                                0.0,
+                                0.0,
+                                0.0,
+                                1.0
+                              ]
+                            },
+                            "scale": [
+                              1.0,
+                              1.0,
+                              1.0
+                            ],
+                            "components": [
+                              {
+                                "source_id": "spider-left-arm-hand-mesh",
+                                "type": "MeshComponent",
+                                "data": {
+                                  "enabled": true,
+                                  "mesh_generated": false,
+                                  "mesh": {
+                                    "uuid": "00000000-0000-0000-0003-000000000002",
+                                    "name": "Sphere",
+                                    "type": "uuid",
+                                    "kind": "tc_mesh"
+                                  },
+                                  "mesh_offset_enabled": true,
+                                  "mesh_offset_position": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                  ],
+                                  "mesh_offset_euler": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                  ],
+                                  "mesh_offset_scale": [
+                                    0.2,
+                                    0.2,
+                                    0.2
+                                  ]
+                                }
+                              },
+                              {
+                                "source_id": "spider-left-arm-hand-renderer",
+                                "type": "MeshRenderer",
+                                "data": {
+                                  "enabled": true,
+                                  "material": {
+                                    "uuid": "spider-arm-material",
+                                    "name": "Arm",
+                                    "type": "uuid",
+                                    "kind": "tc_material"
+                                  },
+                                  "cast_shadow": true,
+                                  "_override_material": false,
+                                  "materials": []
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "uuid": "spider-right-arm-shoulder",
+            "name": "Right Shoulder",
+            "priority": 0.0,
+            "visible": true,
+            "enabled": true,
+            "pickable": true,
+            "selectable": true,
+            "layer": 0.0,
+            "flags": 0.0,
+            "pose": {
+              "position": [
+                0.34,
+                -0.52,
+                0.02
+              ],
+              "rotation": [
+                -0.48480962024633706,
+                -0.0,
+                -0.0,
+                0.8746197071393957
+              ]
+            },
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "components": [
+              {
+                "source_id": "spider-right-arm-shoulder-mesh",
+                "type": "MeshComponent",
+                "data": {
+                  "enabled": true,
+                  "mesh_generated": false,
+                  "mesh": {
+                    "uuid": "00000000-0000-0000-0003-000000000002",
+                    "name": "Sphere",
+                    "type": "uuid",
+                    "kind": "tc_mesh"
+                  },
+                  "mesh_offset_enabled": true,
+                  "mesh_offset_position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "mesh_offset_euler": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "mesh_offset_scale": [
+                    0.16,
+                    0.16,
+                    0.16
+                  ]
+                }
+              },
+              {
+                "source_id": "spider-right-arm-shoulder-renderer",
+                "type": "MeshRenderer",
+                "data": {
+                  "enabled": true,
+                  "material": {
+                    "uuid": "spider-joint-material",
+                    "name": "Joint",
+                    "type": "uuid",
+                    "kind": "tc_material"
+                  },
+                  "cast_shadow": true,
+                  "_override_material": false,
+                  "materials": []
+                }
+              },
+              {
+                "source_id": "spider-right-arm-shoulder-rotator",
+                "type": "RotatorComponent",
+                "data": {
+                  "enabled": true,
+                  "axis": [
+                    1.0,
+                    0.0,
+                    0.0
+                  ],
+                  "coordinate": [
+                    -58.0,
+                    -85.0,
+                    85.0
+                  ],
+                  "origin_position": [
+                    0.34,
+                    -0.52,
+                    0.02
+                  ],
+                  "origin_rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "coordinate_scale": "0.017453292519943295"
+                }
+              },
+              {
+                "source_id": "spider-right-arm-shoulder-motor",
+                "type": "FEMArticulationMotorComponent",
+                "data": {
+                  "enabled": true,
+                  "commanded_effort": 0.0,
+                  "maximum_effort": 24.0
+                }
+              },
+              {
+                "source_id": "spider-right-arm-shoulder-servo",
+                "type": "FEMJointServoComponent",
+                "data": {
+                  "enabled": true,
+                  "position_control_enabled": true,
+                  "integral_control_enabled": false,
+                  "target_coordinate": -58.0,
+                  "target_velocity": 0.0,
+                  "position_gain": 110.0,
+                  "integral_gain": 0.0,
+                  "maximum_integral_effort": 10.0,
+                  "velocity_gain": 16.0,
+                  "feed_forward_effort": 0.0
+                }
+              }
+            ],
+            "children": [
+              {
+                "uuid": "spider-right-arm-upper-arm",
+                "name": "Right Upper Arm",
+                "priority": 0.0,
+                "visible": true,
+                "enabled": true,
+                "pickable": true,
+                "selectable": true,
+                "layer": 0.0,
+                "flags": 0.0,
+                "pose": {
+                  "position": [
+                    0.0,
+                    0.0,
+                    -0.3
+                  ],
+                  "rotation": [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                  ]
+                },
+                "scale": [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "components": [
+                  {
+                    "source_id": "spider-right-arm-upper-arm-mesh",
+                    "type": "MeshComponent",
+                    "data": {
+                      "enabled": true,
+                      "mesh_generated": false,
+                      "mesh": {
+                        "uuid": "00000000-0000-0000-0003-000000000001",
+                        "name": "Cube",
+                        "type": "uuid",
+                        "kind": "tc_mesh"
+                      },
+                      "mesh_offset_enabled": true,
+                      "mesh_offset_position": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "mesh_offset_euler": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "mesh_offset_scale": [
+                        0.17,
+                        0.17,
+                        0.6
+                      ]
+                    }
+                  },
+                  {
+                    "source_id": "spider-right-arm-upper-arm-renderer",
+                    "type": "MeshRenderer",
+                    "data": {
+                      "enabled": true,
+                      "material": {
+                        "uuid": "spider-arm-material",
+                        "name": "Arm",
+                        "type": "uuid",
+                        "kind": "tc_material"
+                      },
+                      "cast_shadow": true,
+                      "_override_material": false,
+                      "materials": []
+                    }
+                  },
+                  {
+                    "source_id": "spider-right-arm-upper-arm-body",
+                    "type": "FEMRigidBodyComponent",
+                    "data": {
+                      "enabled": true,
+                      "mass": 0.32,
+                      "inertia_diagonal": [
+                        0.012,
+                        0.012,
+                        0.0025
+                      ],
+                      "linear_damping": 0.0,
+                      "angular_damping": 0.0
+                    }
+                  }
+                ],
+                "children": [
+                  {
+                    "uuid": "spider-right-arm-elbow",
+                    "name": "Right Elbow",
+                    "priority": 0.0,
+                    "visible": true,
+                    "enabled": true,
+                    "pickable": true,
+                    "selectable": true,
+                    "layer": 0.0,
+                    "flags": 0.0,
+                    "pose": {
+                      "position": [
+                        0.0,
+                        0.0,
+                        -0.3
+                      ],
+                      "rotation": [
+                        0.5877852522924731,
+                        0.0,
+                        0.0,
+                        0.8090169943749475
+                      ]
+                    },
+                    "scale": [
+                      1.0,
+                      1.0,
+                      1.0
+                    ],
+                    "components": [
+                      {
+                        "source_id": "spider-right-arm-elbow-mesh",
+                        "type": "MeshComponent",
+                        "data": {
+                          "enabled": true,
+                          "mesh_generated": false,
+                          "mesh": {
+                            "uuid": "00000000-0000-0000-0003-000000000002",
+                            "name": "Sphere",
+                            "type": "uuid",
+                            "kind": "tc_mesh"
+                          },
+                          "mesh_offset_enabled": true,
+                          "mesh_offset_position": [
+                            0.0,
+                            0.0,
+                            0.0
+                          ],
+                          "mesh_offset_euler": [
+                            0.0,
+                            0.0,
+                            0.0
+                          ],
+                          "mesh_offset_scale": [
+                            0.16,
+                            0.16,
+                            0.16
+                          ]
+                        }
+                      },
+                      {
+                        "source_id": "spider-right-arm-elbow-renderer",
+                        "type": "MeshRenderer",
+                        "data": {
+                          "enabled": true,
+                          "material": {
+                            "uuid": "spider-joint-material",
+                            "name": "Joint",
+                            "type": "uuid",
+                            "kind": "tc_material"
+                          },
+                          "cast_shadow": true,
+                          "_override_material": false,
+                          "materials": []
+                        }
+                      },
+                      {
+                        "source_id": "spider-right-arm-elbow-rotator",
+                        "type": "RotatorComponent",
+                        "data": {
+                          "enabled": true,
+                          "axis": [
+                            1.0,
+                            0.0,
+                            0.0
+                          ],
+                          "coordinate": [
+                            72.0,
+                            -85.0,
+                            85.0
+                          ],
+                          "origin_position": [
+                            0.0,
+                            0.0,
+                            -0.3
+                          ],
+                          "origin_rotation": [
+                            0.0,
+                            0.0,
+                            0.0
+                          ],
+                          "coordinate_scale": "0.017453292519943295"
+                        }
+                      },
+                      {
+                        "source_id": "spider-right-arm-elbow-motor",
+                        "type": "FEMArticulationMotorComponent",
+                        "data": {
+                          "enabled": true,
+                          "commanded_effort": 0.0,
+                          "maximum_effort": 24.0
+                        }
+                      },
+                      {
+                        "source_id": "spider-right-arm-elbow-servo",
+                        "type": "FEMJointServoComponent",
+                        "data": {
+                          "enabled": true,
+                          "position_control_enabled": true,
+                          "integral_control_enabled": false,
+                          "target_coordinate": 72.0,
+                          "target_velocity": 0.0,
+                          "position_gain": 110.0,
+                          "integral_gain": 0.0,
+                          "maximum_integral_effort": 10.0,
+                          "velocity_gain": 16.0,
+                          "feed_forward_effort": 0.0
+                        }
+                      }
+                    ],
+                    "children": [
+                      {
+                        "uuid": "spider-right-arm-forearm",
+                        "name": "Right Forearm",
+                        "priority": 0.0,
+                        "visible": true,
+                        "enabled": true,
+                        "pickable": true,
+                        "selectable": true,
+                        "layer": 0.0,
+                        "flags": 0.0,
+                        "pose": {
+                          "position": [
+                            0.0,
+                            0.0,
+                            -0.3
+                          ],
+                          "rotation": [
+                            0.0,
+                            0.0,
+                            0.0,
+                            1.0
+                          ]
+                        },
+                        "scale": [
+                          1.0,
+                          1.0,
+                          1.0
+                        ],
+                        "components": [
+                          {
+                            "source_id": "spider-right-arm-forearm-mesh",
+                            "type": "MeshComponent",
+                            "data": {
+                              "enabled": true,
+                              "mesh_generated": false,
+                              "mesh": {
+                                "uuid": "00000000-0000-0000-0003-000000000001",
+                                "name": "Cube",
+                                "type": "uuid",
+                                "kind": "tc_mesh"
+                              },
+                              "mesh_offset_enabled": true,
+                              "mesh_offset_position": [
+                                0.0,
+                                0.0,
+                                0.0
+                              ],
+                              "mesh_offset_euler": [
+                                0.0,
+                                0.0,
+                                0.0
+                              ],
+                              "mesh_offset_scale": [
+                                0.15,
+                                0.15,
+                                0.6
+                              ]
+                            }
+                          },
+                          {
+                            "source_id": "spider-right-arm-forearm-renderer",
+                            "type": "MeshRenderer",
+                            "data": {
+                              "enabled": true,
+                              "material": {
+                                "uuid": "spider-arm-material",
+                                "name": "Arm",
+                                "type": "uuid",
+                                "kind": "tc_material"
+                              },
+                              "cast_shadow": true,
+                              "_override_material": false,
+                              "materials": []
+                            }
+                          },
+                          {
+                            "source_id": "spider-right-arm-forearm-body",
+                            "type": "FEMRigidBodyComponent",
+                            "data": {
+                              "enabled": true,
+                              "mass": 0.28,
+                              "inertia_diagonal": [
+                                0.01,
+                                0.01,
+                                0.002
+                              ],
+                              "linear_damping": 0.0,
+                              "angular_damping": 0.0
+                            }
+                          }
+                        ],
+                        "children": [
+                          {
+                            "uuid": "spider-right-arm-hand-effector",
+                            "name": "Right Hand Effector",
+                            "priority": 0.0,
+                            "visible": true,
+                            "enabled": true,
+                            "pickable": true,
+                            "selectable": true,
+                            "layer": 0.0,
+                            "flags": 0.0,
+                            "pose": {
+                              "position": [
+                                0.0,
+                                0.0,
+                                -0.3
+                              ],
+                              "rotation": [
+                                0.0,
+                                0.0,
+                                0.0,
+                                1.0
+                              ]
+                            },
+                            "scale": [
+                              1.0,
+                              1.0,
+                              1.0
+                            ],
+                            "components": [
+                              {
+                                "source_id": "spider-right-arm-hand-mesh",
+                                "type": "MeshComponent",
+                                "data": {
+                                  "enabled": true,
+                                  "mesh_generated": false,
+                                  "mesh": {
+                                    "uuid": "00000000-0000-0000-0003-000000000002",
+                                    "name": "Sphere",
+                                    "type": "uuid",
+                                    "kind": "tc_mesh"
+                                  },
+                                  "mesh_offset_enabled": true,
+                                  "mesh_offset_position": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                  ],
+                                  "mesh_offset_euler": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                  ],
+                                  "mesh_offset_scale": [
+                                    0.2,
+                                    0.2,
+                                    0.2
+                                  ]
+                                }
+                              },
+                              {
+                                "source_id": "spider-right-arm-hand-renderer",
+                                "type": "MeshRenderer",
+                                "data": {
+                                  "enabled": true,
+                                  "material": {
+                                    "uuid": "spider-arm-material",
+                                    "name": "Arm",
+                                    "type": "uuid",
+                                    "kind": "tc_material"
+                                  },
+                                  "cast_shadow": true,
+                                  "_override_material": false,
+                                  "materials": []
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "uuid": "spider-key-light",
+        "name": "Directional Key Light",
+        "priority": 0.0,
+        "visible": true,
+        "enabled": true,
+        "pickable": true,
+        "selectable": true,
+        "layer": 0.0,
+        "flags": 0.0,
+        "pose": {
+          "position": [
+            5.0,
+            -6.0,
+            11.0
+          ],
+          "rotation": [
+            -0.2519347274,
+            -0.8749107386,
+            0.3903870434,
+            0.1365944691
+          ]
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "source_id": "spider-key-light-component",
+            "type": "LightComponent",
+            "data": {
+              "enabled": true,
+              "light_type": "directional",
+              "color": [
+                1.0,
+                0.86,
+                0.68
+              ],
+              "intensity": 1.55,
+              "shadows_enabled": true,
+              "shadows_bias": 0.001,
+              "shadows_normal_bias": 0.02,
+              "shadows_map_resolution": 1024.0,
+              "cascade_count": 3.0,
+              "max_distance": 50.0,
+              "split_lambda": 0.7,
+              "cascade_blend": true
+            }
+          }
+        ]
+      },
+      {
+        "uuid": "spider-camera",
+        "name": "Main Camera",
+        "priority": 0.0,
+        "visible": true,
+        "enabled": true,
+        "pickable": true,
+        "selectable": true,
+        "layer": 0.0,
+        "flags": 0.0,
+        "pose": {
+          "position": [
+            3.5,
+            -8.0,
+            3.0
+          ],
+          "rotation": [
+            -0.120279,
+            -0.009709,
+            0.079871,
+            0.989474
+          ]
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "source_id": "spider-camera-component",
+            "type": "CameraComponent",
+            "data": {
+              "enabled": true,
+              "near_clip": 0.1,
+              "far_clip": 100.0,
+              "ortho_size": 5.0,
+              "fov_x_degrees": 60.0,
+              "fov_y_degrees": 48.0,
+              "fov_mode": "FixHorizontal",
+              "layer_mask": "0xffffffffffffffff",
+              "render_category_mask": "0xffffffffffffffff"
+            }
+          }
+        ]
+      },
+      {
+        "uuid": "spider-physics-world",
+        "name": "FEM Physics World",
+        "priority": 0.0,
+        "visible": true,
+        "enabled": true,
+        "pickable": true,
+        "selectable": true,
+        "layer": 0.0,
+        "flags": 0.0,
+        "pose": {
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "source_id": "spider-physics-world-component",
+            "type": "FEMPhysicsWorldComponent",
+            "data": {
+              "enabled": true,
+              "gravity": [
+                0.0,
+                0.0,
+                -9.81
+              ],
+              "contact_friction_coefficient": 0.9,
+              "collision_layer_mask": "0xffffffffffffffff",
+              "adjacent_unit_collision_enabled": false
+            }
+          }
+        ]
+      }
+    ],
+    "extensions": {
+      "render_mount": {
+        "pipeline_templates": [],
+        "viewport_configs": [
+          {
+            "name": "Main Viewport",
+            "display_name": "Main",
+            "render_target": {
+              "name": "Main Target"
+            },
+            "region": [
+              0.0,
+              0.0,
+              1.0,
+              1.0
+            ],
+            "depth": 0.0,
+            "input_mode": "simple",
+            "block_input_in_editor": false,
+            "enabled": true
+          }
+        ],
+        "render_target_configs": [
+          {
+            "name": "Main Target",
+            "camera_uuid": "spider-camera",
+            "dynamic_resolution": true,
+            "color_format": "rgba8",
+            "depth_format": "depth24",
+            "clear_color": [
+              0.008,
+              0.012,
+              0.028,
+              1.0
+            ],
+            "clear_depth": 1.0,
+            "pipeline_name": "Default",
+            "layer_mask": 4294967295.0,
+            "enabled": true
+          }
+        ]
+      },
+      "render_state": {
+        "background_color": [
+          0.008,
+          0.012,
+          0.028,
+          1.0
+        ],
+        "lighting": {
+          "ambient_color": [
+            0.3,
+            0.38,
+            0.58
+          ],
+          "ambient_intensity": 0.24,
+          "shadow_settings": {
+            "method": 1.0,
+            "softness": 1.4,
+            "bias": 0.001
+          }
+        },
+        "skybox": {
+          "type": 1.0,
+          "color": [
+            0.008,
+            0.012,
+            0.028
+          ],
+          "top_color": [
+            0.12,
+            0.2,
+            0.42
+          ],
+          "bottom_color": [
+            0.12,
+            0.08,
+            0.1
+          ]
+        }
+      },
+      "collision_world": {}
+    },
+    "flag_names": {},
+    "layer_names": {},
+    "metadata": {
+      "termin": {
+        "editor": {
+          "entities_data": null,
+          "viewport_camera_name": "camera"
+        }
+      }
+    }
+  }
+}

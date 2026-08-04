@@ -1,0 +1,11 @@
+{
+  "uuid": "spider-ground-material",
+  "shader": "CookTorrancePBR",
+  "uniforms": {
+    "u_color": [0.10, 0.12, 0.16, 1.0],
+    "u_metallic": 0.05,
+    "u_roughness": 0.78,
+    "u_diffuse_mul": 1.0
+  }
+}
+

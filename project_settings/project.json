@@ -1,0 +1,16 @@
+{
+  "render_sync_mode": "none",
+  "ignored_resource_paths": [],
+  "application": {
+    "id": "org.termin.spidercontrol",
+    "label": "Termin Spider Control",
+    "version_code": 1,
+    "version_name": "0.1.0"
+  },
+  "player_window": {
+    "width": 1440,
+    "height": 900,
+    "fullscreen": false,
+    "vsync": true
+  }
+}

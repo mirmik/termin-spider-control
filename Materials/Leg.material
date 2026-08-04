@@ -1,0 +1,11 @@
+{
+  "uuid": "spider-leg-material",
+  "shader": "CookTorrancePBR",
+  "uniforms": {
+    "u_color": [0.12, 0.72, 0.58, 1.0],
+    "u_metallic": 0.18,
+    "u_roughness": 0.36,
+    "u_diffuse_mul": 1.0
+  }
+}
+

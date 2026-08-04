@@ -1,0 +1,22 @@
+{
+  "version": 2,
+  "profiles": {
+    "linux-dev": {
+      "target": {"kind": "desktop", "os": "linux", "arch": "x86_64"},
+      "configuration": "dev",
+      "content": {
+        "entry_scene": "Scenes/Main.scene",
+        "scenes": ["Scenes/Main.scene"],
+        "modules": [],
+        "python": {"requirements": []},
+        "resources": {"policy": "strict", "include": []}
+      },
+      "runtime": {
+        "backends": ["vulkan"],
+        "python_package_policy": "minimal_strict"
+      },
+      "output_dir": "dist/linux"
+    }
+  }
+}
+

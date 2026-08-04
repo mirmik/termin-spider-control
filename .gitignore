@@ -1,0 +1,7 @@
+.termin/
+.venv/
+__pycache__/
+*.py[cod]
+dist/
+build/
+stdlib/

@@ -1,0 +1,11 @@
+{
+  "uuid": "spider-arm-material",
+  "shader": "CookTorrancePBR",
+  "uniforms": {
+    "u_color": [0.96, 0.46, 0.12, 1.0],
+    "u_metallic": 0.15,
+    "u_roughness": 0.34,
+    "u_diffuse_mul": 1.0
+  }
+}
+
