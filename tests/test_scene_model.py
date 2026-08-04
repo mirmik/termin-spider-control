@@ -73,6 +73,56 @@ class SpiderSceneModelTest(unittest.TestCase):
         types = [component["type"] for component in self.components]
         self.assertNotIn("ArticulationComponent", types)
 
+    def test_support_legs_use_wide_splayed_stance(self) -> None:
+        hips = [
+            entity
+            for entity in self.entities
+            if entity["name"].endswith(" Hip")
+        ]
+        self.assertEqual(len(hips), 6)
+        coordinates = []
+        yawed_origins = 0
+        for hip in hips:
+            rotator = next(
+                component
+                for component in hip["components"]
+                if component["type"] == "RotatorComponent"
+            )
+            coordinates.append(abs(rotator["data"]["coordinate"][0]))
+            origin = rotator["data"]["origin_rotation"]
+            self.assertEqual(len(origin), 3)
+            if abs(origin[2]) > 0.01:
+                yawed_origins += 1
+        self.assertTrue(all(coordinate >= 55.0 for coordinate in coordinates))
+        self.assertEqual(yawed_origins, 4)
+
+    def test_body_uses_two_level_visual_shell(self) -> None:
+        body = next(entity for entity in self.entities if entity["name"] == "Spider Body")
+        meshes = [
+            component
+            for component in body["components"]
+            if component["type"] == "MeshComponent"
+        ]
+        self.assertEqual(len(meshes), 2)
+        offsets = [mesh["data"]["mesh_offset_position"][2] for mesh in meshes]
+        self.assertEqual(offsets, [-0.1, 0.2])
+        for mesh in meshes:
+            scale = mesh["data"]["mesh_offset_scale"]
+            self.assertGreater(scale[1], scale[0])
+
+    def test_front_and_rear_hips_define_longitudinal_layout(self) -> None:
+        hips = {
+            entity["name"]: entity
+            for entity in self.entities
+            if entity["name"].endswith(" Hip")
+        }
+        self.assertEqual(abs(hips["Front Left Hip"]["pose"]["position"][1]), 0.85)
+        self.assertEqual(abs(hips["Rear Right Hip"]["pose"]["position"][1]), 0.85)
+        self.assertLess(
+            abs(hips["Middle Left Hip"]["pose"]["position"][0]),
+            0.65,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

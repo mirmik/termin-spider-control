@@ -45,3 +45,11 @@ python3 -m unittest discover -s tests -v
 После изменения генератора перегенерировать сцену и включить изменившийся
 `Scenes/Main.scene` в тот же коммит.
 
+## Доска задач
+
+- Kanboard-проект: `termin-spider-control` (`SPIDER`, ID 15).
+- Workflow: `Backlog → Blocked/Ready → In Progress → On Test → Done`.
+- Для карточек использовать префиксы областей: `[model]`, `[physics]`,
+  `[control]`, `[gait]`, `[ui]`, `[qa]`, `[docs]` и `[engine]`.
+- Универсальную работу в Termin вести на доске `termin`; карточка SPIDER должна
+  ссылаться на соответствующую задачу движка и отражать внешний блокер.

@@ -38,10 +38,6 @@
             "type": "MeshComponent",
             "data": {
               "enabled": true,
-              "update_priority": 0.0,
-              "fixed_update_priority": 0.0,
-              "late_update_priority": 0.0,
-              "before_render_priority": 0.0,
               "mesh_generated": false,
               "mesh": {
                 "uuid": "00000000-0000-0000-0003-000000000001",
@@ -72,10 +68,6 @@
             "type": "MeshRenderer",
             "data": {
               "enabled": true,
-              "update_priority": 0.0,
-              "fixed_update_priority": 0.0,
-              "late_update_priority": 0.0,
-              "before_render_priority": 0.0,
               "material": {
                 "uuid": "spider-ground-material",
                 "name": "Ground",
@@ -92,10 +84,6 @@
             "type": "ColliderComponent",
             "data": {
               "enabled": true,
-              "update_priority": 0.0,
-              "fixed_update_priority": 0.0,
-              "late_update_priority": 0.0,
-              "before_render_priority": 0.0,
               "collider_type": "Box",
               "convex_hull_mesh_source": "Field",
               "box_size": [
@@ -135,7 +123,7 @@
           "position": [
             0.0,
             0.0,
-            1.62
+            1.37
           ],
           "rotation": [
             0.0,
@@ -151,14 +139,10 @@
         ],
         "components": [
           {
-            "source_id": "spider-body-mesh",
+            "source_id": "spider-body-lower-mesh",
             "type": "MeshComponent",
             "data": {
               "enabled": true,
-              "update_priority": 0.0,
-              "fixed_update_priority": 0.0,
-              "late_update_priority": 0.0,
-              "before_render_priority": 0.0,
               "mesh_generated": false,
               "mesh": {
                 "uuid": "00000000-0000-0000-0003-000000000001",
@@ -170,7 +154,7 @@
               "mesh_offset_position": [
                 0.0,
                 0.0,
-                0.0
+                -0.1
               ],
               "mesh_offset_euler": [
                 0.0,
@@ -178,21 +162,63 @@
                 0.0
               ],
               "mesh_offset_scale": [
-                1.55,
-                1.05,
-                0.4
+                1.28,
+                1.9,
+                0.3
               ]
             }
           },
           {
-            "source_id": "spider-body-renderer",
+            "source_id": "spider-body-lower-renderer",
             "type": "MeshRenderer",
             "data": {
               "enabled": true,
-              "update_priority": 0.0,
-              "fixed_update_priority": 0.0,
-              "late_update_priority": 0.0,
-              "before_render_priority": 0.0,
+              "material": {
+                "uuid": "spider-body-material",
+                "name": "Body",
+                "type": "uuid",
+                "kind": "tc_material"
+              },
+              "cast_shadow": true,
+              "_override_material": false,
+              "materials": []
+            }
+          },
+          {
+            "source_id": "spider-body-upper-mesh",
+            "type": "MeshComponent",
+            "data": {
+              "enabled": true,
+              "mesh_generated": false,
+              "mesh": {
+                "uuid": "00000000-0000-0000-0003-000000000001",
+                "name": "Cube",
+                "type": "uuid",
+                "kind": "tc_mesh"
+              },
+              "mesh_offset_enabled": true,
+              "mesh_offset_position": [
+                0.0,
+                0.04,
+                0.2
+              ],
+              "mesh_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_scale": [
+                1.06,
+                1.6,
+                0.32
+              ]
+            }
+          },
+          {
+            "source_id": "spider-body-upper-renderer",
+            "type": "MeshRenderer",
+            "data": {
+              "enabled": true,
               "material": {
                 "uuid": "spider-body-material",
                 "name": "Body",
@@ -209,10 +235,6 @@
             "type": "FEMArticulationComponent",
             "data": {
               "enabled": true,
-              "update_priority": 0.0,
-              "fixed_update_priority": 0.0,
-              "late_update_priority": 0.0,
-              "before_render_priority": 0.0,
               "base_mode": 1.0
             }
           },
@@ -221,10 +243,6 @@
             "type": "FEMRigidBodyComponent",
             "data": {
               "enabled": true,
-              "update_priority": 0.0,
-              "fixed_update_priority": 0.0,
-              "late_update_priority": 0.0,
-              "before_render_priority": 0.0,
               "mass": 8.0,
               "inertia_diagonal": [
                 1.2,
@@ -240,16 +258,12 @@
             "type": "ColliderComponent",
             "data": {
               "enabled": true,
-              "update_priority": 0.0,
-              "fixed_update_priority": 0.0,
-              "late_update_priority": 0.0,
-              "before_render_priority": 0.0,
               "collider_type": "Box",
               "convex_hull_mesh_source": "Field",
               "box_size": [
-                1.55,
-                1.05,
-                0.4
+                1.28,
+                1.9,
+                0.62
               ],
               "convex_hull_mesh": {
                 "type": "none"
@@ -281,15 +295,15 @@
             "flags": 0.0,
             "pose": {
               "position": [
-                -0.62,
-                -0.42,
+                -0.5,
+                -0.85,
                 -0.1
               ],
               "rotation": [
-                0.0,
-                -0.15643446504023087,
-                0.0,
-                0.9876883405951378
+                -0.15792732687907507,
+                0.43390176451508783,
+                0.3033755722950362,
+                0.8335175344947354
               ]
             },
             "scale": [
@@ -303,10 +317,6 @@
                 "type": "MeshComponent",
                 "data": {
                   "enabled": true,
-                  "update_priority": 0.0,
-                  "fixed_update_priority": 0.0,
-                  "late_update_priority": 0.0,
-                  "before_render_priority": 0.0,
                   "mesh_generated": false,
                   "mesh": {
                     "uuid": "00000000-0000-0000-0003-000000000002",
@@ -337,10 +347,6 @@
                 "type": "MeshRenderer",
                 "data": {
                   "enabled": true,
-                  "update_priority": 0.0,
-                  "fixed_update_priority": 0.0,
-                  "late_update_priority": 0.0,
-                  "before_render_priority": 0.0,
                   "material": {
                     "uuid": "spider-joint-material",
                     "name": "Joint",
@@ -357,40 +363,25 @@
                 "type": "RotatorComponent",
                 "data": {
                   "enabled": true,
-                  "update_priority": 0.0,
-                  "fixed_update_priority": 0.0,
-                  "late_update_priority": 0.0,
-                  "before_render_priority": 0.0,
                   "axis": [
                     0.0,
                     1.0,
                     0.0
                   ],
                   "coordinate": [
-                    -18.0,
+                    55.0,
                     -85.0,
                     85.0
                   ],
                   "origin_position": [
-                    -0.62,
-                    -0.42,
+                    -0.5,
+                    -0.85,
                     -0.1
                   ],
                   "origin_rotation": [
                     0.0,
                     0.0,
-                    0.0
-                  ],
-                  "mass": 1.0,
-                  "inertia_diagonal": [
-                    0.1,
-                    0.1,
-                    0.1
-                  ],
-                  "center_of_mass": [
-                    0.0,
-                    0.0,
-                    0.0
+                    40.0
                   ],
                   "coordinate_scale": "0.017453292519943295"
                 }
@@ -400,12 +391,8 @@
                 "type": "FEMArticulationMotorComponent",
                 "data": {
                   "enabled": true,
-                  "update_priority": 0.0,
-                  "fixed_update_priority": 0.0,
-                  "late_update_priority": 0.0,
-                  "before_render_priority": 0.0,
                   "commanded_effort": 0.0,
-                  "maximum_effort": 42.0
+                  "maximum_effort": 80.0
                 }
               },
               {
@@ -413,18 +400,14 @@
                 "type": "FEMJointServoComponent",
                 "data": {
                   "enabled": true,
-                  "update_priority": 0.0,
-                  "fixed_update_priority": 0.0,
-                  "late_update_priority": 0.0,
-                  "before_render_priority": 0.0,
                   "position_control_enabled": true,
                   "integral_control_enabled": false,
-                  "target_coordinate": -18.0,
+                  "target_coordinate": 55.0,
                   "target_velocity": 0.0,
-                  "position_gain": 110.0,
+                  "position_gain": 120.0,
                   "integral_gain": 0.0,
                   "maximum_integral_effort": 10.0,
-                  "velocity_gain": 16.0,
+                  "velocity_gain": 18.0,
                   "feed_forward_effort": 0.0
                 }
               }
@@ -464,10 +447,6 @@
                     "type": "MeshComponent",
                     "data": {
                       "enabled": true,
-                      "update_priority": 0.0,
-                      "fixed_update_priority": 0.0,
-                      "late_update_priority": 0.0,
-                      "before_render_priority": 0.0,
                       "mesh_generated": false,
                       "mesh": {
                         "uuid": "00000000-0000-0000-0003-000000000001",
@@ -498,10 +477,6 @@
                     "type": "MeshRenderer",
                     "data": {
                       "enabled": true,
-                      "update_priority": 0.0,
-                      "fixed_update_priority": 0.0,
-                      "late_update_priority": 0.0,
-                      "before_render_priority": 0.0,
                       "material": {
                         "uuid": "spider-leg-material",
                         "name": "Leg",
@@ -518,10 +493,6 @@
                     "type": "FEMRigidBodyComponent",
                     "data": {
                       "enabled": true,
-                      "update_priority": 0.0,
-                      "fixed_update_priority": 0.0,
-                      "late_update_priority": 0.0,
-                      "before_render_priority": 0.0,
                       "mass": 0.42,
                       "inertia_diagonal": [
                         0.02,
@@ -551,10 +522,10 @@
                         -0.35
                       ],
                       "rotation": [
-                        0.0,
-                        0.3090169943749474,
-                        0.0,
-                        0.9510565162951535
+                        -0.0,
+                        -0.4617486132350339,
+                        -0.0,
+                        0.8870108331782217
                       ]
                     },
                     "scale": [
@@ -568,10 +539,6 @@
                         "type": "MeshComponent",
                         "data": {
                           "enabled": true,
-                          "update_priority": 0.0,
-                          "fixed_update_priority": 0.0,
-                          "late_update_priority": 0.0,
-                          "before_render_priority": 0.0,
                           "mesh_generated": false,
                           "mesh": {
                             "uuid": "00000000-0000-0000-0003-000000000002",
@@ -602,10 +569,6 @@
                         "type": "MeshRenderer",
                         "data": {
                           "enabled": true,
-                          "update_priority": 0.0,
-                          "fixed_update_priority": 0.0,
-                          "late_update_priority": 0.0,
-                          "before_render_priority": 0.0,
                           "material": {
                             "uuid": "spider-joint-material",
                             "name": "Joint",
@@ -622,17 +585,13 @@
                         "type": "RotatorComponent",
                         "data": {
                           "enabled": true,
-                          "update_priority": 0.0,
-                          "fixed_update_priority": 0.0,
-                          "late_update_priority": 0.0,
-                          "before_render_priority": 0.0,
                           "axis": [
                             0.0,
                             1.0,
                             0.0
                           ],
                           "coordinate": [
-                            36.0,
+                            -55.0,
                             -85.0,
                             85.0
                           ],
@@ -646,17 +605,6 @@
                             0.0,
                             0.0
                           ],
-                          "mass": 1.0,
-                          "inertia_diagonal": [
-                            0.1,
-                            0.1,
-                            0.1
-                          ],
-                          "center_of_mass": [
-                            0.0,
-                            0.0,
-                            0.0
-                          ],
                           "coordinate_scale": "0.017453292519943295"
                         }
                       },
@@ -665,12 +613,8 @@
                         "type": "FEMArticulationMotorComponent",
                         "data": {
                           "enabled": true,
-                          "update_priority": 0.0,
-                          "fixed_update_priority": 0.0,
-                          "late_update_priority": 0.0,
-                          "before_render_priority": 0.0,
                           "commanded_effort": 0.0,
-                          "maximum_effort": 42.0
+                          "maximum_effort": 80.0
                         }
                       },
                       {
@@ -678,18 +622,14 @@
                         "type": "FEMJointServoComponent",
                         "data": {
                           "enabled": true,
-                          "update_priority": 0.0,
-                          "fixed_update_priority": 0.0,
-                          "late_update_priority": 0.0,
-                          "before_render_priority": 0.0,
                           "position_control_enabled": true,
                           "integral_control_enabled": false,
-                          "target_coordinate": 36.0,
+                          "target_coordinate": -55.0,
                           "target_velocity": 0.0,
-                          "position_gain": 110.0,
+                          "position_gain": 120.0,
                           "integral_gain": 0.0,
                           "maximum_integral_effort": 10.0,
-                          "velocity_gain": 16.0,
+                          "velocity_gain": 18.0,
                           "feed_forward_effort": 0.0
                         }
                       }
@@ -729,10 +669,6 @@
                             "type": "MeshComponent",
                             "data": {
                               "enabled": true,
-                              "update_priority": 0.0,
-                              "fixed_update_priority": 0.0,
-                              "late_update_priority": 0.0,
-                              "before_render_priority": 0.0,
                               "mesh_generated": false,
                               "mesh": {
                                 "uuid": "00000000-0000-0000-0003-000000000001",
@@ -763,10 +699,6 @@
                             "type": "MeshRenderer",
                             "data": {
                               "enabled": true,
-                              "update_priority": 0.0,
-                              "fixed_update_priority": 0.0,
-                              "late_update_priority": 0.0,
-                              "before_render_priority": 0.0,
                               "material": {
                                 "uuid": "spider-leg-material",
                                 "name": "Leg",
@@ -783,10 +715,6 @@
                             "type": "FEMRigidBodyComponent",
                             "data": {
                               "enabled": true,
-                              "update_priority": 0.0,
-                              "fixed_update_priority": 0.0,
-                              "late_update_priority": 0.0,
-                              "before_render_priority": 0.0,
                               "mass": 0.38,
                               "inertia_diagonal": [
                                 0.018,
@@ -833,10 +761,6 @@
                                 "type": "MeshComponent",
                                 "data": {
                                   "enabled": true,
-                                  "update_priority": 0.0,
-                                  "fixed_update_priority": 0.0,
-                                  "late_update_priority": 0.0,
-                                  "before_render_priority": 0.0,
                                   "mesh_generated": false,
                                   "mesh": {
                                     "uuid": "00000000-0000-0000-0003-000000000002",
@@ -867,10 +791,6 @@
                                 "type": "MeshRenderer",
                                 "data": {
                                   "enabled": true,
-                                  "update_priority": 0.0,
-                                  "fixed_update_priority": 0.0,
-                                  "late_update_priority": 0.0,
-                                  "before_render_priority": 0.0,
                                   "material": {
                                     "uuid": "spider-leg-material",
                                     "name": "Leg",
@@ -887,10 +807,6 @@
                                 "type": "ColliderComponent",
                                 "data": {
                                   "enabled": true,
-                                  "update_priority": 0.0,
-                                  "fixed_update_priority": 0.0,
-                                  "late_update_priority": 0.0,
-                                  "before_render_priority": 0.0,
                                   "collider_type": "Sphere",
                                   "convex_hull_mesh_source": "Field",
                                   "box_size": [
@@ -936,15 +852,15 @@
             "flags": 0.0,
             "pose": {
               "position": [
-                0.62,
-                -0.42,
+                0.5,
+                -0.85,
                 -0.1
               ],
               "rotation": [
-                0.0,
-                0.15643446504023087,
-                0.0,
-                0.9876883405951378
+                -0.15792732687907507,
+                -0.43390176451508783,
+                -0.3033755722950362,
+                0.8335175344947354
               ]
             },
             "scale": [
@@ -958,10 +874,6 @@
                 "type": "MeshComponent",
                 "data": {
                   "enabled": true,
-                  "update_priority": 0.0,
-                  "fixed_update_priority": 0.0,
-                  "late_update_priority": 0.0,
-                  "before_render_priority": 0.0,
                   "mesh_generated": false,
                   "mesh": {
                     "uuid": "00000000-0000-0000-0003-000000000002",
@@ -992,10 +904,6 @@
                 "type": "MeshRenderer",
                 "data": {
                   "enabled": true,
-                  "update_priority": 0.0,
-                  "fixed_update_priority": 0.0,
-                  "late_update_priority": 0.0,
-                  "before_render_priority": 0.0,
                   "material": {
                     "uuid": "spider-joint-material",
                     "name": "Joint",
@@ -1012,40 +920,25 @@
                 "type": "RotatorComponent",
                 "data": {
                   "enabled": true,
-                  "update_priority": 0.0,
-                  "fixed_update_priority": 0.0,
-                  "late_update_priority": 0.0,
-                  "before_render_priority": 0.0,
                   "axis": [
                     0.0,
                     1.0,
                     0.0
                   ],
                   "coordinate": [
-                    18.0,
+                    -55.0,
                     -85.0,
                     85.0
                   ],
                   "origin_position": [
-                    0.62,
-                    -0.42,
+                    0.5,
+                    -0.85,
                     -0.1
                   ],
                   "origin_rotation": [
                     0.0,
                     0.0,
-                    0.0
-                  ],
-                  "mass": 1.0,
-                  "inertia_diagonal": [
-                    0.1,
-                    0.1,
-                    0.1
-                  ],
-                  "center_of_mass": [
-                    0.0,
-                    0.0,
-                    0.0
+                    -40.0
                   ],
                   "coordinate_scale": "0.017453292519943295"
                 }
@@ -1055,12 +948,8 @@
                 "type": "FEMArticulationMotorComponent",
                 "data": {
                   "enabled": true,
-                  "update_priority": 0.0,
-                  "fixed_update_priority": 0.0,
-                  "late_update_priority": 0.0,
-                  "before_render_priority": 0.0,
                   "commanded_effort": 0.0,
-                  "maximum_effort": 42.0
+                  "maximum_effort": 80.0
                 }
               },
               {
@@ -1068,18 +957,14 @@
                 "type": "FEMJointServoComponent",
                 "data": {
                   "enabled": true,
-                  "update_priority": 0.0,
-                  "fixed_update_priority": 0.0,
-                  "late_update_priority": 0.0,
-                  "before_render_priority": 0.0,
                   "position_control_enabled": true,
                   "integral_control_enabled": false,
-                  "target_coordinate": 18.0,
+                  "target_coordinate": -55.0,
                   "target_velocity": 0.0,
-                  "position_gain": 110.0,
+                  "position_gain": 120.0,
                   "integral_gain": 0.0,
                   "maximum_integral_effort": 10.0,
-                  "velocity_gain": 16.0,
+                  "velocity_gain": 18.0,
                   "feed_forward_effort": 0.0
                 }
               }
@@ -1119,10 +1004,6 @@
                     "type": "MeshComponent",
                     "data": {
                       "enabled": true,
-                      "update_priority": 0.0,
-                      "fixed_update_priority": 0.0,
-                      "late_update_priority": 0.0,
-                      "before_render_priority": 0.0,
                       "mesh_generated": false,
                       "mesh": {
                         "uuid": "00000000-0000-0000-0003-000000000001",
@@ -1153,10 +1034,6 @@
                     "type": "MeshRenderer",
                     "data": {
                       "enabled": true,
-                      "update_priority": 0.0,
-                      "fixed_update_priority": 0.0,
-                      "late_update_priority": 0.0,
-                      "before_render_priority": 0.0,
                       "material": {
                         "uuid": "spider-leg-material",
                         "name": "Leg",
@@ -1173,10 +1050,6 @@
                     "type": "FEMRigidBodyComponent",
                     "data": {
                       "enabled": true,
-                      "update_priority": 0.0,
-                      "fixed_update_priority": 0.0,
-                      "late_update_priority": 0.0,
-                      "before_render_priority": 0.0,
                       "mass": 0.42,
                       "inertia_diagonal": [
                         0.02,
@@ -1207,9 +1080,9 @@
                       ],
                       "rotation": [
                         0.0,
-                        -0.3090169943749474,
+                        0.4617486132350339,
                         0.0,
-                        0.9510565162951535
+                        0.8870108331782217
                       ]
                     },
                     "scale": [
@@ -1223,10 +1096,6 @@
                         "type": "MeshComponent",
                         "data": {
                           "enabled": true,
-                          "update_priority": 0.0,
-                          "fixed_update_priority": 0.0,
-                          "late_update_priority": 0.0,
-                          "before_render_priority": 0.0,
                           "mesh_generated": false,
                           "mesh": {
                             "uuid": "00000000-0000-0000-0003-000000000002",
@@ -1257,10 +1126,6 @@
                         "type": "MeshRenderer",
                         "data": {
                           "enabled": true,
-                          "update_priority": 0.0,
-                          "fixed_update_priority": 0.0,
-                          "late_update_priority": 0.0,
-                          "before_render_priority": 0.0,
                           "material": {
                             "uuid": "spider-joint-material",
                             "name": "Joint",
@@ -1277,17 +1142,13 @@
                         "type": "RotatorComponent",
                         "data": {
                           "enabled": true,
-                          "update_priority": 0.0,
-                          "fixed_update_priority": 0.0,
-                          "late_update_priority": 0.0,
-                          "before_render_priority": 0.0,
                           "axis": [
                             0.0,
                             1.0,
                             0.0
                           ],
                           "coordinate": [
-                            -36.0,
+                            55.0,
                             -85.0,
                             85.0
                           ],
@@ -1301,17 +1162,6 @@
                             0.0,
                             0.0
                           ],
-                          "mass": 1.0,
-                          "inertia_diagonal": [
-                            0.1,
-                            0.1,
-                            0.1
-                          ],
-                          "center_of_mass": [
-                            0.0,
-                            0.0,
-                            0.0
-                          ],
                           "coordinate_scale": "0.017453292519943295"
                         }
                       },
@@ -1320,12 +1170,8 @@
                         "type": "FEMArticulationMotorComponent",
                         "data": {
                           "enabled": true,
-                          "update_priority": 0.0,
-                          "fixed_update_priority": 0.0,
-                          "late_update_priority": 0.0,
-                          "before_render_priority": 0.0,
                           "commanded_effort": 0.0,
-                          "maximum_effort": 42.0
+                          "maximum_effort": 80.0
                         }
                       },
                       {
@@ -1333,18 +1179,14 @@
                         "type": "FEMJointServoComponent",
                         "data": {
                           "enabled": true,
-                          "update_priority": 0.0,
-                          "fixed_update_priority": 0.0,
-                          "late_update_priority": 0.0,
-                          "before_render_priority": 0.0,
                           "position_control_enabled": true,
                           "integral_control_enabled": false,
-                          "target_coordinate": -36.0,
+                          "target_coordinate": 55.0,
                           "target_velocity": 0.0,
-                          "position_gain": 110.0,
+                          "position_gain": 120.0,
                           "integral_gain": 0.0,
                           "maximum_integral_effort": 10.0,
-                          "velocity_gain": 16.0,
+                          "velocity_gain": 18.0,
                           "feed_forward_effort": 0.0
                         }
                       }
@@ -1384,10 +1226,6 @@
                             "type": "MeshComponent",
                             "data": {
                               "enabled": true,
-                              "update_priority": 0.0,
-                              "fixed_update_priority": 0.0,
-                              "late_update_priority": 0.0,
-                              "before_render_priority": 0.0,
                               "mesh_generated": false,
                               "mesh": {
                                 "uuid": "00000000-0000-0000-0003-000000000001",
@@ -1418,10 +1256,6 @@
                             "type": "MeshRenderer",
                             "data": {
                               "enabled": true,
-                              "update_priority": 0.0,
-                              "fixed_update_priority": 0.0,
-                              "late_update_priority": 0.0,
-                              "before_render_priority": 0.0,
                               "material": {
                                 "uuid": "spider-leg-material",
                                 "name": "Leg",
@@ -1438,10 +1272,6 @@
                             "type": "FEMRigidBodyComponent",
                             "data": {
                               "enabled": true,
-                              "update_priority": 0.0,
-                              "fixed_update_priority": 0.0,
-                              "late_update_priority": 0.0,
-                              "before_render_priority": 0.0,
                               "mass": 0.38,
                               "inertia_diagonal": [
                                 0.018,
@@ -1488,10 +1318,6 @@
                                 "type": "MeshComponent",
                                 "data": {
                                   "enabled": true,
-                                  "update_priority": 0.0,
-                                  "fixed_update_priority": 0.0,
-                                  "late_update_priority": 0.0,
-                                  "before_render_priority": 0.0,
                                   "mesh_generated": false,
                                   "mesh": {
                                     "uuid": "00000000-0000-0000-0003-000000000002",
@@ -1522,10 +1348,6 @@
                                 "type": "MeshRenderer",
                                 "data": {
                                   "enabled": true,
-                                  "update_priority": 0.0,
-                                  "fixed_update_priority": 0.0,
-                                  "late_update_priority": 0.0,
-                                  "before_render_priority": 0.0,
                                   "material": {
                                     "uuid": "spider-leg-material",
                                     "name": "Leg",
@@ -1542,10 +1364,6 @@
                                 "type": "ColliderComponent",
                                 "data": {
                                   "enabled": true,
-                                  "update_priority": 0.0,
-                                  "fixed_update_priority": 0.0,
-                                  "late_update_priority": 0.0,
-                                  "before_render_priority": 0.0,
                                   "collider_type": "Sphere",
                                   "convex_hull_mesh_source": "Field",
                                   "box_size": [
@@ -1591,15 +1409,15 @@
             "flags": 0.0,
             "pose": {
               "position": [
-                -0.7,
+                -0.62,
                 0.0,
                 -0.1
               ],
               "rotation": [
                 0.0,
-                -0.15643446504023087,
+                0.4617486132350339,
                 0.0,
-                0.9876883405951378
+                0.8870108331782217
               ]
             },
             "scale": [
@@ -1613,10 +1431,6 @@
                 "type": "MeshComponent",
                 "data": {
                   "enabled": true,
-                  "update_priority": 0.0,
-                  "fixed_update_priority": 0.0,
-                  "late_update_priority": 0.0,
-                  "before_render_priority": 0.0,
                   "mesh_generated": false,
                   "mesh": {
                     "uuid": "00000000-0000-0000-0003-000000000002",
@@ -1647,10 +1461,6 @@
                 "type": "MeshRenderer",
                 "data": {
                   "enabled": true,
-                  "update_priority": 0.0,
-                  "fixed_update_priority": 0.0,
-                  "late_update_priority": 0.0,
-                  "before_render_priority": 0.0,
                   "material": {
                     "uuid": "spider-joint-material",
                     "name": "Joint",
@@ -1667,37 +1477,22 @@
                 "type": "RotatorComponent",
                 "data": {
                   "enabled": true,
-                  "update_priority": 0.0,
-                  "fixed_update_priority": 0.0,
-                  "late_update_priority": 0.0,
-                  "before_render_priority": 0.0,
                   "axis": [
                     0.0,
                     1.0,
                     0.0
                   ],
                   "coordinate": [
-                    -18.0,
+                    55.0,
                     -85.0,
                     85.0
                   ],
                   "origin_position": [
-                    -0.7,
+                    -0.62,
                     0.0,
                     -0.1
                   ],
                   "origin_rotation": [
-                    0.0,
-                    0.0,
-                    0.0
-                  ],
-                  "mass": 1.0,
-                  "inertia_diagonal": [
-                    0.1,
-                    0.1,
-                    0.1
-                  ],
-                  "center_of_mass": [
                     0.0,
                     0.0,
                     0.0
@@ -1710,12 +1505,8 @@
                 "type": "FEMArticulationMotorComponent",
                 "data": {
                   "enabled": true,
-                  "update_priority": 0.0,
-                  "fixed_update_priority": 0.0,
-                  "late_update_priority": 0.0,
-                  "before_render_priority": 0.0,
                   "commanded_effort": 0.0,
-                  "maximum_effort": 42.0
+                  "maximum_effort": 80.0
                 }
               },
               {
@@ -1723,18 +1514,14 @@
                 "type": "FEMJointServoComponent",
                 "data": {
                   "enabled": true,
-                  "update_priority": 0.0,
-                  "fixed_update_priority": 0.0,
-                  "late_update_priority": 0.0,
-                  "before_render_priority": 0.0,
                   "position_control_enabled": true,
                   "integral_control_enabled": false,
-                  "target_coordinate": -18.0,
+                  "target_coordinate": 55.0,
                   "target_velocity": 0.0,
-                  "position_gain": 110.0,
+                  "position_gain": 120.0,
                   "integral_gain": 0.0,
                   "maximum_integral_effort": 10.0,
-                  "velocity_gain": 16.0,
+                  "velocity_gain": 18.0,
                   "feed_forward_effort": 0.0
                 }
               }
@@ -1774,10 +1561,6 @@
                     "type": "MeshComponent",
                     "data": {
                       "enabled": true,
-                      "update_priority": 0.0,
-                      "fixed_update_priority": 0.0,
-                      "late_update_priority": 0.0,
-                      "before_render_priority": 0.0,
                       "mesh_generated": false,
                       "mesh": {
                         "uuid": "00000000-0000-0000-0003-000000000001",
@@ -1808,10 +1591,6 @@
                     "type": "MeshRenderer",
                     "data": {
                       "enabled": true,
-                      "update_priority": 0.0,
-                      "fixed_update_priority": 0.0,
-                      "late_update_priority": 0.0,
-                      "before_render_priority": 0.0,
                       "material": {
                         "uuid": "spider-leg-material",
                         "name": "Leg",
@@ -1828,10 +1607,6 @@
                     "type": "FEMRigidBodyComponent",
                     "data": {
                       "enabled": true,
-                      "update_priority": 0.0,
-                      "fixed_update_priority": 0.0,
-                      "late_update_priority": 0.0,
-                      "before_render_priority": 0.0,
                       "mass": 0.42,
                       "inertia_diagonal": [
                         0.02,
@@ -1861,10 +1636,10 @@
                         -0.35
                       ],
                       "rotation": [
-                        0.0,
-                        0.3090169943749474,
-                        0.0,
-                        0.9510565162951535
+                        -0.0,
+                        -0.4617486132350339,
+                        -0.0,
+                        0.8870108331782217
                       ]
                     },
                     "scale": [
@@ -1878,10 +1653,6 @@
                         "type": "MeshComponent",
                         "data": {
                           "enabled": true,
-                          "update_priority": 0.0,
-                          "fixed_update_priority": 0.0,
-                          "late_update_priority": 0.0,
-                          "before_render_priority": 0.0,
                           "mesh_generated": false,
                           "mesh": {
                             "uuid": "00000000-0000-0000-0003-000000000002",
@@ -1912,10 +1683,6 @@
                         "type": "MeshRenderer",
                         "data": {
                           "enabled": true,
-                          "update_priority": 0.0,
-                          "fixed_update_priority": 0.0,
-                          "late_update_priority": 0.0,
-                          "before_render_priority": 0.0,
                           "material": {
                             "uuid": "spider-joint-material",
                             "name": "Joint",
@@ -1932,17 +1699,13 @@
                         "type": "RotatorComponent",
                         "data": {
                           "enabled": true,
-                          "update_priority": 0.0,
-                          "fixed_update_priority": 0.0,
-                          "late_update_priority": 0.0,
-                          "before_render_priority": 0.0,
                           "axis": [
                             0.0,
                             1.0,
                             0.0
                           ],
                           "coordinate": [
-                            36.0,
+                            -55.0,
                             -85.0,
                             85.0
                           ],
@@ -1956,17 +1719,6 @@
                             0.0,
                             0.0
                           ],
-                          "mass": 1.0,
-                          "inertia_diagonal": [
-                            0.1,
-                            0.1,
-                            0.1
-                          ],
-                          "center_of_mass": [
-                            0.0,
-                            0.0,
-                            0.0
-                          ],
                           "coordinate_scale": "0.017453292519943295"
                         }
                       },
@@ -1975,12 +1727,8 @@
                         "type": "FEMArticulationMotorComponent",
                         "data": {
                           "enabled": true,
-                          "update_priority": 0.0,
-                          "fixed_update_priority": 0.0,
-                          "late_update_priority": 0.0,
-                          "before_render_priority": 0.0,
                           "commanded_effort": 0.0,
-                          "maximum_effort": 42.0
+                          "maximum_effort": 80.0
                         }
                       },
                       {
@@ -1988,18 +1736,14 @@
                         "type": "FEMJointServoComponent",
                         "data": {
                           "enabled": true,
-                          "update_priority": 0.0,
-                          "fixed_update_priority": 0.0,
-                          "late_update_priority": 0.0,
-                          "before_render_priority": 0.0,
                           "position_control_enabled": true,
                           "integral_control_enabled": false,
-                          "target_coordinate": 36.0,
+                          "target_coordinate": -55.0,
                           "target_velocity": 0.0,
-                          "position_gain": 110.0,
+                          "position_gain": 120.0,
                           "integral_gain": 0.0,
                           "maximum_integral_effort": 10.0,
-                          "velocity_gain": 16.0,
+                          "velocity_gain": 18.0,
                           "feed_forward_effort": 0.0
                         }
                       }
@@ -2039,10 +1783,6 @@
                             "type": "MeshComponent",
                             "data": {
                               "enabled": true,
-                              "update_priority": 0.0,
-                              "fixed_update_priority": 0.0,
-                              "late_update_priority": 0.0,
-                              "before_render_priority": 0.0,
                               "mesh_generated": false,
                               "mesh": {
                                 "uuid": "00000000-0000-0000-0003-000000000001",
@@ -2073,10 +1813,6 @@
                             "type": "MeshRenderer",
                             "data": {
                               "enabled": true,
-                              "update_priority": 0.0,
-                              "fixed_update_priority": 0.0,
-                              "late_update_priority": 0.0,
-                              "before_render_priority": 0.0,
                               "material": {
                                 "uuid": "spider-leg-material",
                                 "name": "Leg",
@@ -2093,10 +1829,6 @@
                             "type": "FEMRigidBodyComponent",
                             "data": {
                               "enabled": true,
-                              "update_priority": 0.0,
-                              "fixed_update_priority": 0.0,
-                              "late_update_priority": 0.0,
-                              "before_render_priority": 0.0,
                               "mass": 0.38,
                               "inertia_diagonal": [
                                 0.018,
@@ -2143,10 +1875,6 @@
                                 "type": "MeshComponent",
                                 "data": {
                                   "enabled": true,
-                                  "update_priority": 0.0,
-                                  "fixed_update_priority": 0.0,
-                                  "late_update_priority": 0.0,
-                                  "before_render_priority": 0.0,
                                   "mesh_generated": false,
                                   "mesh": {
                                     "uuid": "00000000-0000-0000-0003-000000000002",
@@ -2177,10 +1905,6 @@
                                 "type": "MeshRenderer",
                                 "data": {
                                   "enabled": true,
-                                  "update_priority": 0.0,
-                                  "fixed_update_priority": 0.0,
-                                  "late_update_priority": 0.0,
-                                  "before_render_priority": 0.0,
                                   "material": {
                                     "uuid": "spider-leg-material",
                                     "name": "Leg",
@@ -2197,10 +1921,6 @@
                                 "type": "ColliderComponent",
                                 "data": {
                                   "enabled": true,
-                                  "update_priority": 0.0,
-                                  "fixed_update_priority": 0.0,
-                                  "late_update_priority": 0.0,
-                                  "before_render_priority": 0.0,
                                   "collider_type": "Sphere",
                                   "convex_hull_mesh_source": "Field",
                                   "box_size": [
@@ -2246,15 +1966,15 @@
             "flags": 0.0,
             "pose": {
               "position": [
-                0.7,
+                0.62,
                 0.0,
                 -0.1
               ],
               "rotation": [
                 0.0,
-                0.15643446504023087,
+                -0.4617486132350339,
                 0.0,
-                0.9876883405951378
+                0.8870108331782217
               ]
             },
             "scale": [
@@ -2268,10 +1988,6 @@
                 "type": "MeshComponent",
                 "data": {
                   "enabled": true,
-                  "update_priority": 0.0,
-                  "fixed_update_priority": 0.0,
-                  "late_update_priority": 0.0,
-                  "before_render_priority": 0.0,
                   "mesh_generated": false,
                   "mesh": {
                     "uuid": "00000000-0000-0000-0003-000000000002",
@@ -2302,10 +2018,6 @@
                 "type": "MeshRenderer",
                 "data": {
                   "enabled": true,
-                  "update_priority": 0.0,
-                  "fixed_update_priority": 0.0,
-                  "late_update_priority": 0.0,
-                  "before_render_priority": 0.0,
                   "material": {
                     "uuid": "spider-joint-material",
                     "name": "Joint",
@@ -2322,37 +2034,22 @@
                 "type": "RotatorComponent",
                 "data": {
                   "enabled": true,
-                  "update_priority": 0.0,
-                  "fixed_update_priority": 0.0,
-                  "late_update_priority": 0.0,
-                  "before_render_priority": 0.0,
                   "axis": [
                     0.0,
                     1.0,
                     0.0
                   ],
                   "coordinate": [
-                    18.0,
+                    -55.0,
                     -85.0,
                     85.0
                   ],
                   "origin_position": [
-                    0.7,
+                    0.62,
                     0.0,
                     -0.1
                   ],
                   "origin_rotation": [
-                    0.0,
-                    0.0,
-                    0.0
-                  ],
-                  "mass": 1.0,
-                  "inertia_diagonal": [
-                    0.1,
-                    0.1,
-                    0.1
-                  ],
-                  "center_of_mass": [
                     0.0,
                     0.0,
                     0.0
@@ -2365,12 +2062,8 @@
                 "type": "FEMArticulationMotorComponent",
                 "data": {
                   "enabled": true,
-                  "update_priority": 0.0,
-                  "fixed_update_priority": 0.0,
-                  "late_update_priority": 0.0,
-                  "before_render_priority": 0.0,
                   "commanded_effort": 0.0,
-                  "maximum_effort": 42.0
+                  "maximum_effort": 80.0
                 }
               },
               {
@@ -2378,18 +2071,14 @@
                 "type": "FEMJointServoComponent",
                 "data": {
                   "enabled": true,
-                  "update_priority": 0.0,
-                  "fixed_update_priority": 0.0,
-                  "late_update_priority": 0.0,
-                  "before_render_priority": 0.0,
                   "position_control_enabled": true,
                   "integral_control_enabled": false,
-                  "target_coordinate": 18.0,
+                  "target_coordinate": -55.0,
                   "target_velocity": 0.0,
-                  "position_gain": 110.0,
+                  "position_gain": 120.0,
                   "integral_gain": 0.0,
                   "maximum_integral_effort": 10.0,
-                  "velocity_gain": 16.0,
+                  "velocity_gain": 18.0,
                   "feed_forward_effort": 0.0
                 }
               }
@@ -2429,10 +2118,6 @@
                     "type": "MeshComponent",
                     "data": {
                       "enabled": true,
-                      "update_priority": 0.0,
-                      "fixed_update_priority": 0.0,
-                      "late_update_priority": 0.0,
-                      "before_render_priority": 0.0,
                       "mesh_generated": false,
                       "mesh": {
                         "uuid": "00000000-0000-0000-0003-000000000001",
@@ -2463,10 +2148,6 @@
                     "type": "MeshRenderer",
                     "data": {
                       "enabled": true,
-                      "update_priority": 0.0,
-                      "fixed_update_priority": 0.0,
-                      "late_update_priority": 0.0,
-                      "before_render_priority": 0.0,
                       "material": {
                         "uuid": "spider-leg-material",
                         "name": "Leg",
@@ -2483,10 +2164,6 @@
                     "type": "FEMRigidBodyComponent",
                     "data": {
                       "enabled": true,
-                      "update_priority": 0.0,
-                      "fixed_update_priority": 0.0,
-                      "late_update_priority": 0.0,
-                      "before_render_priority": 0.0,
                       "mass": 0.42,
                       "inertia_diagonal": [
                         0.02,
@@ -2517,9 +2194,9 @@
                       ],
                       "rotation": [
                         0.0,
-                        -0.3090169943749474,
+                        0.4617486132350339,
                         0.0,
-                        0.9510565162951535
+                        0.8870108331782217
                       ]
                     },
                     "scale": [
@@ -2533,10 +2210,6 @@
                         "type": "MeshComponent",
                         "data": {
                           "enabled": true,
-                          "update_priority": 0.0,
-                          "fixed_update_priority": 0.0,
-                          "late_update_priority": 0.0,
-                          "before_render_priority": 0.0,
                           "mesh_generated": false,
                           "mesh": {
                             "uuid": "00000000-0000-0000-0003-000000000002",
@@ -2567,10 +2240,6 @@
                         "type": "MeshRenderer",
                         "data": {
                           "enabled": true,
-                          "update_priority": 0.0,
-                          "fixed_update_priority": 0.0,
-                          "late_update_priority": 0.0,
-                          "before_render_priority": 0.0,
                           "material": {
                             "uuid": "spider-joint-material",
                             "name": "Joint",
@@ -2587,17 +2256,13 @@
                         "type": "RotatorComponent",
                         "data": {
                           "enabled": true,
-                          "update_priority": 0.0,
-                          "fixed_update_priority": 0.0,
-                          "late_update_priority": 0.0,
-                          "before_render_priority": 0.0,
                           "axis": [
                             0.0,
                             1.0,
                             0.0
                           ],
                           "coordinate": [
-                            -36.0,
+                            55.0,
                             -85.0,
                             85.0
                           ],
@@ -2611,17 +2276,6 @@
                             0.0,
                             0.0
                           ],
-                          "mass": 1.0,
-                          "inertia_diagonal": [
-                            0.1,
-                            0.1,
-                            0.1
-                          ],
-                          "center_of_mass": [
-                            0.0,
-                            0.0,
-                            0.0
-                          ],
                           "coordinate_scale": "0.017453292519943295"
                         }
                       },
@@ -2630,12 +2284,8 @@
                         "type": "FEMArticulationMotorComponent",
                         "data": {
                           "enabled": true,
-                          "update_priority": 0.0,
-                          "fixed_update_priority": 0.0,
-                          "late_update_priority": 0.0,
-                          "before_render_priority": 0.0,
                           "commanded_effort": 0.0,
-                          "maximum_effort": 42.0
+                          "maximum_effort": 80.0
                         }
                       },
                       {
@@ -2643,18 +2293,14 @@
                         "type": "FEMJointServoComponent",
                         "data": {
                           "enabled": true,
-                          "update_priority": 0.0,
-                          "fixed_update_priority": 0.0,
-                          "late_update_priority": 0.0,
-                          "before_render_priority": 0.0,
                           "position_control_enabled": true,
                           "integral_control_enabled": false,
-                          "target_coordinate": -36.0,
+                          "target_coordinate": 55.0,
                           "target_velocity": 0.0,
-                          "position_gain": 110.0,
+                          "position_gain": 120.0,
                           "integral_gain": 0.0,
                           "maximum_integral_effort": 10.0,
-                          "velocity_gain": 16.0,
+                          "velocity_gain": 18.0,
                           "feed_forward_effort": 0.0
                         }
                       }
@@ -2694,10 +2340,6 @@
                             "type": "MeshComponent",
                             "data": {
                               "enabled": true,
-                              "update_priority": 0.0,
-                              "fixed_update_priority": 0.0,
-                              "late_update_priority": 0.0,
-                              "before_render_priority": 0.0,
                               "mesh_generated": false,
                               "mesh": {
                                 "uuid": "00000000-0000-0000-0003-000000000001",
@@ -2728,10 +2370,6 @@
                             "type": "MeshRenderer",
                             "data": {
                               "enabled": true,
-                              "update_priority": 0.0,
-                              "fixed_update_priority": 0.0,
-                              "late_update_priority": 0.0,
-                              "before_render_priority": 0.0,
                               "material": {
                                 "uuid": "spider-leg-material",
                                 "name": "Leg",
@@ -2748,10 +2386,6 @@
                             "type": "FEMRigidBodyComponent",
                             "data": {
                               "enabled": true,
-                              "update_priority": 0.0,
-                              "fixed_update_priority": 0.0,
-                              "late_update_priority": 0.0,
-                              "before_render_priority": 0.0,
                               "mass": 0.38,
                               "inertia_diagonal": [
                                 0.018,
@@ -2798,10 +2432,6 @@
                                 "type": "MeshComponent",
                                 "data": {
                                   "enabled": true,
-                                  "update_priority": 0.0,
-                                  "fixed_update_priority": 0.0,
-                                  "late_update_priority": 0.0,
-                                  "before_render_priority": 0.0,
                                   "mesh_generated": false,
                                   "mesh": {
                                     "uuid": "00000000-0000-0000-0003-000000000002",
@@ -2832,10 +2462,6 @@
                                 "type": "MeshRenderer",
                                 "data": {
                                   "enabled": true,
-                                  "update_priority": 0.0,
-                                  "fixed_update_priority": 0.0,
-                                  "late_update_priority": 0.0,
-                                  "before_render_priority": 0.0,
                                   "material": {
                                     "uuid": "spider-leg-material",
                                     "name": "Leg",
@@ -2852,10 +2478,6 @@
                                 "type": "ColliderComponent",
                                 "data": {
                                   "enabled": true,
-                                  "update_priority": 0.0,
-                                  "fixed_update_priority": 0.0,
-                                  "late_update_priority": 0.0,
-                                  "before_render_priority": 0.0,
                                   "collider_type": "Sphere",
                                   "convex_hull_mesh_source": "Field",
                                   "box_size": [
@@ -2901,15 +2523,15 @@
             "flags": 0.0,
             "pose": {
               "position": [
-                -0.62,
-                0.42,
+                -0.5,
+                0.85,
                 -0.1
               ],
               "rotation": [
-                0.0,
-                -0.15643446504023087,
-                0.0,
-                0.9876883405951378
+                0.15792732687907507,
+                0.43390176451508783,
+                -0.3033755722950362,
+                0.8335175344947354
               ]
             },
             "scale": [
@@ -2923,10 +2545,6 @@
                 "type": "MeshComponent",
                 "data": {
                   "enabled": true,
-                  "update_priority": 0.0,
-                  "fixed_update_priority": 0.0,
-                  "late_update_priority": 0.0,
-                  "before_render_priority": 0.0,
                   "mesh_generated": false,
                   "mesh": {
                     "uuid": "00000000-0000-0000-0003-000000000002",
@@ -2957,10 +2575,6 @@
                 "type": "MeshRenderer",
                 "data": {
                   "enabled": true,
-                  "update_priority": 0.0,
-                  "fixed_update_priority": 0.0,
-                  "late_update_priority": 0.0,
-                  "before_render_priority": 0.0,
                   "material": {
                     "uuid": "spider-joint-material",
                     "name": "Joint",
@@ -2977,40 +2591,25 @@
                 "type": "RotatorComponent",
                 "data": {
                   "enabled": true,
-                  "update_priority": 0.0,
-                  "fixed_update_priority": 0.0,
-                  "late_update_priority": 0.0,
-                  "before_render_priority": 0.0,
                   "axis": [
                     0.0,
                     1.0,
                     0.0
                   ],
                   "coordinate": [
-                    -18.0,
+                    55.0,
                     -85.0,
                     85.0
                   ],
                   "origin_position": [
-                    -0.62,
-                    0.42,
+                    -0.5,
+                    0.85,
                     -0.1
                   ],
                   "origin_rotation": [
                     0.0,
                     0.0,
-                    0.0
-                  ],
-                  "mass": 1.0,
-                  "inertia_diagonal": [
-                    0.1,
-                    0.1,
-                    0.1
-                  ],
-                  "center_of_mass": [
-                    0.0,
-                    0.0,
-                    0.0
+                    -40.0
                   ],
                   "coordinate_scale": "0.017453292519943295"
                 }
@@ -3020,12 +2619,8 @@
                 "type": "FEMArticulationMotorComponent",
                 "data": {
                   "enabled": true,
-                  "update_priority": 0.0,
-                  "fixed_update_priority": 0.0,
-                  "late_update_priority": 0.0,
-                  "before_render_priority": 0.0,
                   "commanded_effort": 0.0,
-                  "maximum_effort": 42.0
+                  "maximum_effort": 80.0
                 }
               },
               {
@@ -3033,18 +2628,14 @@
                 "type": "FEMJointServoComponent",
                 "data": {
                   "enabled": true,
-                  "update_priority": 0.0,
-                  "fixed_update_priority": 0.0,
-                  "late_update_priority": 0.0,
-                  "before_render_priority": 0.0,
                   "position_control_enabled": true,
                   "integral_control_enabled": false,
-                  "target_coordinate": -18.0,
+                  "target_coordinate": 55.0,
                   "target_velocity": 0.0,
-                  "position_gain": 110.0,
+                  "position_gain": 120.0,
                   "integral_gain": 0.0,
                   "maximum_integral_effort": 10.0,
-                  "velocity_gain": 16.0,
+                  "velocity_gain": 18.0,
                   "feed_forward_effort": 0.0
                 }
               }
@@ -3084,10 +2675,6 @@
                     "type": "MeshComponent",
                     "data": {
                       "enabled": true,
-                      "update_priority": 0.0,
-                      "fixed_update_priority": 0.0,
-                      "late_update_priority": 0.0,
-                      "before_render_priority": 0.0,
                       "mesh_generated": false,
                       "mesh": {
                         "uuid": "00000000-0000-0000-0003-000000000001",
@@ -3118,10 +2705,6 @@
                     "type": "MeshRenderer",
                     "data": {
                       "enabled": true,
-                      "update_priority": 0.0,
-                      "fixed_update_priority": 0.0,
-                      "late_update_priority": 0.0,
-                      "before_render_priority": 0.0,
                       "material": {
                         "uuid": "spider-leg-material",
                         "name": "Leg",
@@ -3138,10 +2721,6 @@
                     "type": "FEMRigidBodyComponent",
                     "data": {
                       "enabled": true,
-                      "update_priority": 0.0,
-                      "fixed_update_priority": 0.0,
-                      "late_update_priority": 0.0,
-                      "before_render_priority": 0.0,
                       "mass": 0.42,
                       "inertia_diagonal": [
                         0.02,
@@ -3171,10 +2750,10 @@
                         -0.35
                       ],
                       "rotation": [
-                        0.0,
-                        0.3090169943749474,
-                        0.0,
-                        0.9510565162951535
+                        -0.0,
+                        -0.4617486132350339,
+                        -0.0,
+                        0.8870108331782217
                       ]
                     },
                     "scale": [
@@ -3188,10 +2767,6 @@
                         "type": "MeshComponent",
                         "data": {
                           "enabled": true,
-                          "update_priority": 0.0,
-                          "fixed_update_priority": 0.0,
-                          "late_update_priority": 0.0,
-                          "before_render_priority": 0.0,
                           "mesh_generated": false,
                           "mesh": {
                             "uuid": "00000000-0000-0000-0003-000000000002",
@@ -3222,10 +2797,6 @@
                         "type": "MeshRenderer",
                         "data": {
                           "enabled": true,
-                          "update_priority": 0.0,
-                          "fixed_update_priority": 0.0,
-                          "late_update_priority": 0.0,
-                          "before_render_priority": 0.0,
                           "material": {
                             "uuid": "spider-joint-material",
                             "name": "Joint",
@@ -3242,17 +2813,13 @@
                         "type": "RotatorComponent",
                         "data": {
                           "enabled": true,
-                          "update_priority": 0.0,
-                          "fixed_update_priority": 0.0,
-                          "late_update_priority": 0.0,
-                          "before_render_priority": 0.0,
                           "axis": [
                             0.0,
                             1.0,
                             0.0
                           ],
                           "coordinate": [
-                            36.0,
+                            -55.0,
                             -85.0,
                             85.0
                           ],
@@ -3266,17 +2833,6 @@
                             0.0,
                             0.0
                           ],
-                          "mass": 1.0,
-                          "inertia_diagonal": [
-                            0.1,
-                            0.1,
-                            0.1
-                          ],
-                          "center_of_mass": [
-                            0.0,
-                            0.0,
-                            0.0
-                          ],
                           "coordinate_scale": "0.017453292519943295"
                         }
                       },
@@ -3285,12 +2841,8 @@
                         "type": "FEMArticulationMotorComponent",
                         "data": {
                           "enabled": true,
-                          "update_priority": 0.0,
-                          "fixed_update_priority": 0.0,
-                          "late_update_priority": 0.0,
-                          "before_render_priority": 0.0,
                           "commanded_effort": 0.0,
-                          "maximum_effort": 42.0
+                          "maximum_effort": 80.0
                         }
                       },
                       {
@@ -3298,18 +2850,14 @@
                         "type": "FEMJointServoComponent",
                         "data": {
                           "enabled": true,
-                          "update_priority": 0.0,
-                          "fixed_update_priority": 0.0,
-                          "late_update_priority": 0.0,
-                          "before_render_priority": 0.0,
                           "position_control_enabled": true,
                           "integral_control_enabled": false,
-                          "target_coordinate": 36.0,
+                          "target_coordinate": -55.0,
                           "target_velocity": 0.0,
-                          "position_gain": 110.0,
+                          "position_gain": 120.0,
                           "integral_gain": 0.0,
                           "maximum_integral_effort": 10.0,
-                          "velocity_gain": 16.0,
+                          "velocity_gain": 18.0,
                           "feed_forward_effort": 0.0
                         }
                       }
@@ -3349,10 +2897,6 @@
                             "type": "MeshComponent",
                             "data": {
                               "enabled": true,
-                              "update_priority": 0.0,
-                              "fixed_update_priority": 0.0,
-                              "late_update_priority": 0.0,
-                              "before_render_priority": 0.0,
                               "mesh_generated": false,
                               "mesh": {
                                 "uuid": "00000000-0000-0000-0003-000000000001",
@@ -3383,10 +2927,6 @@
                             "type": "MeshRenderer",
                             "data": {
                               "enabled": true,
-                              "update_priority": 0.0,
-                              "fixed_update_priority": 0.0,
-                              "late_update_priority": 0.0,
-                              "before_render_priority": 0.0,
                               "material": {
                                 "uuid": "spider-leg-material",
                                 "name": "Leg",
@@ -3403,10 +2943,6 @@
                             "type": "FEMRigidBodyComponent",
                             "data": {
                               "enabled": true,
-                              "update_priority": 0.0,
-                              "fixed_update_priority": 0.0,
-                              "late_update_priority": 0.0,
-                              "before_render_priority": 0.0,
                               "mass": 0.38,
                               "inertia_diagonal": [
                                 0.018,
@@ -3453,10 +2989,6 @@
                                 "type": "MeshComponent",
                                 "data": {
                                   "enabled": true,
-                                  "update_priority": 0.0,
-                                  "fixed_update_priority": 0.0,
-                                  "late_update_priority": 0.0,
-                                  "before_render_priority": 0.0,
                                   "mesh_generated": false,
                                   "mesh": {
                                     "uuid": "00000000-0000-0000-0003-000000000002",
@@ -3487,10 +3019,6 @@
                                 "type": "MeshRenderer",
                                 "data": {
                                   "enabled": true,
-                                  "update_priority": 0.0,
-                                  "fixed_update_priority": 0.0,
-                                  "late_update_priority": 0.0,
-                                  "before_render_priority": 0.0,
                                   "material": {
                                     "uuid": "spider-leg-material",
                                     "name": "Leg",
@@ -3507,10 +3035,6 @@
                                 "type": "ColliderComponent",
                                 "data": {
                                   "enabled": true,
-                                  "update_priority": 0.0,
-                                  "fixed_update_priority": 0.0,
-                                  "late_update_priority": 0.0,
-                                  "before_render_priority": 0.0,
                                   "collider_type": "Sphere",
                                   "convex_hull_mesh_source": "Field",
                                   "box_size": [
@@ -3556,15 +3080,15 @@
             "flags": 0.0,
             "pose": {
               "position": [
-                0.62,
-                0.42,
+                0.5,
+                0.85,
                 -0.1
               ],
               "rotation": [
-                0.0,
-                0.15643446504023087,
-                0.0,
-                0.9876883405951378
+                0.15792732687907507,
+                -0.43390176451508783,
+                0.3033755722950362,
+                0.8335175344947354
               ]
             },
             "scale": [
@@ -3578,10 +3102,6 @@
                 "type": "MeshComponent",
                 "data": {
                   "enabled": true,
-                  "update_priority": 0.0,
-                  "fixed_update_priority": 0.0,
-                  "late_update_priority": 0.0,
-                  "before_render_priority": 0.0,
                   "mesh_generated": false,
                   "mesh": {
                     "uuid": "00000000-0000-0000-0003-000000000002",
@@ -3612,10 +3132,6 @@
                 "type": "MeshRenderer",
                 "data": {
                   "enabled": true,
-                  "update_priority": 0.0,
-                  "fixed_update_priority": 0.0,
-                  "late_update_priority": 0.0,
-                  "before_render_priority": 0.0,
                   "material": {
                     "uuid": "spider-joint-material",
                     "name": "Joint",
@@ -3632,40 +3148,25 @@
                 "type": "RotatorComponent",
                 "data": {
                   "enabled": true,
-                  "update_priority": 0.0,
-                  "fixed_update_priority": 0.0,
-                  "late_update_priority": 0.0,
-                  "before_render_priority": 0.0,
                   "axis": [
                     0.0,
                     1.0,
                     0.0
                   ],
                   "coordinate": [
-                    18.0,
+                    -55.0,
                     -85.0,
                     85.0
                   ],
                   "origin_position": [
-                    0.62,
-                    0.42,
+                    0.5,
+                    0.85,
                     -0.1
                   ],
                   "origin_rotation": [
                     0.0,
                     0.0,
-                    0.0
-                  ],
-                  "mass": 1.0,
-                  "inertia_diagonal": [
-                    0.1,
-                    0.1,
-                    0.1
-                  ],
-                  "center_of_mass": [
-                    0.0,
-                    0.0,
-                    0.0
+                    40.0
                   ],
                   "coordinate_scale": "0.017453292519943295"
                 }
@@ -3675,12 +3176,8 @@
                 "type": "FEMArticulationMotorComponent",
                 "data": {
                   "enabled": true,
-                  "update_priority": 0.0,
-                  "fixed_update_priority": 0.0,
-                  "late_update_priority": 0.0,
-                  "before_render_priority": 0.0,
                   "commanded_effort": 0.0,
-                  "maximum_effort": 42.0
+                  "maximum_effort": 80.0
                 }
               },
               {
@@ -3688,18 +3185,14 @@
                 "type": "FEMJointServoComponent",
                 "data": {
                   "enabled": true,
-                  "update_priority": 0.0,
-                  "fixed_update_priority": 0.0,
-                  "late_update_priority": 0.0,
-                  "before_render_priority": 0.0,
                   "position_control_enabled": true,
                   "integral_control_enabled": false,
-                  "target_coordinate": 18.0,
+                  "target_coordinate": -55.0,
                   "target_velocity": 0.0,
-                  "position_gain": 110.0,
+                  "position_gain": 120.0,
                   "integral_gain": 0.0,
                   "maximum_integral_effort": 10.0,
-                  "velocity_gain": 16.0,
+                  "velocity_gain": 18.0,
                   "feed_forward_effort": 0.0
                 }
               }
@@ -3739,10 +3232,6 @@
                     "type": "MeshComponent",
                     "data": {
                       "enabled": true,
-                      "update_priority": 0.0,
-                      "fixed_update_priority": 0.0,
-                      "late_update_priority": 0.0,
-                      "before_render_priority": 0.0,
                       "mesh_generated": false,
                       "mesh": {
                         "uuid": "00000000-0000-0000-0003-000000000001",
@@ -3773,10 +3262,6 @@
                     "type": "MeshRenderer",
                     "data": {
                       "enabled": true,
-                      "update_priority": 0.0,
-                      "fixed_update_priority": 0.0,
-                      "late_update_priority": 0.0,
-                      "before_render_priority": 0.0,
                       "material": {
                         "uuid": "spider-leg-material",
                         "name": "Leg",
@@ -3793,10 +3278,6 @@
                     "type": "FEMRigidBodyComponent",
                     "data": {
                       "enabled": true,
-                      "update_priority": 0.0,
-                      "fixed_update_priority": 0.0,
-                      "late_update_priority": 0.0,
-                      "before_render_priority": 0.0,
                       "mass": 0.42,
                       "inertia_diagonal": [
                         0.02,
@@ -3827,9 +3308,9 @@
                       ],
                       "rotation": [
                         0.0,
-                        -0.3090169943749474,
+                        0.4617486132350339,
                         0.0,
-                        0.9510565162951535
+                        0.8870108331782217
                       ]
                     },
                     "scale": [
@@ -3843,10 +3324,6 @@
                         "type": "MeshComponent",
                         "data": {
                           "enabled": true,
-                          "update_priority": 0.0,
-                          "fixed_update_priority": 0.0,
-                          "late_update_priority": 0.0,
-                          "before_render_priority": 0.0,
                           "mesh_generated": false,
                           "mesh": {
                             "uuid": "00000000-0000-0000-0003-000000000002",
@@ -3877,10 +3354,6 @@
                         "type": "MeshRenderer",
                         "data": {
                           "enabled": true,
-                          "update_priority": 0.0,
-                          "fixed_update_priority": 0.0,
-                          "late_update_priority": 0.0,
-                          "before_render_priority": 0.0,
                           "material": {
                             "uuid": "spider-joint-material",
                             "name": "Joint",
@@ -3897,17 +3370,13 @@
                         "type": "RotatorComponent",
                         "data": {
                           "enabled": true,
-                          "update_priority": 0.0,
-                          "fixed_update_priority": 0.0,
-                          "late_update_priority": 0.0,
-                          "before_render_priority": 0.0,
                           "axis": [
                             0.0,
                             1.0,
                             0.0
                           ],
                           "coordinate": [
-                            -36.0,
+                            55.0,
                             -85.0,
                             85.0
                           ],
@@ -3921,17 +3390,6 @@
                             0.0,
                             0.0
                           ],
-                          "mass": 1.0,
-                          "inertia_diagonal": [
-                            0.1,
-                            0.1,
-                            0.1
-                          ],
-                          "center_of_mass": [
-                            0.0,
-                            0.0,
-                            0.0
-                          ],
                           "coordinate_scale": "0.017453292519943295"
                         }
                       },
@@ -3940,12 +3398,8 @@
                         "type": "FEMArticulationMotorComponent",
                         "data": {
                           "enabled": true,
-                          "update_priority": 0.0,
-                          "fixed_update_priority": 0.0,
-                          "late_update_priority": 0.0,
-                          "before_render_priority": 0.0,
                           "commanded_effort": 0.0,
-                          "maximum_effort": 42.0
+                          "maximum_effort": 80.0
                         }
                       },
                       {
@@ -3953,18 +3407,14 @@
                         "type": "FEMJointServoComponent",
                         "data": {
                           "enabled": true,
-                          "update_priority": 0.0,
-                          "fixed_update_priority": 0.0,
-                          "late_update_priority": 0.0,
-                          "before_render_priority": 0.0,
                           "position_control_enabled": true,
                           "integral_control_enabled": false,
-                          "target_coordinate": -36.0,
+                          "target_coordinate": 55.0,
                           "target_velocity": 0.0,
-                          "position_gain": 110.0,
+                          "position_gain": 120.0,
                           "integral_gain": 0.0,
                           "maximum_integral_effort": 10.0,
-                          "velocity_gain": 16.0,
+                          "velocity_gain": 18.0,
                           "feed_forward_effort": 0.0
                         }
                       }
@@ -4004,10 +3454,6 @@
                             "type": "MeshComponent",
                             "data": {
                               "enabled": true,
-                              "update_priority": 0.0,
-                              "fixed_update_priority": 0.0,
-                              "late_update_priority": 0.0,
-                              "before_render_priority": 0.0,
                               "mesh_generated": false,
                               "mesh": {
                                 "uuid": "00000000-0000-0000-0003-000000000001",
@@ -4038,10 +3484,6 @@
                             "type": "MeshRenderer",
                             "data": {
                               "enabled": true,
-                              "update_priority": 0.0,
-                              "fixed_update_priority": 0.0,
-                              "late_update_priority": 0.0,
-                              "before_render_priority": 0.0,
                               "material": {
                                 "uuid": "spider-leg-material",
                                 "name": "Leg",
@@ -4058,10 +3500,6 @@
                             "type": "FEMRigidBodyComponent",
                             "data": {
                               "enabled": true,
-                              "update_priority": 0.0,
-                              "fixed_update_priority": 0.0,
-                              "late_update_priority": 0.0,
-                              "before_render_priority": 0.0,
                               "mass": 0.38,
                               "inertia_diagonal": [
                                 0.018,
@@ -4108,10 +3546,6 @@
                                 "type": "MeshComponent",
                                 "data": {
                                   "enabled": true,
-                                  "update_priority": 0.0,
-                                  "fixed_update_priority": 0.0,
-                                  "late_update_priority": 0.0,
-                                  "before_render_priority": 0.0,
                                   "mesh_generated": false,
                                   "mesh": {
                                     "uuid": "00000000-0000-0000-0003-000000000002",
@@ -4142,10 +3576,6 @@
                                 "type": "MeshRenderer",
                                 "data": {
                                   "enabled": true,
-                                  "update_priority": 0.0,
-                                  "fixed_update_priority": 0.0,
-                                  "late_update_priority": 0.0,
-                                  "before_render_priority": 0.0,
                                   "material": {
                                     "uuid": "spider-leg-material",
                                     "name": "Leg",
@@ -4162,10 +3592,6 @@
                                 "type": "ColliderComponent",
                                 "data": {
                                   "enabled": true,
-                                  "update_priority": 0.0,
-                                  "fixed_update_priority": 0.0,
-                                  "late_update_priority": 0.0,
-                                  "before_render_priority": 0.0,
                                   "collider_type": "Sphere",
                                   "convex_hull_mesh_source": "Field",
                                   "box_size": [
@@ -4211,14 +3637,14 @@
             "flags": 0.0,
             "pose": {
               "position": [
-                -0.34,
-                -0.52,
+                -0.26,
+                -0.92,
                 0.02
               ],
               "rotation": [
                 -0.48480962024633706,
-                0.0,
-                0.0,
+                -0.0,
+                -0.0,
                 0.8746197071393957
               ]
             },
@@ -4233,10 +3659,6 @@
                 "type": "MeshComponent",
                 "data": {
                   "enabled": true,
-                  "update_priority": 0.0,
-                  "fixed_update_priority": 0.0,
-                  "late_update_priority": 0.0,
-                  "before_render_priority": 0.0,
                   "mesh_generated": false,
                   "mesh": {
                     "uuid": "00000000-0000-0000-0003-000000000002",
@@ -4267,10 +3689,6 @@
                 "type": "MeshRenderer",
                 "data": {
                   "enabled": true,
-                  "update_priority": 0.0,
-                  "fixed_update_priority": 0.0,
-                  "late_update_priority": 0.0,
-                  "before_render_priority": 0.0,
                   "material": {
                     "uuid": "spider-joint-material",
                     "name": "Joint",
@@ -4287,10 +3705,6 @@
                 "type": "RotatorComponent",
                 "data": {
                   "enabled": true,
-                  "update_priority": 0.0,
-                  "fixed_update_priority": 0.0,
-                  "late_update_priority": 0.0,
-                  "before_render_priority": 0.0,
                   "axis": [
                     1.0,
                     0.0,
@@ -4302,22 +3716,11 @@
                     85.0
                   ],
                   "origin_position": [
-                    -0.34,
-                    -0.52,
+                    -0.26,
+                    -0.92,
                     0.02
                   ],
                   "origin_rotation": [
-                    0.0,
-                    0.0,
-                    0.0
-                  ],
-                  "mass": 1.0,
-                  "inertia_diagonal": [
-                    0.1,
-                    0.1,
-                    0.1
-                  ],
-                  "center_of_mass": [
                     0.0,
                     0.0,
                     0.0
@@ -4330,10 +3733,6 @@
                 "type": "FEMArticulationMotorComponent",
                 "data": {
                   "enabled": true,
-                  "update_priority": 0.0,
-                  "fixed_update_priority": 0.0,
-                  "late_update_priority": 0.0,
-                  "before_render_priority": 0.0,
                   "commanded_effort": 0.0,
                   "maximum_effort": 24.0
                 }
@@ -4343,18 +3742,14 @@
                 "type": "FEMJointServoComponent",
                 "data": {
                   "enabled": true,
-                  "update_priority": 0.0,
-                  "fixed_update_priority": 0.0,
-                  "late_update_priority": 0.0,
-                  "before_render_priority": 0.0,
                   "position_control_enabled": true,
                   "integral_control_enabled": false,
                   "target_coordinate": -58.0,
                   "target_velocity": 0.0,
-                  "position_gain": 110.0,
+                  "position_gain": 120.0,
                   "integral_gain": 0.0,
                   "maximum_integral_effort": 10.0,
-                  "velocity_gain": 16.0,
+                  "velocity_gain": 18.0,
                   "feed_forward_effort": 0.0
                 }
               }
@@ -4394,10 +3789,6 @@
                     "type": "MeshComponent",
                     "data": {
                       "enabled": true,
-                      "update_priority": 0.0,
-                      "fixed_update_priority": 0.0,
-                      "late_update_priority": 0.0,
-                      "before_render_priority": 0.0,
                       "mesh_generated": false,
                       "mesh": {
                         "uuid": "00000000-0000-0000-0003-000000000001",
@@ -4428,10 +3819,6 @@
                     "type": "MeshRenderer",
                     "data": {
                       "enabled": true,
-                      "update_priority": 0.0,
-                      "fixed_update_priority": 0.0,
-                      "late_update_priority": 0.0,
-                      "before_render_priority": 0.0,
                       "material": {
                         "uuid": "spider-arm-material",
                         "name": "Arm",
@@ -4448,10 +3835,6 @@
                     "type": "FEMRigidBodyComponent",
                     "data": {
                       "enabled": true,
-                      "update_priority": 0.0,
-                      "fixed_update_priority": 0.0,
-                      "late_update_priority": 0.0,
-                      "before_render_priority": 0.0,
                       "mass": 0.32,
                       "inertia_diagonal": [
                         0.012,
@@ -4498,10 +3881,6 @@
                         "type": "MeshComponent",
                         "data": {
                           "enabled": true,
-                          "update_priority": 0.0,
-                          "fixed_update_priority": 0.0,
-                          "late_update_priority": 0.0,
-                          "before_render_priority": 0.0,
                           "mesh_generated": false,
                           "mesh": {
                             "uuid": "00000000-0000-0000-0003-000000000002",
@@ -4532,10 +3911,6 @@
                         "type": "MeshRenderer",
                         "data": {
                           "enabled": true,
-                          "update_priority": 0.0,
-                          "fixed_update_priority": 0.0,
-                          "late_update_priority": 0.0,
-                          "before_render_priority": 0.0,
                           "material": {
                             "uuid": "spider-joint-material",
                             "name": "Joint",
@@ -4552,10 +3927,6 @@
                         "type": "RotatorComponent",
                         "data": {
                           "enabled": true,
-                          "update_priority": 0.0,
-                          "fixed_update_priority": 0.0,
-                          "late_update_priority": 0.0,
-                          "before_render_priority": 0.0,
                           "axis": [
                             1.0,
                             0.0,
@@ -4576,17 +3947,6 @@
                             0.0,
                             0.0
                           ],
-                          "mass": 1.0,
-                          "inertia_diagonal": [
-                            0.1,
-                            0.1,
-                            0.1
-                          ],
-                          "center_of_mass": [
-                            0.0,
-                            0.0,
-                            0.0
-                          ],
                           "coordinate_scale": "0.017453292519943295"
                         }
                       },
@@ -4595,10 +3955,6 @@
                         "type": "FEMArticulationMotorComponent",
                         "data": {
                           "enabled": true,
-                          "update_priority": 0.0,
-                          "fixed_update_priority": 0.0,
-                          "late_update_priority": 0.0,
-                          "before_render_priority": 0.0,
                           "commanded_effort": 0.0,
                           "maximum_effort": 24.0
                         }
@@ -4608,18 +3964,14 @@
                         "type": "FEMJointServoComponent",
                         "data": {
                           "enabled": true,
-                          "update_priority": 0.0,
-                          "fixed_update_priority": 0.0,
-                          "late_update_priority": 0.0,
-                          "before_render_priority": 0.0,
                           "position_control_enabled": true,
                           "integral_control_enabled": false,
                           "target_coordinate": 72.0,
                           "target_velocity": 0.0,
-                          "position_gain": 110.0,
+                          "position_gain": 120.0,
                           "integral_gain": 0.0,
                           "maximum_integral_effort": 10.0,
-                          "velocity_gain": 16.0,
+                          "velocity_gain": 18.0,
                           "feed_forward_effort": 0.0
                         }
                       }
@@ -4659,10 +4011,6 @@
                             "type": "MeshComponent",
                             "data": {
                               "enabled": true,
-                              "update_priority": 0.0,
-                              "fixed_update_priority": 0.0,
-                              "late_update_priority": 0.0,
-                              "before_render_priority": 0.0,
                               "mesh_generated": false,
                               "mesh": {
                                 "uuid": "00000000-0000-0000-0003-000000000001",
@@ -4693,10 +4041,6 @@
                             "type": "MeshRenderer",
                             "data": {
                               "enabled": true,
-                              "update_priority": 0.0,
-                              "fixed_update_priority": 0.0,
-                              "late_update_priority": 0.0,
-                              "before_render_priority": 0.0,
                               "material": {
                                 "uuid": "spider-arm-material",
                                 "name": "Arm",
@@ -4713,10 +4057,6 @@
                             "type": "FEMRigidBodyComponent",
                             "data": {
                               "enabled": true,
-                              "update_priority": 0.0,
-                              "fixed_update_priority": 0.0,
-                              "late_update_priority": 0.0,
-                              "before_render_priority": 0.0,
                               "mass": 0.28,
                               "inertia_diagonal": [
                                 0.01,
@@ -4763,10 +4103,6 @@
                                 "type": "MeshComponent",
                                 "data": {
                                   "enabled": true,
-                                  "update_priority": 0.0,
-                                  "fixed_update_priority": 0.0,
-                                  "late_update_priority": 0.0,
-                                  "before_render_priority": 0.0,
                                   "mesh_generated": false,
                                   "mesh": {
                                     "uuid": "00000000-0000-0000-0003-000000000002",
@@ -4797,10 +4133,6 @@
                                 "type": "MeshRenderer",
                                 "data": {
                                   "enabled": true,
-                                  "update_priority": 0.0,
-                                  "fixed_update_priority": 0.0,
-                                  "late_update_priority": 0.0,
-                                  "before_render_priority": 0.0,
                                   "material": {
                                     "uuid": "spider-arm-material",
                                     "name": "Arm",
@@ -4834,14 +4166,14 @@
             "flags": 0.0,
             "pose": {
               "position": [
-                0.34,
-                -0.52,
+                0.26,
+                -0.92,
                 0.02
               ],
               "rotation": [
                 -0.48480962024633706,
-                0.0,
-                0.0,
+                -0.0,
+                -0.0,
                 0.8746197071393957
               ]
             },
@@ -4856,10 +4188,6 @@
                 "type": "MeshComponent",
                 "data": {
                   "enabled": true,
-                  "update_priority": 0.0,
-                  "fixed_update_priority": 0.0,
-                  "late_update_priority": 0.0,
-                  "before_render_priority": 0.0,
                   "mesh_generated": false,
                   "mesh": {
                     "uuid": "00000000-0000-0000-0003-000000000002",
@@ -4890,10 +4218,6 @@
                 "type": "MeshRenderer",
                 "data": {
                   "enabled": true,
-                  "update_priority": 0.0,
-                  "fixed_update_priority": 0.0,
-                  "late_update_priority": 0.0,
-                  "before_render_priority": 0.0,
                   "material": {
                     "uuid": "spider-joint-material",
                     "name": "Joint",
@@ -4910,10 +4234,6 @@
                 "type": "RotatorComponent",
                 "data": {
                   "enabled": true,
-                  "update_priority": 0.0,
-                  "fixed_update_priority": 0.0,
-                  "late_update_priority": 0.0,
-                  "before_render_priority": 0.0,
                   "axis": [
                     1.0,
                     0.0,
@@ -4925,22 +4245,11 @@
                     85.0
                   ],
                   "origin_position": [
-                    0.34,
-                    -0.52,
+                    0.26,
+                    -0.92,
                     0.02
                   ],
                   "origin_rotation": [
-                    0.0,
-                    0.0,
-                    0.0
-                  ],
-                  "mass": 1.0,
-                  "inertia_diagonal": [
-                    0.1,
-                    0.1,
-                    0.1
-                  ],
-                  "center_of_mass": [
                     0.0,
                     0.0,
                     0.0
@@ -4953,10 +4262,6 @@
                 "type": "FEMArticulationMotorComponent",
                 "data": {
                   "enabled": true,
-                  "update_priority": 0.0,
-                  "fixed_update_priority": 0.0,
-                  "late_update_priority": 0.0,
-                  "before_render_priority": 0.0,
                   "commanded_effort": 0.0,
                   "maximum_effort": 24.0
                 }
@@ -4966,18 +4271,14 @@
                 "type": "FEMJointServoComponent",
                 "data": {
                   "enabled": true,
-                  "update_priority": 0.0,
-                  "fixed_update_priority": 0.0,
-                  "late_update_priority": 0.0,
-                  "before_render_priority": 0.0,
                   "position_control_enabled": true,
                   "integral_control_enabled": false,
                   "target_coordinate": -58.0,
                   "target_velocity": 0.0,
-                  "position_gain": 110.0,
+                  "position_gain": 120.0,
                   "integral_gain": 0.0,
                   "maximum_integral_effort": 10.0,
-                  "velocity_gain": 16.0,
+                  "velocity_gain": 18.0,
                   "feed_forward_effort": 0.0
                 }
               }
@@ -5017,10 +4318,6 @@
                     "type": "MeshComponent",
                     "data": {
                       "enabled": true,
-                      "update_priority": 0.0,
-                      "fixed_update_priority": 0.0,
-                      "late_update_priority": 0.0,
-                      "before_render_priority": 0.0,
                       "mesh_generated": false,
                       "mesh": {
                         "uuid": "00000000-0000-0000-0003-000000000001",
@@ -5051,10 +4348,6 @@
                     "type": "MeshRenderer",
                     "data": {
                       "enabled": true,
-                      "update_priority": 0.0,
-                      "fixed_update_priority": 0.0,
-                      "late_update_priority": 0.0,
-                      "before_render_priority": 0.0,
                       "material": {
                         "uuid": "spider-arm-material",
                         "name": "Arm",
@@ -5071,10 +4364,6 @@
                     "type": "FEMRigidBodyComponent",
                     "data": {
                       "enabled": true,
-                      "update_priority": 0.0,
-                      "fixed_update_priority": 0.0,
-                      "late_update_priority": 0.0,
-                      "before_render_priority": 0.0,
                       "mass": 0.32,
                       "inertia_diagonal": [
                         0.012,
@@ -5121,10 +4410,6 @@
                         "type": "MeshComponent",
                         "data": {
                           "enabled": true,
-                          "update_priority": 0.0,
-                          "fixed_update_priority": 0.0,
-                          "late_update_priority": 0.0,
-                          "before_render_priority": 0.0,
                           "mesh_generated": false,
                           "mesh": {
                             "uuid": "00000000-0000-0000-0003-000000000002",
@@ -5155,10 +4440,6 @@
                         "type": "MeshRenderer",
                         "data": {
                           "enabled": true,
-                          "update_priority": 0.0,
-                          "fixed_update_priority": 0.0,
-                          "late_update_priority": 0.0,
-                          "before_render_priority": 0.0,
                           "material": {
                             "uuid": "spider-joint-material",
                             "name": "Joint",
@@ -5175,10 +4456,6 @@
                         "type": "RotatorComponent",
                         "data": {
                           "enabled": true,
-                          "update_priority": 0.0,
-                          "fixed_update_priority": 0.0,
-                          "late_update_priority": 0.0,
-                          "before_render_priority": 0.0,
                           "axis": [
                             1.0,
                             0.0,
@@ -5199,17 +4476,6 @@
                             0.0,
                             0.0
                           ],
-                          "mass": 1.0,
-                          "inertia_diagonal": [
-                            0.1,
-                            0.1,
-                            0.1
-                          ],
-                          "center_of_mass": [
-                            0.0,
-                            0.0,
-                            0.0
-                          ],
                           "coordinate_scale": "0.017453292519943295"
                         }
                       },
@@ -5218,10 +4484,6 @@
                         "type": "FEMArticulationMotorComponent",
                         "data": {
                           "enabled": true,
-                          "update_priority": 0.0,
-                          "fixed_update_priority": 0.0,
-                          "late_update_priority": 0.0,
-                          "before_render_priority": 0.0,
                           "commanded_effort": 0.0,
                           "maximum_effort": 24.0
                         }
@@ -5231,18 +4493,14 @@
                         "type": "FEMJointServoComponent",
                         "data": {
                           "enabled": true,
-                          "update_priority": 0.0,
-                          "fixed_update_priority": 0.0,
-                          "late_update_priority": 0.0,
-                          "before_render_priority": 0.0,
                           "position_control_enabled": true,
                           "integral_control_enabled": false,
                           "target_coordinate": 72.0,
                           "target_velocity": 0.0,
-                          "position_gain": 110.0,
+                          "position_gain": 120.0,
                           "integral_gain": 0.0,
                           "maximum_integral_effort": 10.0,
-                          "velocity_gain": 16.0,
+                          "velocity_gain": 18.0,
                           "feed_forward_effort": 0.0
                         }
                       }
@@ -5282,10 +4540,6 @@
                             "type": "MeshComponent",
                             "data": {
                               "enabled": true,
-                              "update_priority": 0.0,
-                              "fixed_update_priority": 0.0,
-                              "late_update_priority": 0.0,
-                              "before_render_priority": 0.0,
                               "mesh_generated": false,
                               "mesh": {
                                 "uuid": "00000000-0000-0000-0003-000000000001",
@@ -5316,10 +4570,6 @@
                             "type": "MeshRenderer",
                             "data": {
                               "enabled": true,
-                              "update_priority": 0.0,
-                              "fixed_update_priority": 0.0,
-                              "late_update_priority": 0.0,
-                              "before_render_priority": 0.0,
                               "material": {
                                 "uuid": "spider-arm-material",
                                 "name": "Arm",
@@ -5336,10 +4586,6 @@
                             "type": "FEMRigidBodyComponent",
                             "data": {
                               "enabled": true,
-                              "update_priority": 0.0,
-                              "fixed_update_priority": 0.0,
-                              "late_update_priority": 0.0,
-                              "before_render_priority": 0.0,
                               "mass": 0.28,
                               "inertia_diagonal": [
                                 0.01,
@@ -5386,10 +4632,6 @@
                                 "type": "MeshComponent",
                                 "data": {
                                   "enabled": true,
-                                  "update_priority": 0.0,
-                                  "fixed_update_priority": 0.0,
-                                  "late_update_priority": 0.0,
-                                  "before_render_priority": 0.0,
                                   "mesh_generated": false,
                                   "mesh": {
                                     "uuid": "00000000-0000-0000-0003-000000000002",
@@ -5420,10 +4662,6 @@
                                 "type": "MeshRenderer",
                                 "data": {
                                   "enabled": true,
-                                  "update_priority": 0.0,
-                                  "fixed_update_priority": 0.0,
-                                  "late_update_priority": 0.0,
-                                  "before_render_priority": 0.0,
                                   "material": {
                                     "uuid": "spider-arm-material",
                                     "name": "Arm",
@@ -5481,10 +4719,6 @@
             "type": "LightComponent",
             "data": {
               "enabled": true,
-              "update_priority": 0.0,
-              "fixed_update_priority": 0.0,
-              "late_update_priority": 0.0,
-              "before_render_priority": 0.0,
               "light_type": "directional",
               "color": [
                 1.0,
@@ -5498,7 +4732,7 @@
               "shadows_map_resolution": 1024.0,
               "cascade_count": 3.0,
               "max_distance": 50.0,
-              "split_lambda": 0.699999988079071,
+              "split_lambda": 0.7,
               "cascade_blend": true
             }
           }
@@ -5516,9 +4750,9 @@
         "flags": 0.0,
         "pose": {
           "position": [
-            3.5,
-            -8.0,
-            3.0
+            2.8,
+            -6.4,
+            2.7
           ],
           "rotation": [
             -0.120279,
@@ -5538,14 +4772,10 @@
             "type": "CameraComponent",
             "data": {
               "enabled": true,
-              "update_priority": 0.0,
-              "fixed_update_priority": 0.0,
-              "late_update_priority": 0.0,
-              "before_render_priority": 0.0,
               "near_clip": 0.1,
               "far_clip": 100.0,
               "ortho_size": 5.0,
-              "fov_x_degrees": 59.99999999999999,
+              "fov_x_degrees": 60.0,
               "fov_y_degrees": 48.0,
               "fov_mode": "FixHorizontal",
               "layer_mask": "0xffffffffffffffff",
@@ -5588,16 +4818,12 @@
             "type": "FEMPhysicsWorldComponent",
             "data": {
               "enabled": true,
-              "update_priority": 0.0,
-              "fixed_update_priority": 0.0,
-              "late_update_priority": 0.0,
-              "before_render_priority": 0.0,
               "gravity": [
                 0.0,
                 0.0,
                 -9.81
               ],
-              "contact_friction_coefficient": 0.9,
+              "contact_friction_coefficient": 0.7,
               "collision_layer_mask": "0xffffffffffffffff",
               "adjacent_unit_collision_enabled": false
             }
@@ -5605,16 +4831,6 @@
         ]
       }
     ],
-    "layer_names": {},
-    "flag_names": {},
-    "metadata": {
-      "termin": {
-        "editor": {
-          "entities_data": null,
-          "viewport_camera_name": "camera"
-        }
-      }
-    },
     "extensions": {
       "render_mount": {
         "pipeline_templates": [],
@@ -5645,9 +4861,9 @@
             "color_format": "rgba8",
             "depth_format": "depth24",
             "clear_color": [
-              0.00800000037997961,
-              0.012000000104308128,
-              0.02800000086426735,
+              0.008,
+              0.012,
+              0.028,
               1.0
             ],
             "clear_depth": 1.0,
@@ -5659,115 +4875,53 @@
       },
       "render_state": {
         "background_color": [
-          0.00800000037997961,
-          0.012000000104308128,
-          0.02800000086426735,
+          0.008,
+          0.012,
+          0.028,
           1.0
         ],
         "lighting": {
           "ambient_color": [
-            0.30000001192092896,
-            0.3799999952316284,
-            0.5799999833106995
+            0.3,
+            0.38,
+            0.58
           ],
-          "ambient_intensity": 0.23999999463558197,
+          "ambient_intensity": 0.42,
           "shadow_settings": {
             "method": 1.0,
-            "softness": 1.399999976158142,
-            "bias": 0.0010000000474974513
+            "softness": 1.4,
+            "bias": 0.001
           }
         },
         "skybox": {
           "type": 1.0,
           "color": [
-            0.00800000037997961,
-            0.012000000104308128,
-            0.02800000086426735
+            0.008,
+            0.012,
+            0.028
           ],
           "top_color": [
-            0.11999999731779099,
-            0.20000000298023224,
-            0.41999998688697815
+            0.12,
+            0.2,
+            0.42
           ],
           "bottom_color": [
-            0.11999999731779099,
-            0.07999999821186066,
-            0.10000000149011612
+            0.12,
+            0.08,
+            0.1
           ]
         }
       },
       "collision_world": {}
-    }
-  },
-  "editor": {
-    "camera": {
-      "position": [
-        -14.812629975163633,
-        6.048163935355209,
-        7.465457197059651
-      ],
-      "rotation": [
-        -0.13391729296899121,
-        0.1891381754638516,
-        -0.7939189609299298,
-        0.562125958039658
-      ],
-      "radius": 19.5,
-      "editor_entities": {
-        "camera": [
-          {
-            "source_id": "30e760e8-f19c-4123-aa1d-fdf03ee3200a",
-            "type": "CameraComponent",
-            "data": {
-              "enabled": true,
-              "update_priority": 0,
-              "fixed_update_priority": 0,
-              "late_update_priority": 0,
-              "before_render_priority": 0,
-              "near_clip": 0.1,
-              "far_clip": 100.0,
-              "ortho_size": 5.0,
-              "fov_x_degrees": 59.99999999999999,
-              "fov_y_degrees": 45.0,
-              "fov_mode": "FixHorizontal",
-              "layer_mask": "0xffffffffffffffff",
-              "render_category_mask": "0xfffffffffffffffe"
-            }
-          },
-          {
-            "source_id": "6b960c94-cf0f-4f27-9627-a758799e0caa",
-            "type": "OrbitCameraController",
-            "data": {
-              "enabled": true,
-              "update_priority": 0,
-              "fixed_update_priority": 0,
-              "late_update_priority": 0,
-              "before_render_priority": 0,
-              "radius": 19.5,
-              "min_radius": 1.0,
-              "max_radius": 100.0,
-              "orbit_mouse_button": 2,
-              "pan_mouse_button": 1,
-              "horizon_lock": true
-            }
-          },
-          {
-            "source_id": "856d9277-09b3-4ab3-9198-a40f7bc419e7",
-            "type": "EditorCameraUIController",
-            "data": {
-              "enabled": true,
-              "update_priority": 0,
-              "fixed_update_priority": 0,
-              "late_update_priority": 0,
-              "before_render_priority": 0,
-              "colliders_enabled": false,
-              "wireframe_enabled": false,
-              "navmesh_enabled": true,
-              "ortho_enabled": false,
-              "gizmo_world_orientation_enabled": false
-            }
-          }
-        ]
+    },
+    "flag_names": {},
+    "layer_names": {},
+    "metadata": {
+      "termin": {
+        "editor": {
+          "entities_data": null,
+          "viewport_camera_name": "camera"
+        }
       }
     }
   }

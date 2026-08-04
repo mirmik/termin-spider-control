@@ -46,6 +46,17 @@ def quaternion(axis: tuple[float, float, float], degrees: float) -> list[float]:
     return [axis[0] * scale, axis[1] * scale, axis[2] * scale, math.cos(half)]
 
 
+def quaternion_multiply(left: list[float], right: list[float]) -> list[float]:
+    lx, ly, lz, lw = left
+    rx, ry, rz, rw = right
+    return [
+        lw * rx + lx * rw + ly * rz - lz * ry,
+        lw * ry - lx * rz + ly * rw + lz * rx,
+        lw * rz + lx * ry - ly * rx + lz * rw,
+        lw * rw - lx * rx - ly * ry - lz * rz,
+    ]
+
+
 def component(source_id: str, type_name: str, data: dict[str, Any]) -> dict[str, Any]:
     return {"source_id": source_id, "type": type_name, "data": data}
 
@@ -87,6 +98,7 @@ def visual(
     material_name: str,
     *,
     cast_shadow: bool = True,
+    offset: list[float] | None = None,
 ) -> list[dict[str, Any]]:
     material_uuid, display_name = MATERIALS[material_name]
     return [
@@ -98,7 +110,7 @@ def visual(
                 "mesh_generated": False,
                 "mesh": mesh,
                 "mesh_offset_enabled": True,
-                "mesh_offset_position": [0.0, 0.0, 0.0],
+                "mesh_offset_position": offset or [0.0, 0.0, 0.0],
                 "mesh_offset_euler": [0.0, 0.0, 0.0],
                 "mesh_offset_scale": scale,
             },
@@ -142,6 +154,7 @@ def joint_components(
     coordinate: float,
     origin: list[float],
     effort: float,
+    origin_rotation: list[float] | None = None,
 ) -> list[dict[str, Any]]:
     return [
         *visual(key, SPHERE, [0.16, 0.16, 0.16], "joint"),
@@ -153,7 +166,10 @@ def joint_components(
                 "axis": list(axis),
                 "coordinate": [coordinate, -85.0, 85.0],
                 "origin_position": origin,
-                "origin_rotation": [0.0, 0.0, 0.0],
+                # KinematicUnitComponent stores this internally as a
+                # quaternion, but its serialized inspect contract is XYZ
+                # Euler angles in degrees.
+                "origin_rotation": origin_rotation or [0.0, 0.0, 0.0],
                 "coordinate_scale": DEG_TO_RAD,
             },
         ),
@@ -175,21 +191,31 @@ def joint_components(
                 "integral_control_enabled": False,
                 "target_coordinate": coordinate,
                 "target_velocity": 0.0,
-                "position_gain": 110.0,
+                "position_gain": 120.0,
                 "integral_gain": 0.0,
                 "maximum_integral_effort": 10.0,
-                "velocity_gain": 16.0,
+                "velocity_gain": 18.0,
                 "feed_forward_effort": 0.0,
             },
         ),
     ]
 
 
-def make_leg(label: str, key: str, x: float, y: float, side: float) -> dict[str, Any]:
+def make_leg(
+    label: str,
+    key: str,
+    x: float,
+    y: float,
+    side: float,
+    yaw_degrees: float,
+) -> dict[str, Any]:
     half_length = 0.35
-    hip_angle = 18.0 * side
-    knee_angle = -36.0 * side
+    # The old spider layout used long, nearly horizontal thighs with the knees
+    # well outside the body.  The lower links then fold back toward vertical.
+    hip_angle = -55.0 * side
+    knee_angle = 55.0 * side
     axis = (0.0, 1.0, 0.0)
+    yaw_rotation = quaternion((0.0, 0.0, 1.0), yaw_degrees)
     foot = entity(
         f"{key}-foot-effector",
         f"{label} Foot Effector",
@@ -228,7 +254,7 @@ def make_leg(label: str, key: str, x: float, y: float, side: float) -> dict[str,
         f"{label} Knee",
         knee_origin,
         quaternion(axis, knee_angle),
-        joint_components(f"{key}-knee", axis, knee_angle, knee_origin, 42.0),
+        joint_components(f"{key}-knee", axis, knee_angle, knee_origin, 80.0),
         [lower],
     )
     upper = entity(
@@ -246,8 +272,15 @@ def make_leg(label: str, key: str, x: float, y: float, side: float) -> dict[str,
         f"{key}-hip",
         f"{label} Hip",
         hip_origin,
-        quaternion(axis, hip_angle),
-        joint_components(f"{key}-hip", axis, hip_angle, hip_origin, 42.0),
+        quaternion_multiply(yaw_rotation, quaternion(axis, hip_angle)),
+        joint_components(
+            f"{key}-hip",
+            axis,
+            hip_angle,
+            hip_origin,
+            80.0,
+            [0.0, 0.0, yaw_degrees],
+        ),
         [upper],
     )
 
@@ -292,7 +325,7 @@ def make_arm(label: str, key: str, x: float) -> dict[str, Any]:
         ],
         children=[elbow],
     )
-    shoulder_origin = [x, -0.52, 0.02]
+    shoulder_origin = [x, -0.92, 0.02]
     return entity(
         f"{key}-shoulder",
         f"{label} Shoulder",
@@ -332,23 +365,36 @@ def make_ground() -> dict[str, Any]:
 
 def make_robot() -> dict[str, Any]:
     legs = [
-        make_leg("Front Left", "front-left", -0.62, -0.42, -1.0),
-        make_leg("Front Right", "front-right", 0.62, -0.42, 1.0),
-        make_leg("Middle Left", "middle-left", -0.70, 0.0, -1.0),
-        make_leg("Middle Right", "middle-right", 0.70, 0.0, 1.0),
-        make_leg("Rear Left", "rear-left", -0.62, 0.42, -1.0),
-        make_leg("Rear Right", "rear-right", 0.62, 0.42, 1.0),
+        make_leg("Front Left", "front-left", -0.50, -0.85, -1.0, 40.0),
+        make_leg("Front Right", "front-right", 0.50, -0.85, 1.0, -40.0),
+        make_leg("Middle Left", "middle-left", -0.62, 0.0, -1.0, 0.0),
+        make_leg("Middle Right", "middle-right", 0.62, 0.0, 1.0, 0.0),
+        make_leg("Rear Left", "rear-left", -0.50, 0.85, -1.0, -40.0),
+        make_leg("Rear Right", "rear-right", 0.50, 0.85, 1.0, 40.0),
     ]
     arms = [
-        make_arm("Left", "left-arm", -0.34),
-        make_arm("Right", "right-arm", 0.34),
+        make_arm("Left", "left-arm", -0.26),
+        make_arm("Right", "right-arm", 0.26),
     ]
     return entity(
         "robot-root",
         "Spider Body",
-        [0.0, 0.0, 1.62],
+        [0.0, 0.0, 1.37],
         components=[
-            *visual("body", CUBE, [1.55, 1.05, 0.40], "body"),
+            *visual(
+                "body-lower",
+                CUBE,
+                [1.28, 1.90, 0.30],
+                "body",
+                offset=[0.0, 0.0, -0.10],
+            ),
+            *visual(
+                "body-upper",
+                CUBE,
+                [1.06, 1.60, 0.32],
+                "body",
+                offset=[0.0, 0.04, 0.20],
+            ),
             component(
                 "spider-fem-articulation",
                 "FEMArticulationComponent",
@@ -362,7 +408,7 @@ def make_robot() -> dict[str, Any]:
                     "enabled": True,
                     "collider_type": "Box",
                     "convex_hull_mesh_source": "Field",
-                    "box_size": [1.55, 1.05, 0.40],
+                    "box_size": [1.28, 1.90, 0.62],
                     "convex_hull_mesh": {"type": "none"},
                     "collider_offset_enabled": False,
                     "collider_offset_position": [0.0, 0.0, 0.0],
@@ -407,7 +453,7 @@ def make_camera() -> dict[str, Any]:
     return entity(
         "camera",
         "Main Camera",
-        [3.5, -8.0, 3.0],
+        [2.8, -6.4, 2.7],
         [-0.120279, -0.009709, 0.079871, 0.989474],
         [
             component(
@@ -440,7 +486,7 @@ def make_world() -> dict[str, Any]:
                 {
                     "enabled": True,
                     "gravity": [0.0, 0.0, -9.81],
-                    "contact_friction_coefficient": 0.9,
+                    "contact_friction_coefficient": 0.7,
                     "collision_layer_mask": "0xffffffffffffffff",
                     "adjacent_unit_collision_enabled": False,
                 },
@@ -497,7 +543,7 @@ def build_scene() -> dict[str, Any]:
                     "background_color": background,
                     "lighting": {
                         "ambient_color": [0.30, 0.38, 0.58],
-                        "ambient_intensity": 0.24,
+                        "ambient_intensity": 0.42,
                         "shadow_settings": {
                             "method": 1.0,
                             "softness": 1.4,
