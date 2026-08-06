@@ -56,6 +56,13 @@ class SpiderBuilderComponent(PythonComponent):
         "foot_radius": InspectField(
             path="foot_radius", label="Foot Radius", kind="float", min=0.02, step=0.01
         ),
+        "contact_tip_radius": InspectField(
+            path="contact_tip_radius",
+            label="Contact Tip Radius",
+            kind="float",
+            min=0.005,
+            step=0.005,
+        ),
         "arm_length": InspectField(
             path="arm_length", label="Arm Link Length", kind="float", min=0.1, step=0.05
         ),
@@ -78,6 +85,7 @@ class SpiderBuilderComponent(PythonComponent):
         tibia_length: float = 0.70,
         leg_thickness: float = 0.17,
         foot_radius: float = 0.12,
+        contact_tip_radius: float = 0.025,
         arm_length: float = 0.60,
     ) -> None:
         super().__init__(enabled=True)
@@ -90,6 +98,7 @@ class SpiderBuilderComponent(PythonComponent):
         self.tibia_length = tibia_length
         self.leg_thickness = leg_thickness
         self.foot_radius = foot_radius
+        self.contact_tip_radius = contact_tip_radius
         self.arm_length = arm_length
 
     def start(self) -> None:
@@ -123,6 +132,7 @@ class SpiderBuilderComponent(PythonComponent):
             "tibia_length": self.tibia_length,
             "leg_thickness": self.leg_thickness,
             "foot_radius": self.foot_radius,
+            "contact_tip_radius": self.contact_tip_radius,
             "arm_length": self.arm_length,
         }
         invalid = [name for name, value in values.items() if not math.isfinite(value) or value <= 0.0]
@@ -141,6 +151,7 @@ class SpiderBuilderComponent(PythonComponent):
         body_z = (
             initial_foot_bottom
             + self.foot_radius
+            + self.contact_tip_radius
             + hip_drop
             + self.femur_length * math.cos(math.radians(hip_pitch))
             + self.tibia_length
@@ -316,20 +327,35 @@ class SpiderBuilderComponent(PythonComponent):
             "Leg",
             key=f"{key}-foot",
         )
+
+        contact = foot.create_child(name=f"{label} Foot Contact")
+        contact.transform.set_local_position(Vec3(0.0, 0.0, -self.foot_radius))
+        contact_diameter = self.contact_tip_radius * 2.0
+        self._add_visual(
+            contact,
+            "Sphere",
+            [contact_diameter, contact_diameter, contact_diameter],
+            "Joint",
+            key=f"{key}-foot-contact",
+        )
         self._add_component(
-            foot,
+            contact,
             "ColliderComponent",
             {
                 "enabled": True,
                 "collider_type": "Sphere",
                 "convex_hull_mesh_source": "Field",
-                "box_size": [diameter, diameter, diameter],
+                "box_size": [
+                    contact_diameter,
+                    contact_diameter,
+                    contact_diameter,
+                ],
                 "convex_hull_mesh": {"type": "none"},
                 "collider_offset_enabled": False,
                 "collider_offset_position": [0.0, 0.0, 0.0],
                 "collider_offset_euler": [0.0, 0.0, 0.0],
             },
-            f"{key}-foot-collider",
+            f"{key}-foot-contact-collider",
         )
 
     def _make_arm(self, body, label: str, key: str, x: float, y: float) -> None:

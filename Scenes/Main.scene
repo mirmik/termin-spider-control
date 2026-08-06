@@ -2,7 +2,7 @@
   "version": "1.0",
   "scene": {
     "uuid": "",
-    "fixed_timestep": 0.002,
+    "fixed_timestep": 0.005,
     "entities": [
       {
         "uuid": "spider-ground",
@@ -318,13 +318,39 @@
               "tibia_length": 0.7,
               "leg_thickness": 0.17,
               "foot_radius": 0.12,
+              "contact_tip_radius": 0.025,
               "arm_length": 0.6
+            }
+          },
+          {
+            "source_id": "632b99d5-1b6a-412a-bd3f-e227007e2a5e",
+            "type": "SpiderPoseIKComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "control_enabled": true,
+              "demo_enabled": false,
+              "target_offset": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "target_rotation_degrees": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "ik_rate_hz": 50.0,
+              "settle_time": 5.0,
+              "damping": 0.025
             }
           }
         ],
         "children": [
           {
-            "uuid": "6bed3741-340e-4212-88c0-4521bc67dded",
+            "uuid": "012b53da-0058-4f93-96a0-cb3d76f0a971",
             "name": "Spider Body",
             "priority": 0.0,
             "visible": true,
@@ -337,7 +363,7 @@
               "position": [
                 0.0,
                 0.0,
-                1.3715035054457323
+                1.3965035054457322
               ],
               "rotation": [
                 0.0,
@@ -519,7 +545,7 @@
             ],
             "children": [
               {
-                "uuid": "c51e5b1f-1a7f-4458-9249-65f232b46dc5",
+                "uuid": "e917ef61-a8ff-494e-95b6-36bcc50daf82",
                 "name": "Front Left Coxa Yaw",
                 "priority": 0.0,
                 "visible": true,
@@ -675,7 +701,7 @@
                 ],
                 "children": [
                   {
-                    "uuid": "9b989cec-647d-4139-b94c-cd3f52dc2cbc",
+                    "uuid": "f5a98823-5e6e-4650-b973-8d9adc5d5ac2",
                     "name": "Front Left Coxa Link",
                     "priority": 0.0,
                     "visible": true,
@@ -776,7 +802,7 @@
                     ],
                     "children": [
                       {
-                        "uuid": "fb2ab731-717e-4003-914e-e8812989054d",
+                        "uuid": "1490666e-bab3-4257-8d30-d0c5b90cffd4",
                         "name": "Front Left Hip Pitch",
                         "priority": 0.0,
                         "visible": true,
@@ -932,7 +958,7 @@
                         ],
                         "children": [
                           {
-                            "uuid": "85e8e7d8-523d-4117-9a6b-bf4422297df8",
+                            "uuid": "3652ee67-00f7-488e-8ef2-0a34d908e9da",
                             "name": "Front Left Femur",
                             "priority": 0.0,
                             "visible": true,
@@ -1033,7 +1059,7 @@
                             ],
                             "children": [
                               {
-                                "uuid": "f6e77bbd-4447-4e0b-9244-f58626d7f024",
+                                "uuid": "af9e3a7b-b349-46ba-a264-9a835c553493",
                                 "name": "Front Left Knee Pitch",
                                 "priority": 0.0,
                                 "visible": true,
@@ -1189,7 +1215,7 @@
                                 ],
                                 "children": [
                                   {
-                                    "uuid": "dbdb20d0-10dc-49ef-8fad-4f29e03b7d08",
+                                    "uuid": "a9f79656-aee5-4a35-b6b2-e23d51522e9b",
                                     "name": "Front Left Tibia",
                                     "priority": 0.0,
                                     "visible": true,
@@ -1290,7 +1316,7 @@
                                     ],
                                     "children": [
                                       {
-                                        "uuid": "eab3e0e2-a1c6-493d-bb1a-b96b483dc55d",
+                                        "uuid": "672ad28b-a056-45c7-bc7c-4075c254fe78",
                                         "name": "Front Left Foot Effector",
                                         "priority": 0.0,
                                         "visible": true,
@@ -1369,37 +1395,122 @@
                                               "_override_material": false,
                                               "materials": []
                                             }
-                                          },
+                                          }
+                                        ],
+                                        "children": [
                                           {
-                                            "source_id": "spider-front-left-foot-collider",
-                                            "type": "ColliderComponent",
-                                            "data": {
-                                              "enabled": true,
-                                              "update_priority": 0.0,
-                                              "fixed_update_priority": 0.0,
-                                              "late_update_priority": 0.0,
-                                              "collider_type": "Sphere",
-                                              "convex_hull_mesh_source": "Field",
-                                              "box_size": [
-                                                0.24,
-                                                0.24,
-                                                0.24
+                                            "uuid": "2bf223f3-baa1-49bd-9e29-a5c3b7104f70",
+                                            "name": "Front Left Foot Contact",
+                                            "priority": 0.0,
+                                            "visible": true,
+                                            "enabled": true,
+                                            "pickable": true,
+                                            "selectable": true,
+                                            "layer": 0.0,
+                                            "flags": 0.0,
+                                            "pose": {
+                                              "position": [
+                                                0.0,
+                                                0.0,
+                                                -0.12
                                               ],
-                                              "convex_hull_mesh": {
-                                                "type": "none"
-                                              },
-                                              "collider_offset_enabled": false,
-                                              "collider_offset_position": [
+                                              "rotation": [
                                                 0.0,
                                                 0.0,
-                                                0.0
-                                              ],
-                                              "collider_offset_euler": [
                                                 0.0,
-                                                0.0,
-                                                0.0
+                                                1.0
                                               ]
-                                            }
+                                            },
+                                            "scale": [
+                                              1.0,
+                                              1.0,
+                                              1.0
+                                            ],
+                                            "components": [
+                                              {
+                                                "source_id": "spider-front-left-foot-contact-mesh",
+                                                "type": "MeshComponent",
+                                                "data": {
+                                                  "enabled": true,
+                                                  "update_priority": 0.0,
+                                                  "fixed_update_priority": 0.0,
+                                                  "late_update_priority": 0.0,
+                                                  "mesh_generated": false,
+                                                  "mesh": {
+                                                    "uuid": "00000000-0000-0000-0003-000000000002",
+                                                    "name": "Sphere",
+                                                    "type": "uuid",
+                                                    "kind": "tc_mesh"
+                                                  },
+                                                  "mesh_offset_enabled": true,
+                                                  "mesh_offset_position": [
+                                                    0.0,
+                                                    0.0,
+                                                    0.0
+                                                  ],
+                                                  "mesh_offset_euler": [
+                                                    0.0,
+                                                    0.0,
+                                                    0.0
+                                                  ],
+                                                  "mesh_offset_scale": [
+                                                    0.05,
+                                                    0.05,
+                                                    0.05
+                                                  ]
+                                                }
+                                              },
+                                              {
+                                                "source_id": "spider-front-left-foot-contact-renderer",
+                                                "type": "MeshRenderer",
+                                                "data": {
+                                                  "enabled": true,
+                                                  "update_priority": 0.0,
+                                                  "fixed_update_priority": 0.0,
+                                                  "late_update_priority": 0.0,
+                                                  "material": {
+                                                    "uuid": "spider-joint-material",
+                                                    "name": "Joint",
+                                                    "type": "uuid",
+                                                    "kind": "tc_material"
+                                                  },
+                                                  "cast_shadow": true,
+                                                  "_override_material": false,
+                                                  "materials": []
+                                                }
+                                              },
+                                              {
+                                                "source_id": "spider-front-left-foot-contact-collider",
+                                                "type": "ColliderComponent",
+                                                "data": {
+                                                  "enabled": true,
+                                                  "update_priority": 0.0,
+                                                  "fixed_update_priority": 0.0,
+                                                  "late_update_priority": 0.0,
+                                                  "collider_type": "Sphere",
+                                                  "convex_hull_mesh_source": "Field",
+                                                  "box_size": [
+                                                    0.05,
+                                                    0.05,
+                                                    0.05
+                                                  ],
+                                                  "convex_hull_mesh": {
+                                                    "type": "none"
+                                                  },
+                                                  "collider_offset_enabled": false,
+                                                  "collider_offset_position": [
+                                                    0.0,
+                                                    0.0,
+                                                    0.0
+                                                  ],
+                                                  "collider_offset_euler": [
+                                                    0.0,
+                                                    0.0,
+                                                    0.0
+                                                  ]
+                                                }
+                                              }
+                                            ]
                                           }
                                         ]
                                       }
@@ -1416,7 +1527,7 @@
                 ]
               },
               {
-                "uuid": "a9d73500-ada9-419e-960e-d8408f6e58c4",
+                "uuid": "62cae6eb-3018-42bf-aefc-05d535bc0bd4",
                 "name": "Front Right Coxa Yaw",
                 "priority": 0.0,
                 "visible": true,
@@ -1572,7 +1683,7 @@
                 ],
                 "children": [
                   {
-                    "uuid": "6a360d66-bfbd-46f9-97a9-53f44452989e",
+                    "uuid": "5aef1019-ad0a-42d2-948c-1bb74ac49852",
                     "name": "Front Right Coxa Link",
                     "priority": 0.0,
                     "visible": true,
@@ -1673,7 +1784,7 @@
                     ],
                     "children": [
                       {
-                        "uuid": "e12e1114-b176-4fdd-ae9f-4e38f65d9eff",
+                        "uuid": "bf18728c-8378-4d7a-9a06-bb7fb74eda0f",
                         "name": "Front Right Hip Pitch",
                         "priority": 0.0,
                         "visible": true,
@@ -1829,7 +1940,7 @@
                         ],
                         "children": [
                           {
-                            "uuid": "d4d872c7-9e6f-47be-851b-9312728dd1f4",
+                            "uuid": "058c57b2-7e1b-40fc-96c6-5322f3bbffe7",
                             "name": "Front Right Femur",
                             "priority": 0.0,
                             "visible": true,
@@ -1930,7 +2041,7 @@
                             ],
                             "children": [
                               {
-                                "uuid": "30c209af-4d95-44f3-b54a-0b6272187a10",
+                                "uuid": "679bd54f-af54-4d88-a76d-55b68d098b16",
                                 "name": "Front Right Knee Pitch",
                                 "priority": 0.0,
                                 "visible": true,
@@ -2086,7 +2197,7 @@
                                 ],
                                 "children": [
                                   {
-                                    "uuid": "2441b340-ee32-4eb0-ba0f-9ec543c9b238",
+                                    "uuid": "d78e1651-6672-4a30-b96f-f5b8b533feea",
                                     "name": "Front Right Tibia",
                                     "priority": 0.0,
                                     "visible": true,
@@ -2187,7 +2298,7 @@
                                     ],
                                     "children": [
                                       {
-                                        "uuid": "23b216af-ef78-453b-b700-cb40be93648a",
+                                        "uuid": "caa4d6cf-cfbb-4d69-9683-b8a4b7f2494a",
                                         "name": "Front Right Foot Effector",
                                         "priority": 0.0,
                                         "visible": true,
@@ -2266,37 +2377,122 @@
                                               "_override_material": false,
                                               "materials": []
                                             }
-                                          },
+                                          }
+                                        ],
+                                        "children": [
                                           {
-                                            "source_id": "spider-front-right-foot-collider",
-                                            "type": "ColliderComponent",
-                                            "data": {
-                                              "enabled": true,
-                                              "update_priority": 0.0,
-                                              "fixed_update_priority": 0.0,
-                                              "late_update_priority": 0.0,
-                                              "collider_type": "Sphere",
-                                              "convex_hull_mesh_source": "Field",
-                                              "box_size": [
-                                                0.24,
-                                                0.24,
-                                                0.24
+                                            "uuid": "2ba418f5-fbac-4c64-bcb8-a08337fdd55a",
+                                            "name": "Front Right Foot Contact",
+                                            "priority": 0.0,
+                                            "visible": true,
+                                            "enabled": true,
+                                            "pickable": true,
+                                            "selectable": true,
+                                            "layer": 0.0,
+                                            "flags": 0.0,
+                                            "pose": {
+                                              "position": [
+                                                0.0,
+                                                0.0,
+                                                -0.12
                                               ],
-                                              "convex_hull_mesh": {
-                                                "type": "none"
-                                              },
-                                              "collider_offset_enabled": false,
-                                              "collider_offset_position": [
+                                              "rotation": [
                                                 0.0,
                                                 0.0,
-                                                0.0
-                                              ],
-                                              "collider_offset_euler": [
                                                 0.0,
-                                                0.0,
-                                                0.0
+                                                1.0
                                               ]
-                                            }
+                                            },
+                                            "scale": [
+                                              1.0,
+                                              1.0,
+                                              1.0
+                                            ],
+                                            "components": [
+                                              {
+                                                "source_id": "spider-front-right-foot-contact-mesh",
+                                                "type": "MeshComponent",
+                                                "data": {
+                                                  "enabled": true,
+                                                  "update_priority": 0.0,
+                                                  "fixed_update_priority": 0.0,
+                                                  "late_update_priority": 0.0,
+                                                  "mesh_generated": false,
+                                                  "mesh": {
+                                                    "uuid": "00000000-0000-0000-0003-000000000002",
+                                                    "name": "Sphere",
+                                                    "type": "uuid",
+                                                    "kind": "tc_mesh"
+                                                  },
+                                                  "mesh_offset_enabled": true,
+                                                  "mesh_offset_position": [
+                                                    0.0,
+                                                    0.0,
+                                                    0.0
+                                                  ],
+                                                  "mesh_offset_euler": [
+                                                    0.0,
+                                                    0.0,
+                                                    0.0
+                                                  ],
+                                                  "mesh_offset_scale": [
+                                                    0.05,
+                                                    0.05,
+                                                    0.05
+                                                  ]
+                                                }
+                                              },
+                                              {
+                                                "source_id": "spider-front-right-foot-contact-renderer",
+                                                "type": "MeshRenderer",
+                                                "data": {
+                                                  "enabled": true,
+                                                  "update_priority": 0.0,
+                                                  "fixed_update_priority": 0.0,
+                                                  "late_update_priority": 0.0,
+                                                  "material": {
+                                                    "uuid": "spider-joint-material",
+                                                    "name": "Joint",
+                                                    "type": "uuid",
+                                                    "kind": "tc_material"
+                                                  },
+                                                  "cast_shadow": true,
+                                                  "_override_material": false,
+                                                  "materials": []
+                                                }
+                                              },
+                                              {
+                                                "source_id": "spider-front-right-foot-contact-collider",
+                                                "type": "ColliderComponent",
+                                                "data": {
+                                                  "enabled": true,
+                                                  "update_priority": 0.0,
+                                                  "fixed_update_priority": 0.0,
+                                                  "late_update_priority": 0.0,
+                                                  "collider_type": "Sphere",
+                                                  "convex_hull_mesh_source": "Field",
+                                                  "box_size": [
+                                                    0.05,
+                                                    0.05,
+                                                    0.05
+                                                  ],
+                                                  "convex_hull_mesh": {
+                                                    "type": "none"
+                                                  },
+                                                  "collider_offset_enabled": false,
+                                                  "collider_offset_position": [
+                                                    0.0,
+                                                    0.0,
+                                                    0.0
+                                                  ],
+                                                  "collider_offset_euler": [
+                                                    0.0,
+                                                    0.0,
+                                                    0.0
+                                                  ]
+                                                }
+                                              }
+                                            ]
                                           }
                                         ]
                                       }
@@ -2313,7 +2509,7 @@
                 ]
               },
               {
-                "uuid": "6195b13b-c2f0-4df0-b91f-dc961553d28b",
+                "uuid": "f35f12ec-1c06-4091-9b58-3d2ea643f1ea",
                 "name": "Middle Left Coxa Yaw",
                 "priority": 0.0,
                 "visible": true,
@@ -2469,7 +2665,7 @@
                 ],
                 "children": [
                   {
-                    "uuid": "b510f67b-74f6-4398-9721-cd2ba1c95d22",
+                    "uuid": "1b36d307-fdce-484b-a6e4-644d66dd9680",
                     "name": "Middle Left Coxa Link",
                     "priority": 0.0,
                     "visible": true,
@@ -2570,7 +2766,7 @@
                     ],
                     "children": [
                       {
-                        "uuid": "92252405-3bef-4f71-8744-49e856431116",
+                        "uuid": "81c7d2da-ab95-4974-bc26-a3c0095207c5",
                         "name": "Middle Left Hip Pitch",
                         "priority": 0.0,
                         "visible": true,
@@ -2726,7 +2922,7 @@
                         ],
                         "children": [
                           {
-                            "uuid": "bf4de061-e1b3-4cc7-b518-42379ba1ffee",
+                            "uuid": "b2c13f96-8f29-491d-a914-bc467d33a587",
                             "name": "Middle Left Femur",
                             "priority": 0.0,
                             "visible": true,
@@ -2827,7 +3023,7 @@
                             ],
                             "children": [
                               {
-                                "uuid": "1c755a21-dd4d-4c5e-834e-7a5aff84820c",
+                                "uuid": "eec136e5-19b8-4585-b66b-6e6776de4a5e",
                                 "name": "Middle Left Knee Pitch",
                                 "priority": 0.0,
                                 "visible": true,
@@ -2983,7 +3179,7 @@
                                 ],
                                 "children": [
                                   {
-                                    "uuid": "ccb991f7-ed87-44e6-b381-2959eb16adbf",
+                                    "uuid": "8196e5eb-60f7-426c-ba2b-9afad4c3de96",
                                     "name": "Middle Left Tibia",
                                     "priority": 0.0,
                                     "visible": true,
@@ -3084,7 +3280,7 @@
                                     ],
                                     "children": [
                                       {
-                                        "uuid": "14bc6947-2689-4d11-91ed-e730197c02b6",
+                                        "uuid": "ab553323-dcc1-468d-aa83-13d50e2ffd0f",
                                         "name": "Middle Left Foot Effector",
                                         "priority": 0.0,
                                         "visible": true,
@@ -3163,37 +3359,122 @@
                                               "_override_material": false,
                                               "materials": []
                                             }
-                                          },
+                                          }
+                                        ],
+                                        "children": [
                                           {
-                                            "source_id": "spider-middle-left-foot-collider",
-                                            "type": "ColliderComponent",
-                                            "data": {
-                                              "enabled": true,
-                                              "update_priority": 0.0,
-                                              "fixed_update_priority": 0.0,
-                                              "late_update_priority": 0.0,
-                                              "collider_type": "Sphere",
-                                              "convex_hull_mesh_source": "Field",
-                                              "box_size": [
-                                                0.24,
-                                                0.24,
-                                                0.24
+                                            "uuid": "0e42b52e-efe5-4ebf-a266-de898f0e1a0d",
+                                            "name": "Middle Left Foot Contact",
+                                            "priority": 0.0,
+                                            "visible": true,
+                                            "enabled": true,
+                                            "pickable": true,
+                                            "selectable": true,
+                                            "layer": 0.0,
+                                            "flags": 0.0,
+                                            "pose": {
+                                              "position": [
+                                                0.0,
+                                                0.0,
+                                                -0.12
                                               ],
-                                              "convex_hull_mesh": {
-                                                "type": "none"
-                                              },
-                                              "collider_offset_enabled": false,
-                                              "collider_offset_position": [
+                                              "rotation": [
                                                 0.0,
                                                 0.0,
-                                                0.0
-                                              ],
-                                              "collider_offset_euler": [
                                                 0.0,
-                                                0.0,
-                                                0.0
+                                                1.0
                                               ]
-                                            }
+                                            },
+                                            "scale": [
+                                              1.0,
+                                              1.0,
+                                              1.0
+                                            ],
+                                            "components": [
+                                              {
+                                                "source_id": "spider-middle-left-foot-contact-mesh",
+                                                "type": "MeshComponent",
+                                                "data": {
+                                                  "enabled": true,
+                                                  "update_priority": 0.0,
+                                                  "fixed_update_priority": 0.0,
+                                                  "late_update_priority": 0.0,
+                                                  "mesh_generated": false,
+                                                  "mesh": {
+                                                    "uuid": "00000000-0000-0000-0003-000000000002",
+                                                    "name": "Sphere",
+                                                    "type": "uuid",
+                                                    "kind": "tc_mesh"
+                                                  },
+                                                  "mesh_offset_enabled": true,
+                                                  "mesh_offset_position": [
+                                                    0.0,
+                                                    0.0,
+                                                    0.0
+                                                  ],
+                                                  "mesh_offset_euler": [
+                                                    0.0,
+                                                    0.0,
+                                                    0.0
+                                                  ],
+                                                  "mesh_offset_scale": [
+                                                    0.05,
+                                                    0.05,
+                                                    0.05
+                                                  ]
+                                                }
+                                              },
+                                              {
+                                                "source_id": "spider-middle-left-foot-contact-renderer",
+                                                "type": "MeshRenderer",
+                                                "data": {
+                                                  "enabled": true,
+                                                  "update_priority": 0.0,
+                                                  "fixed_update_priority": 0.0,
+                                                  "late_update_priority": 0.0,
+                                                  "material": {
+                                                    "uuid": "spider-joint-material",
+                                                    "name": "Joint",
+                                                    "type": "uuid",
+                                                    "kind": "tc_material"
+                                                  },
+                                                  "cast_shadow": true,
+                                                  "_override_material": false,
+                                                  "materials": []
+                                                }
+                                              },
+                                              {
+                                                "source_id": "spider-middle-left-foot-contact-collider",
+                                                "type": "ColliderComponent",
+                                                "data": {
+                                                  "enabled": true,
+                                                  "update_priority": 0.0,
+                                                  "fixed_update_priority": 0.0,
+                                                  "late_update_priority": 0.0,
+                                                  "collider_type": "Sphere",
+                                                  "convex_hull_mesh_source": "Field",
+                                                  "box_size": [
+                                                    0.05,
+                                                    0.05,
+                                                    0.05
+                                                  ],
+                                                  "convex_hull_mesh": {
+                                                    "type": "none"
+                                                  },
+                                                  "collider_offset_enabled": false,
+                                                  "collider_offset_position": [
+                                                    0.0,
+                                                    0.0,
+                                                    0.0
+                                                  ],
+                                                  "collider_offset_euler": [
+                                                    0.0,
+                                                    0.0,
+                                                    0.0
+                                                  ]
+                                                }
+                                              }
+                                            ]
                                           }
                                         ]
                                       }
@@ -3210,7 +3491,7 @@
                 ]
               },
               {
-                "uuid": "b01a6aed-83a5-4bd8-8739-4766796c0d96",
+                "uuid": "4948166e-4cba-46b5-bc86-aeccf1b4cd2c",
                 "name": "Middle Right Coxa Yaw",
                 "priority": 0.0,
                 "visible": true,
@@ -3366,7 +3647,7 @@
                 ],
                 "children": [
                   {
-                    "uuid": "a526b957-b0a6-4097-9268-4748d5aabf0d",
+                    "uuid": "8c27537a-5168-4fa2-89fe-ce03b3f7ba2e",
                     "name": "Middle Right Coxa Link",
                     "priority": 0.0,
                     "visible": true,
@@ -3467,7 +3748,7 @@
                     ],
                     "children": [
                       {
-                        "uuid": "3dee9de3-53d1-4a1f-8c1a-c1719a71a299",
+                        "uuid": "5d47b771-047c-4fc0-8fb0-2e9a8bcb2331",
                         "name": "Middle Right Hip Pitch",
                         "priority": 0.0,
                         "visible": true,
@@ -3623,7 +3904,7 @@
                         ],
                         "children": [
                           {
-                            "uuid": "a5998d62-cf3e-4e93-b001-554416d25dc4",
+                            "uuid": "ea269979-cd8c-427d-a2c0-018033f51a59",
                             "name": "Middle Right Femur",
                             "priority": 0.0,
                             "visible": true,
@@ -3724,7 +4005,7 @@
                             ],
                             "children": [
                               {
-                                "uuid": "7567e94a-3393-4f00-9318-e4647e8d4cce",
+                                "uuid": "4f71bd66-7ff7-4f4d-b259-4e622ca8587f",
                                 "name": "Middle Right Knee Pitch",
                                 "priority": 0.0,
                                 "visible": true,
@@ -3880,7 +4161,7 @@
                                 ],
                                 "children": [
                                   {
-                                    "uuid": "5374875a-e175-466c-86d4-a2069335ac60",
+                                    "uuid": "27f65d13-1b3b-42bb-a370-806d8df44e57",
                                     "name": "Middle Right Tibia",
                                     "priority": 0.0,
                                     "visible": true,
@@ -3981,7 +4262,7 @@
                                     ],
                                     "children": [
                                       {
-                                        "uuid": "4a0028ca-55ca-417f-8fde-3b889758f75a",
+                                        "uuid": "b812b7d1-bdfa-4ed8-bcb8-8173b082de99",
                                         "name": "Middle Right Foot Effector",
                                         "priority": 0.0,
                                         "visible": true,
@@ -4060,37 +4341,122 @@
                                               "_override_material": false,
                                               "materials": []
                                             }
-                                          },
+                                          }
+                                        ],
+                                        "children": [
                                           {
-                                            "source_id": "spider-middle-right-foot-collider",
-                                            "type": "ColliderComponent",
-                                            "data": {
-                                              "enabled": true,
-                                              "update_priority": 0.0,
-                                              "fixed_update_priority": 0.0,
-                                              "late_update_priority": 0.0,
-                                              "collider_type": "Sphere",
-                                              "convex_hull_mesh_source": "Field",
-                                              "box_size": [
-                                                0.24,
-                                                0.24,
-                                                0.24
+                                            "uuid": "f670aa3c-276b-462c-87e3-f67e69f12e01",
+                                            "name": "Middle Right Foot Contact",
+                                            "priority": 0.0,
+                                            "visible": true,
+                                            "enabled": true,
+                                            "pickable": true,
+                                            "selectable": true,
+                                            "layer": 0.0,
+                                            "flags": 0.0,
+                                            "pose": {
+                                              "position": [
+                                                0.0,
+                                                0.0,
+                                                -0.12
                                               ],
-                                              "convex_hull_mesh": {
-                                                "type": "none"
-                                              },
-                                              "collider_offset_enabled": false,
-                                              "collider_offset_position": [
+                                              "rotation": [
                                                 0.0,
                                                 0.0,
-                                                0.0
-                                              ],
-                                              "collider_offset_euler": [
                                                 0.0,
-                                                0.0,
-                                                0.0
+                                                1.0
                                               ]
-                                            }
+                                            },
+                                            "scale": [
+                                              1.0,
+                                              1.0,
+                                              1.0
+                                            ],
+                                            "components": [
+                                              {
+                                                "source_id": "spider-middle-right-foot-contact-mesh",
+                                                "type": "MeshComponent",
+                                                "data": {
+                                                  "enabled": true,
+                                                  "update_priority": 0.0,
+                                                  "fixed_update_priority": 0.0,
+                                                  "late_update_priority": 0.0,
+                                                  "mesh_generated": false,
+                                                  "mesh": {
+                                                    "uuid": "00000000-0000-0000-0003-000000000002",
+                                                    "name": "Sphere",
+                                                    "type": "uuid",
+                                                    "kind": "tc_mesh"
+                                                  },
+                                                  "mesh_offset_enabled": true,
+                                                  "mesh_offset_position": [
+                                                    0.0,
+                                                    0.0,
+                                                    0.0
+                                                  ],
+                                                  "mesh_offset_euler": [
+                                                    0.0,
+                                                    0.0,
+                                                    0.0
+                                                  ],
+                                                  "mesh_offset_scale": [
+                                                    0.05,
+                                                    0.05,
+                                                    0.05
+                                                  ]
+                                                }
+                                              },
+                                              {
+                                                "source_id": "spider-middle-right-foot-contact-renderer",
+                                                "type": "MeshRenderer",
+                                                "data": {
+                                                  "enabled": true,
+                                                  "update_priority": 0.0,
+                                                  "fixed_update_priority": 0.0,
+                                                  "late_update_priority": 0.0,
+                                                  "material": {
+                                                    "uuid": "spider-joint-material",
+                                                    "name": "Joint",
+                                                    "type": "uuid",
+                                                    "kind": "tc_material"
+                                                  },
+                                                  "cast_shadow": true,
+                                                  "_override_material": false,
+                                                  "materials": []
+                                                }
+                                              },
+                                              {
+                                                "source_id": "spider-middle-right-foot-contact-collider",
+                                                "type": "ColliderComponent",
+                                                "data": {
+                                                  "enabled": true,
+                                                  "update_priority": 0.0,
+                                                  "fixed_update_priority": 0.0,
+                                                  "late_update_priority": 0.0,
+                                                  "collider_type": "Sphere",
+                                                  "convex_hull_mesh_source": "Field",
+                                                  "box_size": [
+                                                    0.05,
+                                                    0.05,
+                                                    0.05
+                                                  ],
+                                                  "convex_hull_mesh": {
+                                                    "type": "none"
+                                                  },
+                                                  "collider_offset_enabled": false,
+                                                  "collider_offset_position": [
+                                                    0.0,
+                                                    0.0,
+                                                    0.0
+                                                  ],
+                                                  "collider_offset_euler": [
+                                                    0.0,
+                                                    0.0,
+                                                    0.0
+                                                  ]
+                                                }
+                                              }
+                                            ]
                                           }
                                         ]
                                       }
@@ -4107,7 +4473,7 @@
                 ]
               },
               {
-                "uuid": "88f20111-47fc-4979-b2c9-43c0e1687a4b",
+                "uuid": "b302ae15-b77e-4e4f-8465-50fbfb52553f",
                 "name": "Rear Left Coxa Yaw",
                 "priority": 0.0,
                 "visible": true,
@@ -4263,7 +4629,7 @@
                 ],
                 "children": [
                   {
-                    "uuid": "04b1b245-9e47-4c20-8629-9d6af9c78e22",
+                    "uuid": "14b1f3ef-b9bd-4930-9b6d-6aa14b110d14",
                     "name": "Rear Left Coxa Link",
                     "priority": 0.0,
                     "visible": true,
@@ -4364,7 +4730,7 @@
                     ],
                     "children": [
                       {
-                        "uuid": "3533764b-c483-487f-adee-339e0309e8bb",
+                        "uuid": "90bb3659-b246-4c17-8041-c74b938b8264",
                         "name": "Rear Left Hip Pitch",
                         "priority": 0.0,
                         "visible": true,
@@ -4520,7 +4886,7 @@
                         ],
                         "children": [
                           {
-                            "uuid": "86b7b1e9-04e7-4507-b24d-c9ba0ce813a8",
+                            "uuid": "e786c7f6-490f-41fb-b45b-2938a9b421a7",
                             "name": "Rear Left Femur",
                             "priority": 0.0,
                             "visible": true,
@@ -4621,7 +4987,7 @@
                             ],
                             "children": [
                               {
-                                "uuid": "2426f64a-f67a-4213-8835-3cfe1a0de7d6",
+                                "uuid": "e25ead69-4426-4485-8818-701fae035cb6",
                                 "name": "Rear Left Knee Pitch",
                                 "priority": 0.0,
                                 "visible": true,
@@ -4777,7 +5143,7 @@
                                 ],
                                 "children": [
                                   {
-                                    "uuid": "e9f664ab-dfa7-4dc2-96bb-abd8fb45ad94",
+                                    "uuid": "3ea6a959-6aed-4494-925d-27b6aa9e12a0",
                                     "name": "Rear Left Tibia",
                                     "priority": 0.0,
                                     "visible": true,
@@ -4878,7 +5244,7 @@
                                     ],
                                     "children": [
                                       {
-                                        "uuid": "16347e71-c6fb-4214-a2ac-5d8f633a9d2c",
+                                        "uuid": "8ecdecee-57ca-413e-900a-d0730502a9b0",
                                         "name": "Rear Left Foot Effector",
                                         "priority": 0.0,
                                         "visible": true,
@@ -4957,37 +5323,122 @@
                                               "_override_material": false,
                                               "materials": []
                                             }
-                                          },
+                                          }
+                                        ],
+                                        "children": [
                                           {
-                                            "source_id": "spider-rear-left-foot-collider",
-                                            "type": "ColliderComponent",
-                                            "data": {
-                                              "enabled": true,
-                                              "update_priority": 0.0,
-                                              "fixed_update_priority": 0.0,
-                                              "late_update_priority": 0.0,
-                                              "collider_type": "Sphere",
-                                              "convex_hull_mesh_source": "Field",
-                                              "box_size": [
-                                                0.24,
-                                                0.24,
-                                                0.24
+                                            "uuid": "c485d6c0-a29b-4848-b2ab-b0e415bba54c",
+                                            "name": "Rear Left Foot Contact",
+                                            "priority": 0.0,
+                                            "visible": true,
+                                            "enabled": true,
+                                            "pickable": true,
+                                            "selectable": true,
+                                            "layer": 0.0,
+                                            "flags": 0.0,
+                                            "pose": {
+                                              "position": [
+                                                0.0,
+                                                0.0,
+                                                -0.12
                                               ],
-                                              "convex_hull_mesh": {
-                                                "type": "none"
-                                              },
-                                              "collider_offset_enabled": false,
-                                              "collider_offset_position": [
+                                              "rotation": [
                                                 0.0,
                                                 0.0,
-                                                0.0
-                                              ],
-                                              "collider_offset_euler": [
                                                 0.0,
-                                                0.0,
-                                                0.0
+                                                1.0
                                               ]
-                                            }
+                                            },
+                                            "scale": [
+                                              1.0,
+                                              1.0,
+                                              1.0
+                                            ],
+                                            "components": [
+                                              {
+                                                "source_id": "spider-rear-left-foot-contact-mesh",
+                                                "type": "MeshComponent",
+                                                "data": {
+                                                  "enabled": true,
+                                                  "update_priority": 0.0,
+                                                  "fixed_update_priority": 0.0,
+                                                  "late_update_priority": 0.0,
+                                                  "mesh_generated": false,
+                                                  "mesh": {
+                                                    "uuid": "00000000-0000-0000-0003-000000000002",
+                                                    "name": "Sphere",
+                                                    "type": "uuid",
+                                                    "kind": "tc_mesh"
+                                                  },
+                                                  "mesh_offset_enabled": true,
+                                                  "mesh_offset_position": [
+                                                    0.0,
+                                                    0.0,
+                                                    0.0
+                                                  ],
+                                                  "mesh_offset_euler": [
+                                                    0.0,
+                                                    0.0,
+                                                    0.0
+                                                  ],
+                                                  "mesh_offset_scale": [
+                                                    0.05,
+                                                    0.05,
+                                                    0.05
+                                                  ]
+                                                }
+                                              },
+                                              {
+                                                "source_id": "spider-rear-left-foot-contact-renderer",
+                                                "type": "MeshRenderer",
+                                                "data": {
+                                                  "enabled": true,
+                                                  "update_priority": 0.0,
+                                                  "fixed_update_priority": 0.0,
+                                                  "late_update_priority": 0.0,
+                                                  "material": {
+                                                    "uuid": "spider-joint-material",
+                                                    "name": "Joint",
+                                                    "type": "uuid",
+                                                    "kind": "tc_material"
+                                                  },
+                                                  "cast_shadow": true,
+                                                  "_override_material": false,
+                                                  "materials": []
+                                                }
+                                              },
+                                              {
+                                                "source_id": "spider-rear-left-foot-contact-collider",
+                                                "type": "ColliderComponent",
+                                                "data": {
+                                                  "enabled": true,
+                                                  "update_priority": 0.0,
+                                                  "fixed_update_priority": 0.0,
+                                                  "late_update_priority": 0.0,
+                                                  "collider_type": "Sphere",
+                                                  "convex_hull_mesh_source": "Field",
+                                                  "box_size": [
+                                                    0.05,
+                                                    0.05,
+                                                    0.05
+                                                  ],
+                                                  "convex_hull_mesh": {
+                                                    "type": "none"
+                                                  },
+                                                  "collider_offset_enabled": false,
+                                                  "collider_offset_position": [
+                                                    0.0,
+                                                    0.0,
+                                                    0.0
+                                                  ],
+                                                  "collider_offset_euler": [
+                                                    0.0,
+                                                    0.0,
+                                                    0.0
+                                                  ]
+                                                }
+                                              }
+                                            ]
                                           }
                                         ]
                                       }
@@ -5004,7 +5455,7 @@
                 ]
               },
               {
-                "uuid": "d09b2e2e-1538-4e3b-9fbe-c4406b797d0c",
+                "uuid": "fb006dd4-984c-4fdb-9ccf-3328e4d8264e",
                 "name": "Rear Right Coxa Yaw",
                 "priority": 0.0,
                 "visible": true,
@@ -5160,7 +5611,7 @@
                 ],
                 "children": [
                   {
-                    "uuid": "d2283063-bc90-4413-9341-a7b805eec3cb",
+                    "uuid": "75a19bac-c7b7-4534-a304-bf0657c0f9bb",
                     "name": "Rear Right Coxa Link",
                     "priority": 0.0,
                     "visible": true,
@@ -5261,7 +5712,7 @@
                     ],
                     "children": [
                       {
-                        "uuid": "f5707dd7-bf96-4d50-977c-e5056d4644f7",
+                        "uuid": "a24caacd-ade9-4c12-a671-cea4bf461c1e",
                         "name": "Rear Right Hip Pitch",
                         "priority": 0.0,
                         "visible": true,
@@ -5417,7 +5868,7 @@
                         ],
                         "children": [
                           {
-                            "uuid": "f5f33810-01a8-41e5-a354-e4ade045a5b1",
+                            "uuid": "85a57363-b087-46f7-81bc-be7d1463aaa5",
                             "name": "Rear Right Femur",
                             "priority": 0.0,
                             "visible": true,
@@ -5518,7 +5969,7 @@
                             ],
                             "children": [
                               {
-                                "uuid": "b4ff8136-33c0-4bbb-a2ad-234ae43da50b",
+                                "uuid": "dc1b1b38-0c38-46ba-9471-7b5376e2c56d",
                                 "name": "Rear Right Knee Pitch",
                                 "priority": 0.0,
                                 "visible": true,
@@ -5674,7 +6125,7 @@
                                 ],
                                 "children": [
                                   {
-                                    "uuid": "314cb1d7-b1d8-4e1f-9fba-d4e9e518de41",
+                                    "uuid": "cc203c3c-7ef6-4f38-b45a-303dec2d68eb",
                                     "name": "Rear Right Tibia",
                                     "priority": 0.0,
                                     "visible": true,
@@ -5775,7 +6226,7 @@
                                     ],
                                     "children": [
                                       {
-                                        "uuid": "08604e65-fb94-4151-aec6-8ce14a0829d4",
+                                        "uuid": "e3d6f94a-ab36-45da-a4bd-f53e7dfc1fd8",
                                         "name": "Rear Right Foot Effector",
                                         "priority": 0.0,
                                         "visible": true,
@@ -5854,37 +6305,122 @@
                                               "_override_material": false,
                                               "materials": []
                                             }
-                                          },
+                                          }
+                                        ],
+                                        "children": [
                                           {
-                                            "source_id": "spider-rear-right-foot-collider",
-                                            "type": "ColliderComponent",
-                                            "data": {
-                                              "enabled": true,
-                                              "update_priority": 0.0,
-                                              "fixed_update_priority": 0.0,
-                                              "late_update_priority": 0.0,
-                                              "collider_type": "Sphere",
-                                              "convex_hull_mesh_source": "Field",
-                                              "box_size": [
-                                                0.24,
-                                                0.24,
-                                                0.24
+                                            "uuid": "ecb52b22-93eb-4476-aaad-c45b8806b039",
+                                            "name": "Rear Right Foot Contact",
+                                            "priority": 0.0,
+                                            "visible": true,
+                                            "enabled": true,
+                                            "pickable": true,
+                                            "selectable": true,
+                                            "layer": 0.0,
+                                            "flags": 0.0,
+                                            "pose": {
+                                              "position": [
+                                                0.0,
+                                                0.0,
+                                                -0.12
                                               ],
-                                              "convex_hull_mesh": {
-                                                "type": "none"
-                                              },
-                                              "collider_offset_enabled": false,
-                                              "collider_offset_position": [
+                                              "rotation": [
                                                 0.0,
                                                 0.0,
-                                                0.0
-                                              ],
-                                              "collider_offset_euler": [
                                                 0.0,
-                                                0.0,
-                                                0.0
+                                                1.0
                                               ]
-                                            }
+                                            },
+                                            "scale": [
+                                              1.0,
+                                              1.0,
+                                              1.0
+                                            ],
+                                            "components": [
+                                              {
+                                                "source_id": "spider-rear-right-foot-contact-mesh",
+                                                "type": "MeshComponent",
+                                                "data": {
+                                                  "enabled": true,
+                                                  "update_priority": 0.0,
+                                                  "fixed_update_priority": 0.0,
+                                                  "late_update_priority": 0.0,
+                                                  "mesh_generated": false,
+                                                  "mesh": {
+                                                    "uuid": "00000000-0000-0000-0003-000000000002",
+                                                    "name": "Sphere",
+                                                    "type": "uuid",
+                                                    "kind": "tc_mesh"
+                                                  },
+                                                  "mesh_offset_enabled": true,
+                                                  "mesh_offset_position": [
+                                                    0.0,
+                                                    0.0,
+                                                    0.0
+                                                  ],
+                                                  "mesh_offset_euler": [
+                                                    0.0,
+                                                    0.0,
+                                                    0.0
+                                                  ],
+                                                  "mesh_offset_scale": [
+                                                    0.05,
+                                                    0.05,
+                                                    0.05
+                                                  ]
+                                                }
+                                              },
+                                              {
+                                                "source_id": "spider-rear-right-foot-contact-renderer",
+                                                "type": "MeshRenderer",
+                                                "data": {
+                                                  "enabled": true,
+                                                  "update_priority": 0.0,
+                                                  "fixed_update_priority": 0.0,
+                                                  "late_update_priority": 0.0,
+                                                  "material": {
+                                                    "uuid": "spider-joint-material",
+                                                    "name": "Joint",
+                                                    "type": "uuid",
+                                                    "kind": "tc_material"
+                                                  },
+                                                  "cast_shadow": true,
+                                                  "_override_material": false,
+                                                  "materials": []
+                                                }
+                                              },
+                                              {
+                                                "source_id": "spider-rear-right-foot-contact-collider",
+                                                "type": "ColliderComponent",
+                                                "data": {
+                                                  "enabled": true,
+                                                  "update_priority": 0.0,
+                                                  "fixed_update_priority": 0.0,
+                                                  "late_update_priority": 0.0,
+                                                  "collider_type": "Sphere",
+                                                  "convex_hull_mesh_source": "Field",
+                                                  "box_size": [
+                                                    0.05,
+                                                    0.05,
+                                                    0.05
+                                                  ],
+                                                  "convex_hull_mesh": {
+                                                    "type": "none"
+                                                  },
+                                                  "collider_offset_enabled": false,
+                                                  "collider_offset_position": [
+                                                    0.0,
+                                                    0.0,
+                                                    0.0
+                                                  ],
+                                                  "collider_offset_euler": [
+                                                    0.0,
+                                                    0.0,
+                                                    0.0
+                                                  ]
+                                                }
+                                              }
+                                            ]
                                           }
                                         ]
                                       }
@@ -5901,7 +6437,7 @@
                 ]
               },
               {
-                "uuid": "70a53a00-c3fb-4fa8-885e-d79ea7dad3f8",
+                "uuid": "fe791adc-dc43-43ec-b1c6-85259a565abd",
                 "name": "Left Shoulder",
                 "priority": 0.0,
                 "visible": true,
@@ -6057,7 +6593,7 @@
                 ],
                 "children": [
                   {
-                    "uuid": "891646aa-d7ce-4318-a87d-b4a9cea7ba8c",
+                    "uuid": "c77023f6-d6d2-43fb-81f8-368b21443282",
                     "name": "Left Upper Arm",
                     "priority": 0.0,
                     "visible": true,
@@ -6158,7 +6694,7 @@
                     ],
                     "children": [
                       {
-                        "uuid": "a9230b2b-8115-465c-9329-0639b73bfc81",
+                        "uuid": "23041bb4-24fe-473c-9764-75743430e46e",
                         "name": "Left Elbow",
                         "priority": 0.0,
                         "visible": true,
@@ -6314,7 +6850,7 @@
                         ],
                         "children": [
                           {
-                            "uuid": "4ca95671-e155-4982-a04d-c6f53da8d2b2",
+                            "uuid": "c9b7403f-f56b-44ce-8fcb-715082a5ff48",
                             "name": "Left Forearm",
                             "priority": 0.0,
                             "visible": true,
@@ -6415,7 +6951,7 @@
                             ],
                             "children": [
                               {
-                                "uuid": "fc2723ee-fe05-4022-ad87-83fd20960b3e",
+                                "uuid": "fbea2542-14b1-4708-afbd-7f51233f7a37",
                                 "name": "Left Hand Effector",
                                 "priority": 0.0,
                                 "visible": true,
@@ -6506,7 +7042,7 @@
                 ]
               },
               {
-                "uuid": "b03a62c1-4fea-4fd4-8bbb-9e8d102c8b8d",
+                "uuid": "a262c059-cc83-42c3-8b2a-5a334758974e",
                 "name": "Right Shoulder",
                 "priority": 0.0,
                 "visible": true,
@@ -6662,7 +7198,7 @@
                 ],
                 "children": [
                   {
-                    "uuid": "e81352f8-800e-4a24-8bbf-2bd21471dc43",
+                    "uuid": "b1843d57-88e1-4ebd-9c3d-7d0312425458",
                     "name": "Right Upper Arm",
                     "priority": 0.0,
                     "visible": true,
@@ -6763,7 +7299,7 @@
                     ],
                     "children": [
                       {
-                        "uuid": "9279494f-496c-47d8-b9b1-7b782862c0e9",
+                        "uuid": "8ee8cac1-54f6-41fe-9f64-ba8a8bced27b",
                         "name": "Right Elbow",
                         "priority": 0.0,
                         "visible": true,
@@ -6919,7 +7455,7 @@
                         ],
                         "children": [
                           {
-                            "uuid": "8e1221f7-7f20-495b-978c-0707c9c026be",
+                            "uuid": "54bb1a06-b4f7-4f7c-ad5c-e34f07675aef",
                             "name": "Right Forearm",
                             "priority": 0.0,
                             "visible": true,
@@ -7020,7 +7556,7 @@
                             ],
                             "children": [
                               {
-                                "uuid": "54a277bb-d820-4a9a-903f-2540ab6e38ee",
+                                "uuid": "d2f1a4dc-6b3b-4342-b619-1f9839ecc74b",
                                 "name": "Right Hand Effector",
                                 "priority": 0.0,
                                 "visible": true,
@@ -7212,15 +7748,15 @@
   "editor": {
     "camera": {
       "position": [
-        -7.628724907773464,
-        -3.858706468948907,
-        6.127779588414369
+        -5.633786699167453,
+        -7.32171178106171,
+        5.198943580444865
       ],
       "rotation": [
-        -0.2563003259017772,
-        0.1696414850441358,
-        -0.5252201465170409,
-        0.7935210817535231
+        -0.23597586826930758,
+        0.07849872338207027,
+        -0.3057323420134332,
+        0.919065326877754
       ],
       "radius": 9.0,
       "editor_entities": {

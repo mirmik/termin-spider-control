@@ -29,6 +29,7 @@ class SpiderSceneModelTest(unittest.TestCase):
     def test_morphology_has_six_feet_and_two_hands(self) -> None:
         names = [entity["name"] for entity in self.entities]
         self.assertEqual(sum(name.endswith("Foot Effector") for name in names), 6)
+        self.assertEqual(sum(name.endswith("Foot Contact") for name in names), 6)
         self.assertEqual(sum(name.endswith("Hand Effector") for name in names), 2)
 
     def test_support_legs_have_three_dof_and_arms_have_two(self) -> None:
@@ -55,7 +56,28 @@ class SpiderSceneModelTest(unittest.TestCase):
             if colliders:
                 contact_entities.append(entity["name"])
         self.assertEqual(len(contact_entities), 6)
-        self.assertTrue(all(name.endswith("Foot Effector") for name in contact_entities))
+        self.assertTrue(all(name.endswith("Foot Contact") for name in contact_entities))
+
+        builder = next(
+            component
+            for component in self.components
+            if component["type"] == "SpiderBuilderComponent"
+        )["data"]
+        contacts = [
+            entity for entity in self.entities if entity["name"].endswith("Foot Contact")
+        ]
+        for contact in contacts:
+            self.assertEqual(
+                contact["pose"]["position"],
+                [0.0, 0.0, -builder["foot_radius"]],
+            )
+            collider = next(
+                component
+                for component in contact["components"]
+                if component["type"] == "ColliderComponent"
+            )
+            diameter = builder["contact_tip_radius"] * 2.0
+            self.assertEqual(collider["data"]["box_size"], [diameter] * 3)
 
     def test_free_base_and_single_physics_world(self) -> None:
         fem_articulations = [
@@ -72,6 +94,8 @@ class SpiderSceneModelTest(unittest.TestCase):
         self.assertEqual(fem_articulations[0]["data"]["base_mode"], 1.0)
         self.assertEqual(len(worlds), 1)
         self.assertEqual(worlds[0]["data"]["gravity"], [0.0, 0.0, -9.81])
+        self.assertEqual(worlds[0]["data"]["contact_friction_coefficient"], 0.7)
+        self.assertEqual(self.scene["fixed_timestep"], 0.005)
 
     def test_floating_fem_model_has_no_competing_kinematic_owner(self) -> None:
         # Termin's shared ArticulationComponent path currently owns fixed-base
@@ -151,6 +175,7 @@ class SpiderSceneModelTest(unittest.TestCase):
         self.assertIn("coxa_length", data)
         self.assertIn("femur_length", data)
         self.assertIn("tibia_length", data)
+        self.assertLess(data["contact_tip_radius"], data["foot_radius"])
 
         generator = next(
             entity for entity in self.entities if entity["name"] == "Spider Generator"
@@ -159,6 +184,21 @@ class SpiderSceneModelTest(unittest.TestCase):
             [child["name"] for child in generator.get("children", [])],
             ["Spider Body"],
         )
+
+    def test_scene_owns_one_safe_body_pose_ik_controller(self) -> None:
+        controllers = [
+            component
+            for component in self.components
+            if component["type"] == "SpiderPoseIKComponent"
+        ]
+        self.assertEqual(len(controllers), 1)
+        data = controllers[0]["data"]
+        self.assertTrue(data["control_enabled"])
+        self.assertFalse(data["demo_enabled"])
+        self.assertEqual(data["target_offset"], [0.0, 0.0, 0.0])
+        self.assertEqual(data["target_rotation_degrees"], [0.0, 0.0, 0.0])
+        self.assertEqual(data["ik_rate_hz"], 50.0)
+        self.assertEqual(data["settle_time"], 5.0)
 
 
 if __name__ == "__main__":
