@@ -1,0 +1,6 @@
+{
+    "name": "spider_control",
+    "root": ".",
+    "packages": ["Scripts"],
+    "requirements": []
+}
