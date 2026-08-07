@@ -2,7 +2,8 @@
   "version": "1.0",
   "scene": {
     "uuid": "",
-    "fixed_timestep": 0.005,
+    "fixed_timestep": 0.002,
+    "time_scale": 0.699999988079071,
     "entities": [
       {
         "uuid": "spider-ground",
@@ -266,6 +267,7 @@
                 -9.81
               ],
               "contact_friction_coefficient": 0.7,
+              "contact_friction_cone_facets": 6.0,
               "collision_layer_mask": "0xffffffffffffffff",
               "adjacent_unit_collision_enabled": false
             }
@@ -331,7 +333,7 @@
               "fixed_update_priority": 0.0,
               "late_update_priority": 0.0,
               "control_enabled": true,
-              "demo_enabled": false,
+              "demo_enabled": true,
               "target_offset": [
                 0.0,
                 0.0,
@@ -343,7 +345,7 @@
                 0.0
               ],
               "ik_rate_hz": 50.0,
-              "settle_time": 5.0,
+              "settle_time": 2.0,
               "damping": 0.025
             }
           }
@@ -7812,6 +7814,10 @@
           }
         ]
       }
-    }
+    },
+    "expanded_entities": [
+      "012b53da-0058-4f93-96a0-cb3d76f0a971",
+      "2236a9a8-64d9-4f9f-b4a1-1316ebb0742a"
+    ]
   }
 }
