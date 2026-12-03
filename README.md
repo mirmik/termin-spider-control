@@ -4,6 +4,57 @@
 управления восьмиконечным роботом. Шесть конечностей служат ногами, две передние
 конечности — руками для будущей работы с предметами.
 
+## Грузовой рейс
+
+Пробная игровая сцена использует Termin для ввода, визуализации и управления
+артикуляцией. В `FEMPhysicsWorldComponent` выбран backend `mujoco`.
+
+Адаптер входит в опциональную сборку SDK Termin. Укажите абсолютный путь к
+установке MuJoCo с заголовками C API и нативной библиотекой. Из checkout
+Termin выполните сборку:
+
+```bash
+TERMIN_MUJOCO_ROOT=/path/to/mujoco task build
+```
+
+Для запуска SDK использует эту же установку MuJoCo.
+
+Из корня проекта:
+
+```bash
+../termin/sdk/bin/termin_python tools/cargo_scene.py
+../termin/sdk/bin/termin play Scenes/CargoRun.scene
+```
+
+При ошибке `physics backend 'mujoco' is unavailable` сцена открывается, но
+физика не запускается. Контроллер показывает `Physics unavailable` в
+`Run Status`.
+
+**W/S** меняют темп, **A/D** задают поворот курса, **пробел** завершает текущий
+шаг и останавливает паука, **R** запускает попытку подъёма. Рейс засчитывается
+после секунды стоянки на площадке. Голубые отметки ведут по ровному объезду,
+оранжевые наклонные плиты образуют прямой маршрут.
+
+Для отдельного теста падения:
+
+```bash
+../termin/sdk/bin/termin_python tools/cargo_scene.py --side-trial
+../termin/sdk/bin/termin play Scenes/CargoSideTrial.scene
+```
+
+В начале испытания корпус наклонён на 70°. Дождитесь окончания падения и нажмите
+**R**. В игре команда меняет только цели ограниченных суставных приводов.
+Положение свободного корпуса вычисляет физический мир. Масса груза входит в
+массу корпуса, а его вклад в диагональные моменты инерции задан приближённо.
+
+Проверки без окна используют ту же сцену и тот же контроллер:
+
+```bash
+../termin/sdk/bin/termin_python tools/cargo_scene.py --check direct
+../termin/sdk/bin/termin_python tools/cargo_scene.py --check bypass
+../termin/sdk/bin/termin_python tools/cargo_scene.py --check recovery
+```
+
 ## Идея управления
 
 Оператор задаёт желаемую позу корпуса, а нижний уровень выбирает движения ног,
@@ -39,7 +90,7 @@
 
 ```bash
 cd ~/project/termin
-./build-sdk.sh
+task build
 ```
 
 Затем открыть проект:
