@@ -1,0 +1,281 @@
+<mujoco model="Termin Spider">
+  <compiler angle="radian" inertiafromgeom="false" />
+  <option timestep="0.002" gravity="0 0 -9.81" integrator="Euler" cone="elliptic" />
+  <default>
+    <geom condim="3" friction="0.7 0 0" />
+  </default>
+  <visual>
+    <headlight ambient=".45 .45 .45" diffuse=".65 .65 .65" />
+  </visual>
+  <worldbody>
+    <light pos="0 -2 5" dir="0 .3 -1" castshadow="false" />
+    <frame pos="0 0 -0.25" quat="1 0 0 0">
+      <geom type="box" size="4.5 4.5 0.25" pos="0 0 0" rgba=".10 .12 .16 1" contype="0" conaffinity="0" group="1" />
+      <geom name="Static Ground" type="box" size="4.5 4.5 0.25" group="3" />
+    </frame>
+    <body name="Spider Body" pos="0 0 1.396503505445732" quat="1 0 0 0">
+      <freejoint name="base" />
+      <inertial mass="8.0" diaginertia="2.662933333333333 1.348533333333333 3.498933333333333" pos="0 0 0" />
+      <geom type="box" size="0.64 0.95 0.1488" pos="0 0 -0.0992" rgba=".50 .54 .66 1" contype="0" conaffinity="0" group="1" />
+      <geom type="box" size="0.5312 0.7979999999999999 0.1612" pos="0 0.038 0.1984" rgba=".50 .54 .66 1" contype="0" conaffinity="0" group="1" />
+      <geom name="Spider Body" type="box" size="0.64 0.95 0.31" group="3" />
+      <body name="Front Left Coxa Yaw" pos="-0.4992 -0.855 -0.1" quat="0.9396926207859084 0 0 0.3420201433256687">
+        <joint name="Front Left Coxa Yaw" axis="0 0 1" ref="0.6981317007977318" />
+        <inertial mass="0.22" diaginertia="0.001059666666666667 0.001967166666666667 0.001967166666666667" pos="-0.14 0 0" quat="1 0 0 0" />
+        <geom type="sphere" size="0.08" pos="0 0 0" rgba=".12 .14 .18 1" contype="0" conaffinity="0" group="1" />
+        <frame pos="-0.14 0 0" quat="1 0 0 0">
+          <geom type="box" size="0.14 0.08500000000000001 0.08500000000000001" pos="0 0 0" rgba=".62 .66 .78 1" contype="0" conaffinity="0" group="1" />
+          <body name="Front Left Hip Pitch" pos="-0.14 0 0" quat="0.8870108331782217 0 0.4617486132350339 0">
+            <joint name="Front Left Hip Pitch" axis="0 1 0" ref="0.9599310885968813" />
+            <inertial mass="0.42" diaginertia="0.01816149999999999 0.01816149999999999 0.002023" pos="0 0 -0.35" quat="1 0 0 0" />
+            <geom type="sphere" size="0.08" pos="0 0 0" rgba=".12 .14 .18 1" contype="0" conaffinity="0" group="1" />
+            <frame pos="0 0 -0.35" quat="1 0 0 0">
+              <geom type="box" size="0.09520000000000002 0.09520000000000002 0.35" pos="0 0 0" rgba=".62 .66 .78 1" contype="0" conaffinity="0" group="1" />
+              <body name="Front Left Knee Pitch" pos="0 0 -0.35" quat="0.8870108331782217 0 -0.4617486132350339 0">
+                <joint name="Front Left Knee Pitch" axis="0 1 0" ref="-0.9599310885968813" />
+                <inertial mass="0.38" diaginertia="0.01643183333333333 0.01643183333333333 0.001830333333333334" pos="0 0 -0.35" quat="1 0 0 0" />
+                <geom type="sphere" size="0.08" pos="0 0 0" rgba=".12 .14 .18 1" contype="0" conaffinity="0" group="1" />
+                <frame pos="0 0 -0.35" quat="1 0 0 0">
+                  <geom type="box" size="0.08500000000000001 0.08500000000000001 0.35" pos="0 0 0" rgba=".62 .66 .78 1" contype="0" conaffinity="0" group="1" />
+                  <frame pos="0 0 -0.35" quat="1 0 0 0">
+                    <geom type="sphere" size="0.12" pos="0 0 0" rgba=".62 .66 .78 1" contype="0" conaffinity="0" group="1" />
+                    <frame pos="0 0 -0.12" quat="1 0 0 0">
+                      <geom type="sphere" size="0.025" pos="0 0 0" rgba=".62 .66 .78 1" contype="0" conaffinity="0" group="1" />
+                      <geom name="Front Left Foot Contact" type="sphere" size="0.025" group="3" />
+                      <site name="Front Left Foot Contact" size=".005" group="4" />
+                    </frame>
+                  </frame>
+                </frame>
+              </body>
+            </frame>
+          </body>
+        </frame>
+      </body>
+      <body name="Front Right Coxa Yaw" pos="0.4992 -0.855 -0.1" quat="0.9396926207859084 0 0 -0.3420201433256687">
+        <joint name="Front Right Coxa Yaw" axis="0 0 1" ref="-0.6981317007977318" />
+        <inertial mass="0.22" diaginertia="0.001059666666666667 0.001967166666666667 0.001967166666666667" pos="0.14 0 0" quat="1 0 0 0" />
+        <geom type="sphere" size="0.08" pos="0 0 0" rgba=".12 .14 .18 1" contype="0" conaffinity="0" group="1" />
+        <frame pos="0.14 0 0" quat="1 0 0 0">
+          <geom type="box" size="0.14 0.08500000000000001 0.08500000000000001" pos="0 0 0" rgba=".62 .66 .78 1" contype="0" conaffinity="0" group="1" />
+          <body name="Front Right Hip Pitch" pos="0.14 0 0" quat="0.8870108331782217 0 -0.4617486132350339 0">
+            <joint name="Front Right Hip Pitch" axis="0 1 0" ref="-0.9599310885968813" />
+            <inertial mass="0.42" diaginertia="0.01816149999999999 0.01816149999999999 0.002023" pos="0 0 -0.35" quat="1 0 0 0" />
+            <geom type="sphere" size="0.08" pos="0 0 0" rgba=".12 .14 .18 1" contype="0" conaffinity="0" group="1" />
+            <frame pos="0 0 -0.35" quat="1 0 0 0">
+              <geom type="box" size="0.09520000000000002 0.09520000000000002 0.35" pos="0 0 0" rgba=".62 .66 .78 1" contype="0" conaffinity="0" group="1" />
+              <body name="Front Right Knee Pitch" pos="0 0 -0.35" quat="0.8870108331782217 0 0.4617486132350339 0">
+                <joint name="Front Right Knee Pitch" axis="0 1 0" ref="0.9599310885968813" />
+                <inertial mass="0.38" diaginertia="0.01643183333333333 0.01643183333333333 0.001830333333333334" pos="0 0 -0.35" quat="1 0 0 0" />
+                <geom type="sphere" size="0.08" pos="0 0 0" rgba=".12 .14 .18 1" contype="0" conaffinity="0" group="1" />
+                <frame pos="0 0 -0.35" quat="1 0 0 0">
+                  <geom type="box" size="0.08500000000000001 0.08500000000000001 0.35" pos="0 0 0" rgba=".62 .66 .78 1" contype="0" conaffinity="0" group="1" />
+                  <frame pos="0 0 -0.35" quat="1 0 0 0">
+                    <geom type="sphere" size="0.12" pos="0 0 0" rgba=".62 .66 .78 1" contype="0" conaffinity="0" group="1" />
+                    <frame pos="0 0 -0.12" quat="1 0 0 0">
+                      <geom type="sphere" size="0.025" pos="0 0 0" rgba=".62 .66 .78 1" contype="0" conaffinity="0" group="1" />
+                      <geom name="Front Right Foot Contact" type="sphere" size="0.025" group="3" />
+                      <site name="Front Right Foot Contact" size=".005" group="4" />
+                    </frame>
+                  </frame>
+                </frame>
+              </body>
+            </frame>
+          </body>
+        </frame>
+      </body>
+      <body name="Middle Left Coxa Yaw" pos="-0.6208 0 -0.1" quat="1 0 0 0">
+        <joint name="Middle Left Coxa Yaw" axis="0 0 1" ref="0.0" />
+        <inertial mass="0.22" diaginertia="0.001059666666666667 0.001967166666666667 0.001967166666666667" pos="-0.14 0 0" quat="1 0 0 0" />
+        <geom type="sphere" size="0.08" pos="0 0 0" rgba=".12 .14 .18 1" contype="0" conaffinity="0" group="1" />
+        <frame pos="-0.14 0 0" quat="1 0 0 0">
+          <geom type="box" size="0.14 0.08500000000000001 0.08500000000000001" pos="0 0 0" rgba=".62 .66 .78 1" contype="0" conaffinity="0" group="1" />
+          <body name="Middle Left Hip Pitch" pos="-0.14 0 0" quat="0.8870108331782217 0 0.4617486132350339 0">
+            <joint name="Middle Left Hip Pitch" axis="0 1 0" ref="0.9599310885968813" />
+            <inertial mass="0.42" diaginertia="0.01816149999999999 0.01816149999999999 0.002023" pos="0 0 -0.35" quat="1 0 0 0" />
+            <geom type="sphere" size="0.08" pos="0 0 0" rgba=".12 .14 .18 1" contype="0" conaffinity="0" group="1" />
+            <frame pos="0 0 -0.35" quat="1 0 0 0">
+              <geom type="box" size="0.09520000000000002 0.09520000000000002 0.35" pos="0 0 0" rgba=".62 .66 .78 1" contype="0" conaffinity="0" group="1" />
+              <body name="Middle Left Knee Pitch" pos="0 0 -0.35" quat="0.8870108331782217 0 -0.4617486132350339 0">
+                <joint name="Middle Left Knee Pitch" axis="0 1 0" ref="-0.9599310885968813" />
+                <inertial mass="0.38" diaginertia="0.01643183333333333 0.01643183333333333 0.001830333333333334" pos="0 0 -0.35" quat="1 0 0 0" />
+                <geom type="sphere" size="0.08" pos="0 0 0" rgba=".12 .14 .18 1" contype="0" conaffinity="0" group="1" />
+                <frame pos="0 0 -0.35" quat="1 0 0 0">
+                  <geom type="box" size="0.08500000000000001 0.08500000000000001 0.35" pos="0 0 0" rgba=".62 .66 .78 1" contype="0" conaffinity="0" group="1" />
+                  <frame pos="0 0 -0.35" quat="1 0 0 0">
+                    <geom type="sphere" size="0.12" pos="0 0 0" rgba=".62 .66 .78 1" contype="0" conaffinity="0" group="1" />
+                    <frame pos="0 0 -0.12" quat="1 0 0 0">
+                      <geom type="sphere" size="0.025" pos="0 0 0" rgba=".62 .66 .78 1" contype="0" conaffinity="0" group="1" />
+                      <geom name="Middle Left Foot Contact" type="sphere" size="0.025" group="3" />
+                      <site name="Middle Left Foot Contact" size=".005" group="4" />
+                    </frame>
+                  </frame>
+                </frame>
+              </body>
+            </frame>
+          </body>
+        </frame>
+      </body>
+      <body name="Middle Right Coxa Yaw" pos="0.6208 0 -0.1" quat="1 0 0 0">
+        <joint name="Middle Right Coxa Yaw" axis="0 0 1" ref="0.0" />
+        <inertial mass="0.22" diaginertia="0.001059666666666667 0.001967166666666667 0.001967166666666667" pos="0.14 0 0" quat="1 0 0 0" />
+        <geom type="sphere" size="0.08" pos="0 0 0" rgba=".12 .14 .18 1" contype="0" conaffinity="0" group="1" />
+        <frame pos="0.14 0 0" quat="1 0 0 0">
+          <geom type="box" size="0.14 0.08500000000000001 0.08500000000000001" pos="0 0 0" rgba=".62 .66 .78 1" contype="0" conaffinity="0" group="1" />
+          <body name="Middle Right Hip Pitch" pos="0.14 0 0" quat="0.8870108331782217 0 -0.4617486132350339 0">
+            <joint name="Middle Right Hip Pitch" axis="0 1 0" ref="-0.9599310885968813" />
+            <inertial mass="0.42" diaginertia="0.01816149999999999 0.01816149999999999 0.002023" pos="0 0 -0.35" quat="1 0 0 0" />
+            <geom type="sphere" size="0.08" pos="0 0 0" rgba=".12 .14 .18 1" contype="0" conaffinity="0" group="1" />
+            <frame pos="0 0 -0.35" quat="1 0 0 0">
+              <geom type="box" size="0.09520000000000002 0.09520000000000002 0.35" pos="0 0 0" rgba=".62 .66 .78 1" contype="0" conaffinity="0" group="1" />
+              <body name="Middle Right Knee Pitch" pos="0 0 -0.35" quat="0.8870108331782217 0 0.4617486132350339 0">
+                <joint name="Middle Right Knee Pitch" axis="0 1 0" ref="0.9599310885968813" />
+                <inertial mass="0.38" diaginertia="0.01643183333333333 0.01643183333333333 0.001830333333333334" pos="0 0 -0.35" quat="1 0 0 0" />
+                <geom type="sphere" size="0.08" pos="0 0 0" rgba=".12 .14 .18 1" contype="0" conaffinity="0" group="1" />
+                <frame pos="0 0 -0.35" quat="1 0 0 0">
+                  <geom type="box" size="0.08500000000000001 0.08500000000000001 0.35" pos="0 0 0" rgba=".62 .66 .78 1" contype="0" conaffinity="0" group="1" />
+                  <frame pos="0 0 -0.35" quat="1 0 0 0">
+                    <geom type="sphere" size="0.12" pos="0 0 0" rgba=".62 .66 .78 1" contype="0" conaffinity="0" group="1" />
+                    <frame pos="0 0 -0.12" quat="1 0 0 0">
+                      <geom type="sphere" size="0.025" pos="0 0 0" rgba=".62 .66 .78 1" contype="0" conaffinity="0" group="1" />
+                      <geom name="Middle Right Foot Contact" type="sphere" size="0.025" group="3" />
+                      <site name="Middle Right Foot Contact" size=".005" group="4" />
+                    </frame>
+                  </frame>
+                </frame>
+              </body>
+            </frame>
+          </body>
+        </frame>
+      </body>
+      <body name="Rear Left Coxa Yaw" pos="-0.4992 0.855 -0.1" quat="0.9396926207859084 0 0 -0.3420201433256687">
+        <joint name="Rear Left Coxa Yaw" axis="0 0 1" ref="-0.6981317007977318" />
+        <inertial mass="0.22" diaginertia="0.001059666666666667 0.001967166666666667 0.001967166666666667" pos="-0.14 0 0" quat="1 0 0 0" />
+        <geom type="sphere" size="0.08" pos="0 0 0" rgba=".12 .14 .18 1" contype="0" conaffinity="0" group="1" />
+        <frame pos="-0.14 0 0" quat="1 0 0 0">
+          <geom type="box" size="0.14 0.08500000000000001 0.08500000000000001" pos="0 0 0" rgba=".62 .66 .78 1" contype="0" conaffinity="0" group="1" />
+          <body name="Rear Left Hip Pitch" pos="-0.14 0 0" quat="0.8870108331782217 0 0.4617486132350339 0">
+            <joint name="Rear Left Hip Pitch" axis="0 1 0" ref="0.9599310885968813" />
+            <inertial mass="0.42" diaginertia="0.01816149999999999 0.01816149999999999 0.002023" pos="0 0 -0.35" quat="1 0 0 0" />
+            <geom type="sphere" size="0.08" pos="0 0 0" rgba=".12 .14 .18 1" contype="0" conaffinity="0" group="1" />
+            <frame pos="0 0 -0.35" quat="1 0 0 0">
+              <geom type="box" size="0.09520000000000002 0.09520000000000002 0.35" pos="0 0 0" rgba=".62 .66 .78 1" contype="0" conaffinity="0" group="1" />
+              <body name="Rear Left Knee Pitch" pos="0 0 -0.35" quat="0.8870108331782217 0 -0.4617486132350339 0">
+                <joint name="Rear Left Knee Pitch" axis="0 1 0" ref="-0.9599310885968813" />
+                <inertial mass="0.38" diaginertia="0.01643183333333333 0.01643183333333333 0.001830333333333334" pos="0 0 -0.35" quat="1 0 0 0" />
+                <geom type="sphere" size="0.08" pos="0 0 0" rgba=".12 .14 .18 1" contype="0" conaffinity="0" group="1" />
+                <frame pos="0 0 -0.35" quat="1 0 0 0">
+                  <geom type="box" size="0.08500000000000001 0.08500000000000001 0.35" pos="0 0 0" rgba=".62 .66 .78 1" contype="0" conaffinity="0" group="1" />
+                  <frame pos="0 0 -0.35" quat="1 0 0 0">
+                    <geom type="sphere" size="0.12" pos="0 0 0" rgba=".62 .66 .78 1" contype="0" conaffinity="0" group="1" />
+                    <frame pos="0 0 -0.12" quat="1 0 0 0">
+                      <geom type="sphere" size="0.025" pos="0 0 0" rgba=".62 .66 .78 1" contype="0" conaffinity="0" group="1" />
+                      <geom name="Rear Left Foot Contact" type="sphere" size="0.025" group="3" />
+                      <site name="Rear Left Foot Contact" size=".005" group="4" />
+                    </frame>
+                  </frame>
+                </frame>
+              </body>
+            </frame>
+          </body>
+        </frame>
+      </body>
+      <body name="Rear Right Coxa Yaw" pos="0.4992 0.855 -0.1" quat="0.9396926207859084 0 0 0.3420201433256687">
+        <joint name="Rear Right Coxa Yaw" axis="0 0 1" ref="0.6981317007977318" />
+        <inertial mass="0.22" diaginertia="0.001059666666666667 0.001967166666666667 0.001967166666666667" pos="0.14 0 0" quat="1 0 0 0" />
+        <geom type="sphere" size="0.08" pos="0 0 0" rgba=".12 .14 .18 1" contype="0" conaffinity="0" group="1" />
+        <frame pos="0.14 0 0" quat="1 0 0 0">
+          <geom type="box" size="0.14 0.08500000000000001 0.08500000000000001" pos="0 0 0" rgba=".62 .66 .78 1" contype="0" conaffinity="0" group="1" />
+          <body name="Rear Right Hip Pitch" pos="0.14 0 0" quat="0.8870108331782217 0 -0.4617486132350339 0">
+            <joint name="Rear Right Hip Pitch" axis="0 1 0" ref="-0.9599310885968813" />
+            <inertial mass="0.42" diaginertia="0.01816149999999999 0.01816149999999999 0.002023" pos="0 0 -0.35" quat="1 0 0 0" />
+            <geom type="sphere" size="0.08" pos="0 0 0" rgba=".12 .14 .18 1" contype="0" conaffinity="0" group="1" />
+            <frame pos="0 0 -0.35" quat="1 0 0 0">
+              <geom type="box" size="0.09520000000000002 0.09520000000000002 0.35" pos="0 0 0" rgba=".62 .66 .78 1" contype="0" conaffinity="0" group="1" />
+              <body name="Rear Right Knee Pitch" pos="0 0 -0.35" quat="0.8870108331782217 0 0.4617486132350339 0">
+                <joint name="Rear Right Knee Pitch" axis="0 1 0" ref="0.9599310885968813" />
+                <inertial mass="0.38" diaginertia="0.01643183333333333 0.01643183333333333 0.001830333333333334" pos="0 0 -0.35" quat="1 0 0 0" />
+                <geom type="sphere" size="0.08" pos="0 0 0" rgba=".12 .14 .18 1" contype="0" conaffinity="0" group="1" />
+                <frame pos="0 0 -0.35" quat="1 0 0 0">
+                  <geom type="box" size="0.08500000000000001 0.08500000000000001 0.35" pos="0 0 0" rgba=".62 .66 .78 1" contype="0" conaffinity="0" group="1" />
+                  <frame pos="0 0 -0.35" quat="1 0 0 0">
+                    <geom type="sphere" size="0.12" pos="0 0 0" rgba=".62 .66 .78 1" contype="0" conaffinity="0" group="1" />
+                    <frame pos="0 0 -0.12" quat="1 0 0 0">
+                      <geom type="sphere" size="0.025" pos="0 0 0" rgba=".62 .66 .78 1" contype="0" conaffinity="0" group="1" />
+                      <geom name="Rear Right Foot Contact" type="sphere" size="0.025" group="3" />
+                      <site name="Rear Right Foot Contact" size=".005" group="4" />
+                    </frame>
+                  </frame>
+                </frame>
+              </body>
+            </frame>
+          </body>
+        </frame>
+      </body>
+      <body name="Left Shoulder" pos="-0.256 -0.9215 0.0186" quat="0.8746197071393957 -0.4848096202463371 0 0">
+        <joint name="Left Shoulder" axis="1 0 0" ref="-1.0122909661567112" />
+        <inertial mass="0.32" diaginertia="0.01037066666666667 0.01037066666666667 0.001541333333333334" pos="0 0 -0.3" quat="1 0 0 0" />
+        <geom type="sphere" size="0.08" pos="0 0 0" rgba=".12 .14 .18 1" contype="0" conaffinity="0" group="1" />
+        <frame pos="0 0 -0.3" quat="1 0 0 0">
+          <geom type="box" size="0.08500000000000001 0.08500000000000001 0.3" pos="0 0 0" rgba=".96 .46 .12 1" contype="0" conaffinity="0" group="1" />
+          <body name="Left Elbow" pos="0 0 -0.3" quat="0.8090169943749475 0.5877852522924731 0 0">
+            <joint name="Left Elbow" axis="1 0 0" ref="1.2566370614359172" />
+            <inertial mass="0.28" diaginertia="0.009074333333333334 0.009074333333333334 0.001348666666666667" pos="0 0 -0.3" quat="1 0 0 0" />
+            <geom type="sphere" size="0.08" pos="0 0 0" rgba=".12 .14 .18 1" contype="0" conaffinity="0" group="1" />
+            <frame pos="0 0 -0.3" quat="1 0 0 0">
+              <geom type="box" size="0.07480000000000001 0.07480000000000001 0.3" pos="0 0 0" rgba=".96 .46 .12 1" contype="0" conaffinity="0" group="1" />
+              <frame pos="0 0 -0.3" quat="1 0 0 0">
+                <geom type="sphere" size="0.1" pos="0 0 0" rgba=".96 .46 .12 1" contype="0" conaffinity="0" group="1" />
+                <site name="Left Hand Effector" size=".005" group="4" />
+              </frame>
+            </frame>
+          </body>
+        </frame>
+      </body>
+      <body name="Right Shoulder" pos="0.256 -0.9215 0.0186" quat="0.8746197071393957 -0.4848096202463371 0 0">
+        <joint name="Right Shoulder" axis="1 0 0" ref="-1.0122909661567112" />
+        <inertial mass="0.32" diaginertia="0.01037066666666667 0.01037066666666667 0.001541333333333334" pos="0 0 -0.3" quat="1 0 0 0" />
+        <geom type="sphere" size="0.08" pos="0 0 0" rgba=".12 .14 .18 1" contype="0" conaffinity="0" group="1" />
+        <frame pos="0 0 -0.3" quat="1 0 0 0">
+          <geom type="box" size="0.08500000000000001 0.08500000000000001 0.3" pos="0 0 0" rgba=".96 .46 .12 1" contype="0" conaffinity="0" group="1" />
+          <body name="Right Elbow" pos="0 0 -0.3" quat="0.8090169943749475 0.5877852522924731 0 0">
+            <joint name="Right Elbow" axis="1 0 0" ref="1.2566370614359172" />
+            <inertial mass="0.28" diaginertia="0.009074333333333334 0.009074333333333334 0.001348666666666667" pos="0 0 -0.3" quat="1 0 0 0" />
+            <geom type="sphere" size="0.08" pos="0 0 0" rgba=".12 .14 .18 1" contype="0" conaffinity="0" group="1" />
+            <frame pos="0 0 -0.3" quat="1 0 0 0">
+              <geom type="box" size="0.07480000000000001 0.07480000000000001 0.3" pos="0 0 0" rgba=".96 .46 .12 1" contype="0" conaffinity="0" group="1" />
+              <frame pos="0 0 -0.3" quat="1 0 0 0">
+                <geom type="sphere" size="0.1" pos="0 0 0" rgba=".96 .46 .12 1" contype="0" conaffinity="0" group="1" />
+                <site name="Right Hand Effector" size=".005" group="4" />
+              </frame>
+            </frame>
+          </body>
+        </frame>
+      </body>
+    </body>
+  </worldbody>
+  <statistic center="0 0 0.75" extent="2.4" />
+  <actuator>
+    <general name="Front Left Coxa Yaw" joint="Front Left Coxa Yaw" gainprm="120.0" biastype="affine" biasprm="83.77580409572782 -120 -18" forcerange="-80 80" />
+    <general name="Front Left Hip Pitch" joint="Front Left Hip Pitch" gainprm="120.0" biastype="affine" biasprm="115.1917306316257 -120 -18" forcerange="-80 80" />
+    <general name="Front Left Knee Pitch" joint="Front Left Knee Pitch" gainprm="120.0" biastype="affine" biasprm="-115.1917306316257 -120 -18" forcerange="-80 80" />
+    <general name="Front Right Coxa Yaw" joint="Front Right Coxa Yaw" gainprm="120.0" biastype="affine" biasprm="-83.77580409572782 -120 -18" forcerange="-80 80" />
+    <general name="Front Right Hip Pitch" joint="Front Right Hip Pitch" gainprm="120.0" biastype="affine" biasprm="-115.1917306316257 -120 -18" forcerange="-80 80" />
+    <general name="Front Right Knee Pitch" joint="Front Right Knee Pitch" gainprm="120.0" biastype="affine" biasprm="115.1917306316257 -120 -18" forcerange="-80 80" />
+    <general name="Middle Left Coxa Yaw" joint="Middle Left Coxa Yaw" gainprm="120.0" biastype="affine" biasprm="0 -120 -18" forcerange="-80 80" />
+    <general name="Middle Left Hip Pitch" joint="Middle Left Hip Pitch" gainprm="120.0" biastype="affine" biasprm="115.1917306316257 -120 -18" forcerange="-80 80" />
+    <general name="Middle Left Knee Pitch" joint="Middle Left Knee Pitch" gainprm="120.0" biastype="affine" biasprm="-115.1917306316257 -120 -18" forcerange="-80 80" />
+    <general name="Middle Right Coxa Yaw" joint="Middle Right Coxa Yaw" gainprm="120.0" biastype="affine" biasprm="0 -120 -18" forcerange="-80 80" />
+    <general name="Middle Right Hip Pitch" joint="Middle Right Hip Pitch" gainprm="120.0" biastype="affine" biasprm="-115.1917306316257 -120 -18" forcerange="-80 80" />
+    <general name="Middle Right Knee Pitch" joint="Middle Right Knee Pitch" gainprm="120.0" biastype="affine" biasprm="115.1917306316257 -120 -18" forcerange="-80 80" />
+    <general name="Rear Left Coxa Yaw" joint="Rear Left Coxa Yaw" gainprm="120.0" biastype="affine" biasprm="-83.77580409572782 -120 -18" forcerange="-80 80" />
+    <general name="Rear Left Hip Pitch" joint="Rear Left Hip Pitch" gainprm="120.0" biastype="affine" biasprm="115.1917306316257 -120 -18" forcerange="-80 80" />
+    <general name="Rear Left Knee Pitch" joint="Rear Left Knee Pitch" gainprm="120.0" biastype="affine" biasprm="-115.1917306316257 -120 -18" forcerange="-80 80" />
+    <general name="Rear Right Coxa Yaw" joint="Rear Right Coxa Yaw" gainprm="120.0" biastype="affine" biasprm="83.77580409572782 -120 -18" forcerange="-80 80" />
+    <general name="Rear Right Hip Pitch" joint="Rear Right Hip Pitch" gainprm="120.0" biastype="affine" biasprm="-115.1917306316257 -120 -18" forcerange="-80 80" />
+    <general name="Rear Right Knee Pitch" joint="Rear Right Knee Pitch" gainprm="120.0" biastype="affine" biasprm="115.1917306316257 -120 -18" forcerange="-80 80" />
+    <general name="Left Shoulder" joint="Left Shoulder" gainprm="120.0" biastype="affine" biasprm="-121.4749159388053 -120 -18" forcerange="-24 24" />
+    <general name="Left Elbow" joint="Left Elbow" gainprm="120.0" biastype="affine" biasprm="150.7964473723101 -120 -18" forcerange="-24 24" />
+    <general name="Right Shoulder" joint="Right Shoulder" gainprm="120.0" biastype="affine" biasprm="-121.4749159388053 -120 -18" forcerange="-24 24" />
+    <general name="Right Elbow" joint="Right Elbow" gainprm="120.0" biastype="affine" biasprm="150.7964473723101 -120 -18" forcerange="-24 24" />
+  </actuator>
+</mujoco>
