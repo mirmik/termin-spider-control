@@ -8,4 +8,5 @@ stdlib/
 
 /Scenes/CargoRun.scene
 /Scenes/CargoSideTrial.scene
+/Scenes/CargoYard.scene
 /Modules/mujoco/

@@ -1,0 +1,10 @@
+{
+  "uuid": "spider-yardsteel-material",
+  "shader": "CookTorrancePBR",
+  "uniforms": {
+    "u_color": [0.31, 0.48, 0.53, 1.0],
+    "u_metallic": 0.30,
+    "u_roughness": 0.47,
+    "u_diffuse_mul": 1.0
+  }
+}

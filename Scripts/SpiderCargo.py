@@ -8,7 +8,7 @@ import math
 import numpy as np
 
 from termin.base import Action, Key
-from termin.geombase import Vec3
+from termin.geombase import Ray3, Vec3
 from termin.input import InputComponent
 from termin.inspect import InspectField
 
@@ -82,6 +82,18 @@ class SpiderCargoComponent(InputComponent):
         builder = self.entity.get_python_component("SpiderBuilderComponent")
         self._body = lookup("Spider Body")
         self._camera = lookup("Main Camera")
+        delivery_pad = lookup("Delivery pad")
+        self._dock = position(delivery_pad)[:2] if delivery_pad is not None else np.array([0., DOCK_Y])
+        terrain = lookup("Walkable Terrain")
+        self._terrain_world = None
+        if terrain is not None:
+            from termin.colliders.collider_component import ColliderComponent
+            from termin.collision import CollisionWorld
+
+            self._terrain_world = CollisionWorld.from_scene(scene)
+            surfaces = (entity.get_component(ColliderComponent) for entity in terrain.children())
+            self._terrain_colliders = {surface.attached_collider for surface in surfaces
+                                       if surface is not None}
         physics = lookup("FEM Physics World")
         self._world = physics.get_component(FEMPhysicsWorldComponent) if physics.valid() else None
         if not self._body.valid() or builder is None:
@@ -117,6 +129,15 @@ class SpiderCargoComponent(InputComponent):
         )
         if self._camera.valid():
             self._camera_offset = position(self._camera)[:2] - position(self._body)[:2]
+
+    def ground_height(self, x: float, y: float) -> float:
+        if self._terrain_world is None:
+            return course_height(x, y)
+        ray = Ray3(Vec3(x, y, 5.), Vec3(0., 0., -1.))
+        for hit in self._terrain_world.raycast(ray):
+            if hit.collider in self._terrain_colliders and hit.normal.z > .5:
+                return hit.point.z
+        return 0.
 
     def _read_angles(self) -> np.ndarray:
         return np.radians([[joint.require_field("coordinate")[0] for joint in leg]
@@ -167,7 +188,7 @@ class SpiderCargoComponent(InputComponent):
         self.elapsed += dt
         body = np.asarray(self._body.model_matrix()).reshape(4, 4)
         xy, z = body[:2, 3], body[2, 3]
-        height = z - course_height(*xy)
+        height = z - self.ground_height(*xy)
         fallen = body[2, 2] < .53 or (self._anchored and height < .8)
         if self.status not in ("Down", "Getting up") and fallen:
             self.status = "Down"
@@ -192,7 +213,8 @@ class SpiderCargoComponent(InputComponent):
             camera = position(self._camera)
             camera[:2] = xy + self._camera_offset
             self._camera.transform.set_global_position(Vec3(*camera))
-        if self.status == "Parked" and abs(xy[0]) < 1.5 and abs(xy[1] - DOCK_Y) < 1.4 and z > 1.1:
+        dock_offset = abs(xy - self._dock)
+        if self.status == "Parked" and dock_offset[0] < 1.5 and dock_offset[1] < 1.4 and height > 1.1:
             self._dock_hold += dt
             if self._dock_hold >= 1.:
                 self.status = "Delivered"
@@ -230,6 +252,7 @@ class SpiderCargoComponent(InputComponent):
         if self._swing_time is None:
             self._swing_time = 0.
             self._swing_start = self._anchors.copy()
+            self._step_speed = self.speed
             # Keep the cadence fixed during each transfer, even if the command changes.
             self._step_duration = np.interp(self.speed, (NORMAL_PACE, FAST_PACE),
                                             (NORMAL_STEP_DURATION, FAST_STEP_DURATION))
@@ -237,7 +260,9 @@ class SpiderCargoComponent(InputComponent):
         turn = np.clip(wrap(self.heading - self._yaw), -.20*dt, .20*dt)
         self._yaw = wrap(self._yaw + turn)
         rotation = rotation_xyz([0., 0., self._yaw])
-        velocity = rotation[:2, :2] @ [0., -self.speed]
+        # Finish a transfer on the yard at its planned pace when braking.
+        step_speed = self.speed if self._terrain_world is None else self._step_speed
+        velocity = rotation[:2, :2] @ [0., -step_speed]
         self._base_goal += velocity * dt
         # Keep the trunk target within kinematic reach after a disturbed step.
         offset = self._base_goal - body[:2, 3]
@@ -254,9 +279,19 @@ class SpiderCargoComponent(InputComponent):
         ideal = self._base_goal + velocity * (.5*self._step_duration) + self._home_feet @ rotation[:2, :2].T
         targets = self._anchors.copy()
         targets[mask, :2] = (1-blend)*self._swing_start[mask, :2] + blend*ideal[mask]
-        targets[mask, 2] = [course_height(x, y) + self._tip_radius + clearance - preload_depth
-                            for x, y in targets[mask, :2]]
-        level = min(course_height(x, y) for x, y in targets[:, :2])
+        ground = np.array([self.ground_height(x, y) for x, y in targets[:, :2]])
+        targets[mask, 2] = ground[mask] + self._tip_radius + clearance - preload_depth
+        if self._terrain_world is None:
+            level = min(ground)
+        else:
+            # Fit the nearby surface in heading coordinates. On a slope, a
+            # level trunk would leave the uphill legs folded and the downhill
+            # legs stretched even before the next transfer.
+            offsets = (targets[:, :2] - self._base_goal) @ rotation[:2, :2]
+            plane = np.column_stack((offsets, np.ones(len(offsets))))
+            grade_x, grade_y, level = np.linalg.lstsq(plane, ground, rcond=None)[0]
+            roll, pitch = np.clip(np.arctan([grade_y, -grade_x]), -.15, .15)
+            rotation = rotation_xyz([roll, pitch, self._yaw])
         desired = np.array([*self._base_goal, self._height + level])
         local = (targets - desired) @ rotation
         # A swinging foot tracks the world target from the measured trunk pose.
@@ -274,7 +309,7 @@ class SpiderCargoComponent(InputComponent):
             log.error("Cargo gait stopped: IK residual %.3f m", residual)
         elif progress >= 1.:
             feet = np.stack([position(foot) for foot in self._feet])
-            contact = np.array([foot[2] - self._tip_radius - course_height(*foot[:2]) for foot in feet])
+            contact = np.array([foot[2] - self._tip_radius - self.ground_height(*foot[:2]) for foot in feet])
             if np.all(contact[mask] <= .035):
                 self._anchors[mask] = feet[mask]
                 self._step_group = 1-self._step_group
@@ -292,7 +327,7 @@ class SpiderCargoComponent(InputComponent):
         supported = False
         if body[2, 2] > .94 and height > 1.20 and self._world.telemetry.active_contact_count >= 3:
             feet = [position(foot) for foot in self._feet]
-            supported = sum(abs(z - self._tip_radius - course_height(x, y)) < .035
+            supported = sum(abs(z - self._tip_radius - self.ground_height(x, y)) < .035
                             for x, y, z in feet) >= 5
         outcome = self._recovery.update(dt, body, supported)
         if outcome == "standing":

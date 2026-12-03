@@ -1,0 +1,10 @@
+{
+  "uuid": "spider-yardconcrete-material",
+  "shader": "CookTorrancePBR",
+  "uniforms": {
+    "u_color": [0.26, 0.30, 0.32, 1.0],
+    "u_metallic": 0.0,
+    "u_roughness": 0.88,
+    "u_diffuse_mul": 1.0
+  }
+}

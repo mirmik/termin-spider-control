@@ -1,0 +1,10 @@
+{
+  "uuid": "spider-yardwood-material",
+  "shader": "CookTorrancePBR",
+  "uniforms": {
+    "u_color": [0.59, 0.35, 0.19, 1.0],
+    "u_metallic": 0.0,
+    "u_roughness": 0.80,
+    "u_diffuse_mul": 1.0
+  }
+}
