@@ -13,6 +13,7 @@ from termin.input import InputComponent
 from termin.inspect import InspectField
 
 from .SpiderPoseIK import LEG_LABELS
+from .spider_gait import LIFT_END, TRANSFER_END, LedgeStep, NoReachableLanding, plan_ledge_step
 from .spider_ik_math import LegGeometry, hierarchical_leg_step, leg_forward, rotation_xyz
 from .spider_recovery import SpiderRecovery
 
@@ -243,6 +244,39 @@ class SpiderCargoComponent(InputComponent):
         self._anchored = True
         self.status = "Parked"
 
+    def _can_land(self, index: int, landing: np.ndarray, body: np.ndarray, velocity: np.ndarray) -> bool:
+        future_body = body[:3, 3].copy()
+        future_body[:2] += velocity * self._step_duration
+        local = (landing - future_body) @ body[:3, :3]
+        angles = self._angles[index:index + 1].copy()
+        geometry = (self._geometry[index],)
+        nominal = self._nominal[index:index + 1]
+        for _ in range(12):
+            if np.linalg.norm(leg_forward(angles[0], geometry[0]) - local) < .035:
+                return True
+            angles, _ = hierarchical_leg_step(
+                angles, local[None, :], geometry, nominal, damping=.03, posture_gain=0., max_step=.18,
+            )
+            angles = np.clip(angles, -LIMITS, LIMITS)
+        return np.linalg.norm(leg_forward(angles[0], geometry[0]) - local) < .035
+
+    def _plan_ledge_steps(self, body: np.ndarray) -> dict[int, LedgeStep]:
+        rotation = rotation_xyz([0., 0., self._yaw])[:2, :2]
+        velocity = rotation @ [0., -self._step_speed]
+        landing = self._base_goal + velocity * (1.5 * self._step_duration) + self._home_feet @ rotation.T
+        steps = {}
+        for index in np.flatnonzero(TRIPODS == self._step_group):
+            try:
+                step = plan_ledge_step(
+                    self._swing_start[index], landing[index], self._tip_radius, LIFT, self.ground_height,
+                    lambda point: self._can_land(index, point, body, velocity),
+                )
+            except NoReachableLanding as error:
+                raise NoReachableLanding(f"{LEG_LABELS[index]}: {error}") from error
+            if step is not None:
+                steps[index] = step
+        return steps
+
     def _advance(self, dt: float, body: np.ndarray) -> None:
         if self.status == "Delivered":
             return
@@ -256,6 +290,14 @@ class SpiderCargoComponent(InputComponent):
             # Keep the cadence fixed during each transfer, even if the command changes.
             self._step_duration = np.interp(self.speed, (NORMAL_PACE, FAST_PACE),
                                             (NORMAL_STEP_DURATION, FAST_STEP_DURATION))
+            try:
+                self._ledge_steps = self._plan_ledge_steps(body) if self._terrain_world is not None else {}
+            except NoReachableLanding as error:
+                self.speed = 0.
+                self.heading = self._yaw
+                self.status = "IK stalled"
+                log.error("Cargo gait stopped: %s", error)
+                return
         self.status = "Walking"
         turn = np.clip(wrap(self.heading - self._yaw), -.20*dt, .20*dt)
         self._yaw = wrap(self._yaw + turn)
@@ -263,7 +305,8 @@ class SpiderCargoComponent(InputComponent):
         # Finish a transfer on the yard at its planned pace when braking.
         step_speed = self.speed if self._terrain_world is None else self._step_speed
         velocity = rotation[:2, :2] @ [0., -step_speed]
-        self._base_goal += velocity * dt
+        if not self._ledge_steps or self._swing_time < self._step_duration:
+            self._base_goal += velocity * dt
         # Keep the trunk target within kinematic reach after a disturbed step.
         offset = self._base_goal - body[:2, 3]
         if np.linalg.norm(offset) > .14:
@@ -272,7 +315,7 @@ class SpiderCargoComponent(InputComponent):
         self._swing_time += dt
         mask = TRIPODS == self._step_group
         progress = min(1., self._swing_time / self._step_duration)
-        transfer = np.clip((progress - .22) / .55, 0., 1.)
+        transfer = np.clip((progress - LIFT_END) / (TRANSFER_END - LIFT_END), 0., 1.)
         blend = transfer**2 * (3 - 2*transfer)
         clearance = LIFT * min(1., progress/.22, (1-progress)/.23)
         preload_depth = .03 * np.clip((progress - .78)/.22, 0., 1.)
@@ -281,6 +324,9 @@ class SpiderCargoComponent(InputComponent):
         targets[mask, :2] = (1-blend)*self._swing_start[mask, :2] + blend*ideal[mask]
         ground = np.array([self.ground_height(x, y) for x, y in targets[:, :2]])
         targets[mask, 2] = ground[mask] + self._tip_radius + clearance - preload_depth
+        for index, step in self._ledge_steps.items():
+            targets[index] = step.target(self._swing_start[index], progress, blend, preload_depth)
+            ground[index] = step.start_ground + blend * (step.landing_ground - step.start_ground)
         if self._terrain_world is None:
             level = min(ground)
         else:
@@ -309,8 +355,13 @@ class SpiderCargoComponent(InputComponent):
             log.error("Cargo gait stopped: IK residual %.3f m", residual)
         elif progress >= 1.:
             feet = np.stack([position(foot) for foot in self._feet])
-            contact = np.array([foot[2] - self._tip_radius - self.ground_height(*foot[:2]) for foot in feet])
-            if np.all(contact[mask] <= .035):
+            support_heights = np.array([self.ground_height(*foot[:2]) for foot in feet])
+            contact = feet[:, 2] - self._tip_radius - support_heights
+            landed = contact <= .035
+            for index, step in self._ledge_steps.items():
+                landed[index] = (abs(contact[index]) <= .035
+                                 and abs(support_heights[index] - step.landing_ground) <= .035)
+            if np.all(landed[mask]):
                 self._anchors[mask] = feet[mask]
                 self._step_group = 1-self._step_group
                 self._swing_time = None

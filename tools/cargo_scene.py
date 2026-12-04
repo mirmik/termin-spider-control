@@ -20,6 +20,9 @@ RECOVERY_TILTS = {"right": 90, "left": -90, "belly": 70}
 YARD_DOCK_Y = -27.
 YARD_WAYPOINTS = ((.9, -4.5), (0., -9.), (0., -21.5), (-.6, -24.3))
 BRIDGE_HEIGHT = .42
+SERVICE_STEP_CENTER = (-5.7, -7.9, .08)
+SERVICE_STEP_SIZE = (3.8, 3.2, .16)
+YARD_CHECKS = ("yard", "yard-crates", "yard-step")
 STAGING_CRATES = (
     ("Staging crate 1", (4.5, -3.1, .31)),
     ("Staging crate 2", (5.35, -3.55, .31)),
@@ -150,7 +153,7 @@ def build_yard(scene, ground, camera, light):
             box(ground, "Bridge deck", [0., -14.5, BRIDGE_HEIGHT - .12], [6.6, 6.6, .24],
                 "YardSteel", collision=True, cast_shadow=True),
             ramp(ground, "Exit ramp", -17.8, -22.5, BRIDGE_HEIGHT, 0., 6.6, "YardSteel", cast_shadow=True),
-            box(ground, "Service step", [-5.7, -7.9, .08], [3.8, 3.2, .16],
+            box(ground, "Service step", SERVICE_STEP_CENTER, SERVICE_STEP_SIZE,
                 "YardSteel", collision=True, cast_shadow=True),
         ],
     }
@@ -176,7 +179,8 @@ def build_yard(scene, ground, camera, light):
                                 [.14, .25, .02], "Arm"))
 
     static_objects = (
-        ("Receiving container", (-3.05, -4.7, .86), (2.8, 2.7, 1.72), "YardWood"),
+        # Leave room for the right feet along the service-step approach.
+        ("Receiving container", (-2.6, -4.7, .86), (2.8, 2.7, 1.72), "YardWood"),
         ("Spare parts crate", (3.75, -7.1, .53), (2.15, 1.45, 1.06), "YardWood"),
         ("Dispatch barricade", (2.65, -23.4, .44), (1.20, 2.55, .88), "Arm"),
         ("Service bench", (-7.00, -26., .41), (1.0, 1.6, .82), "YardWood"),
@@ -239,10 +243,12 @@ def prepare_recovery_trial(body, recovery_pose):
 def check(package, route, pace, recovery_pose=None):
     from termin.player.headless import HeadlessRuntime
 
-    if route == "yard-crates":
+    if route in ("yard-crates", "yard-step"):
         generator = next(entity for entity in package["scene"]["entities"] if entity["name"] == "Spider Generator")
-        # Start on the receiving apron with the right front foot in line with a crate.
-        generator["children"][0]["pose"]["position"][:2] = [4.25, -.5]
+        # Face the obstacle from the receiving apron, using the normal walking controller.
+        generator["children"][0]["pose"]["position"][:2] = (
+            [4.25, -.5] if route == "yard-crates" else [SERVICE_STEP_CENTER[0], -4.7]
+        )
 
     cache = ROOT / ".termin"
     cache.mkdir(exist_ok=True)
@@ -341,6 +347,43 @@ def check_staging_crates(runtime, world, controller, pace):
     raise RuntimeError(f"Staging crate push moved {distance:.2f} m; expected at least 0.15 m")
 
 
+def check_service_step(runtime, body, world, controller, pace):
+    scene = runtime.scene
+    feet = {label: scene.find_entity_by_name(f"{label} Foot Contact") for label in LEG_LABELS}
+    center_x, center_y, center_z = SERVICE_STEP_CENTER
+    width, length, height = SERVICE_STEP_SIZE
+    top = center_z + height / 2
+    exit_y = center_y - length / 2
+    if not np.allclose([controller.ground_height(center_x, center_y),
+                        controller.ground_height(center_x, exit_y - .5)], [top, 0.], atol=.001):
+        raise RuntimeError("The service-step collision surfaces did not load")
+
+    stood_on_step = set()
+    reached_apron = set()
+    for _ in range(500):
+        for _ in range(50):
+            runtime.step(.001)
+        if not world.telemetry.initialized or controller.status in ("IK stalled", "Touchdown stalled", "Down"):
+            raise RuntimeError(f"yard-step: {controller.status} at {position(body).round(3)}")
+        if controller.status == "Parked":
+            controller.speed = pace
+        for label, foot in feet.items():
+            x, y, z = position(foot)
+            sole = z - controller._tip_radius
+            if (abs(x - center_x) < width / 2 and abs(y - center_y) < length / 2
+                    and abs(sole - top) < .02):
+                stood_on_step.add(label)
+            if label in stood_on_step and y < exit_y - controller._tip_radius and abs(sole) < .02:
+                reached_apron.add(label)
+        upright = np.asarray(body.model_matrix()).reshape(4, 4)[2, 2] > .94
+        if (reached_apron == feet.keys() and position(body)[1] < exit_y - 1.65
+                and controller.status == "Walking" and upright):
+            print(f"yard-step: all six feet climbed and descended; continued to y={position(body)[1]:.2f} m")
+            return
+    raise RuntimeError(f"yard-step: did not clear the step at y={position(body)[1]:.2f} m; "
+                       f"missing descents: {sorted(feet.keys() - reached_apron)}")
+
+
 def check_runtime(runtime, route, pace, recovery_pose):
     from termin.physics_fem import FEMPhysicsWorldComponent
 
@@ -356,6 +399,8 @@ def check_runtime(runtime, route, pace, recovery_pose):
         return check_recovery(runtime, recovery_pose, body, world, controller)
     if route == "yard-crates":
         return check_staging_crates(runtime, world, controller, pace)
+    if route == "yard-step":
+        return check_service_step(runtime, body, world, controller, pace)
     waypoints = [(0., YARD_DOCK_Y if route == "yard" else DOCK_Y)]
     if route == "bypass":
         waypoints = [(5.7, -4.), (5.7, -15.5)] + waypoints
@@ -395,7 +440,7 @@ def check_runtime(runtime, route, pace, recovery_pose):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--check", choices=("direct", "bypass", "yard", "yard-crates", "recovery"))
+    parser.add_argument("--check", choices=("direct", "bypass", "recovery", *YARD_CHECKS))
     parser.add_argument("--pace", type=float, help="Target speed in m/s for a route check")
     scene_kind = parser.add_mutually_exclusive_group()
     scene_kind.add_argument("--side-trial", action="store_true")
@@ -403,7 +448,7 @@ def main():
     parser.add_argument("--recovery-pose", choices=RECOVERY_TILTS)
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
-    if args.pace is not None and (args.check not in ("direct", "bypass", "yard") or not 0. < args.pace <= MAX_SPEED):
+    if args.pace is not None and (args.check not in ("direct", "bypass", "yard", "yard-step") or not 0. < args.pace <= MAX_SPEED):
         parser.error(f"--pace requires a route check and a speed greater than zero up to {MAX_SPEED:g} m/s")
     if args.recovery_pose and not (args.side_trial or args.check == "recovery"):
         parser.error("--recovery-pose requires --side-trial or --check recovery")
@@ -415,8 +460,8 @@ def main():
     elif args.check == "recovery":
         check(cargo_scene(args.recovery_pose), args.check, 0., args.recovery_pose)
     elif args.check:
-        default_pace = {"yard": .35, "yard-crates": .30}.get(args.check, .20)
-        check(cargo_scene(yard=args.check in ("yard", "yard-crates")), args.check,
+        default_pace = {"yard": .35, "yard-crates": .30, "yard-step": .35}.get(args.check, .20)
+        check(cargo_scene(yard=args.check in YARD_CHECKS), args.check,
               args.pace if args.pace is not None else default_pace)
     else:
         recovery_pose = (args.recovery_pose or "right") if args.side_trial else None
