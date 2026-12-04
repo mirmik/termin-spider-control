@@ -47,23 +47,27 @@ class SpiderSceneModelTest(unittest.TestCase):
     def test_saved_spiders_have_physical_joint_stops(self) -> None:
         for path in (ROOT / "Scenes").glob("*.scene"):
             scene = json.loads(path.read_text())["scene"]
-            joints = 0
-            for entity in walk_entities(scene["entities"]):
-                components = {c["type"]: c["data"] for c in entity.get("components", [])}
-                if "RotatorComponent" not in components:
-                    continue
-                joints += 1
-                with self.subTest(scene=path.stem, joint=entity["name"]):
-                    stops = components["FEMJointLimitComponent"]
-                    self.assertTrue(stops["enabled"] and stops["minimum_enabled"] and stops["maximum_enabled"])
-                    bounds = [stops["minimum_coordinate"], stops["maximum_coordinate"]]
-                    value, *inspector_bounds = components["RotatorComponent"]["coordinate"]
-                    self.assertEqual(inspector_bounds, bounds)
-                    self.assertLessEqual(bounds[0], value)
-                    self.assertLessEqual(value, bounds[1])
-                    if entity["name"].endswith("Knee Pitch"):
-                        self.assertEqual(bounds, [-85., 0.] if "Left" in entity["name"] else [0., 85.])
-            self.assertEqual(joints, 22, path.name)
+            robots = [e for e in walk_entities(scene["entities"])
+                      if any(c["type"] == "SpiderBuilderComponent" for c in e.get("components", []))]
+            self.assertTrue(robots, path.name)
+            for robot in robots:
+                joints = 0
+                for entity in walk_entities(robot["children"]):
+                    components = {c["type"]: c["data"] for c in entity.get("components", [])}
+                    if "RotatorComponent" not in components:
+                        continue
+                    joints += 1
+                    with self.subTest(scene=path.stem, robot=robot["name"], joint=entity["name"]):
+                        stops = components["FEMJointLimitComponent"]
+                        self.assertTrue(stops["enabled"] and stops["minimum_enabled"] and stops["maximum_enabled"])
+                        bounds = [stops["minimum_coordinate"], stops["maximum_coordinate"]]
+                        value, *inspector_bounds = components["RotatorComponent"]["coordinate"]
+                        self.assertEqual(inspector_bounds, bounds)
+                        self.assertLessEqual(bounds[0], value)
+                        self.assertLessEqual(value, bounds[1])
+                        if entity["name"].endswith("Knee Pitch"):
+                            self.assertEqual(bounds, [-85., 0.] if "Left" in entity["name"] else [0., 85.])
+                self.assertEqual(joints, 22, path.name)
 
     def test_only_support_feet_own_sphere_colliders(self) -> None:
         contact_entities = []

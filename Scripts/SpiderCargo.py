@@ -61,12 +61,17 @@ class SpiderCargoComponent(InputComponent):
 
     component_category = "Spider"
     inspect_fields = {
+        "computer_controlled": InspectField(path="computer_controlled", label="Computer Controlled", kind="bool"),
+        "delivery_enabled": InspectField(path="delivery_enabled", label="Delivery objective", kind="bool"),
         "status": InspectField(path="status", label="Run Status", kind="string",
                                read_only=True, is_serializable=False),
     }
 
     def __init__(self) -> None:
         super().__init__()
+        self.computer_controlled = False
+        self.delivery_enabled = True
+        self.race_finished = False
         self.speed = 0.
         self.heading = 0.
         self._last_turn_time = 0.
@@ -88,11 +93,20 @@ class SpiderCargoComponent(InputComponent):
         scene = self.entity.scene
         lookup = scene.find_entity_by_name
         builder = self.entity.get_python_component("SpiderBuilderComponent")
-        self._body = lookup("Spider Body")
-        self._camera = lookup("Main Camera")
-        self._heading_marker = lookup("Target heading")
+        # A race can contain several identically named robot subtrees.
+        parts = {}
+        pending = list(self.entity.children())
+        while pending:
+            part = pending.pop()
+            parts[part.name] = part
+            pending.extend(part.children())
+        self._body = parts["Spider Body"]
+        self._camera = None if self.computer_controlled else lookup("Main Camera")
+        self._heading_marker = None if self.computer_controlled else lookup("Target heading")
         delivery_pad = lookup("Delivery pad")
         self._dock = position(delivery_pad)[:2] if delivery_pad is not None else np.array([0., DOCK_Y])
+        if not self.delivery_enabled:
+            self._dock = None
         terrain = lookup("Walkable Terrain")
         self._terrain_world = None
         if terrain is not None:
@@ -110,13 +124,13 @@ class SpiderCargoComponent(InputComponent):
         body = np.asarray(self._body.model_matrix()).reshape(4, 4)
         self._forward_heading = math.atan2(-body[0, 1], body[1, 1])
         self.heading = self._forward_heading
-        self._feet = [lookup(f"{leg} Foot Contact") for leg in LEG_LABELS]
+        self._feet = [parts[f"{leg} Foot Contact"] for leg in LEG_LABELS]
         self._tip_radius = float(builder.contact_tip_radius)
         self._servos = []
         self._rotators = []
         geometries = []
         for label in LEG_LABELS:
-            joints = [lookup(f"{label} {name}") for name in JOINT_NAMES]
+            joints = [parts[f"{label} {name}"] for name in JOINT_NAMES]
             rotators = [joint.get_tc_component("RotatorComponent") for joint in joints]
             servos = [joint.get_tc_component("FEMJointServoComponent") for joint in joints]
             self._rotators.append(rotators)
@@ -133,7 +147,7 @@ class SpiderCargoComponent(InputComponent):
         self._geometry = tuple(geometries)
         self._nominal = np.radians([[servo.require_field("target_coordinate") for servo in leg]
                                     for leg in self._servos])
-        arms = [lookup(f"{side} {joint}") for side in ("Left", "Right")
+        arms = [parts[f"{side} {joint}"] for side in ("Left", "Right")
                 for joint in ("Shoulder", "Elbow")]
         self._recovery = SpiderRecovery(
             [servo for leg in self._servos for servo in leg]
@@ -190,6 +204,8 @@ class SpiderCargoComponent(InputComponent):
         event.handled = True
 
     def on_key(self, event) -> None:
+        if self.computer_controlled or self.race_finished:
+            return
         pace_key = event.key in (Key.W.value, Key.S.value)
         turn_key = event.key in (Key.A.value, Key.D.value)
         if self.status == "Physics unavailable" or (
@@ -262,6 +278,8 @@ class SpiderCargoComponent(InputComponent):
         self._show_target(body)
         if self._camera_offset is not None:
             self._camera.transform.set_global_position(self._body.transform.global_position + self._camera_offset)
+        if self._dock is None:
+            return
         dock_offset = abs(xy - self._dock)
         if self.status == "Parked" and dock_offset[0] < 1.5 and dock_offset[1] < 1.4 and height > 1.1:
             self._dock_hold += dt
