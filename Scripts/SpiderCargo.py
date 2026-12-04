@@ -7,8 +7,8 @@ import math
 
 import numpy as np
 
-from termin.base import Action, Key
-from termin.geombase import Pose3, Ray3, Vec3
+from termin.base import Action, Key, MouseButton
+from termin.geombase import Pose3, Quat, Ray3, Vec3
 from termin.input import InputComponent
 from termin.inspect import InspectField
 
@@ -32,6 +32,7 @@ NORMAL_PACE = .55
 FAST_PACE = .85
 NORMAL_STEP_DURATION = .72
 FAST_STEP_DURATION = .48
+CAMERA_DRAG_ANGLE = math.radians(.3)  # radians per pixel
 LIFT = .15
 GAIT_STALLED = ("IK stalled", "Touchdown stalled")
 RIDGES = ((-5.0, -7.5, 0., .14), (-7.5, -10., .14, .02),
@@ -72,6 +73,8 @@ class SpiderCargoComponent(InputComponent):
         self.status = "Settling"
         self.elapsed = 0.
         self._clock = 0.
+        self._orbit_drag = False
+        self._camera_offset = None
         self._step_group = 0
         self._swing_time = None
         self._anchored = False
@@ -138,8 +141,8 @@ class SpiderCargoComponent(InputComponent):
             [rotator for leg in self._rotators for rotator in leg]
             + [joint.get_tc_component("RotatorComponent") for joint in arms],
         )
-        if self._camera.valid():
-            self._camera_offset = position(self._camera)[:2] - position(self._body)[:2]
+        if self._camera is not None and self._camera.valid():
+            self._camera_offset = self._camera.transform.global_position - self._body.transform.global_position
 
     def ground_height(self, x: float, y: float) -> float:
         if self._terrain_world is None:
@@ -162,6 +165,29 @@ class SpiderCargoComponent(InputComponent):
     def _limit_heading(self, target: float) -> float:
         offset = wrap(target - self._forward_heading)
         return wrap(self._forward_heading + max(-MAX_HEADING_LEAD, min(MAX_HEADING_LEAD, offset)))
+
+    def on_mouse_button(self, event) -> None:
+        if self._camera_offset is not None and event.button == MouseButton.RIGHT.value:
+            self._orbit_drag = event.action == Action.PRESS.value
+            event.handled = True
+
+    def on_mouse_move(self, event) -> None:
+        if not self._orbit_drag:
+            return
+
+        offset = self._camera_offset
+        azimuth = math.atan2(offset.y, offset.x)
+        pitch = math.atan2(offset.z, math.hypot(offset.x, offset.y))
+        new_pitch = max(math.radians(12.), min(math.radians(80.), pitch + event.dy * CAMERA_DRAG_ANGLE))
+        pitch_axis = Vec3(math.sin(azimuth), -math.cos(azimuth), 0.)
+        orbit = (Quat.from_axis_angle(Vec3.unit_z(), -event.dx * CAMERA_DRAG_ANGLE)
+                 * Quat.from_axis_angle(pitch_axis, new_pitch - pitch))
+        # Rotate the authored view and its offset together to preserve the framing.
+        self._camera_offset = orbit.rotate(offset)
+        transform = self._camera.transform
+        transform.set_global_orientation(orbit * transform.global_rotation)
+        transform.set_global_position(self._body.transform.global_position + self._camera_offset)
+        event.handled = True
 
     def on_key(self, event) -> None:
         pace_key = event.key in (Key.W.value, Key.S.value)
@@ -234,10 +260,8 @@ class SpiderCargoComponent(InputComponent):
             elif self.elapsed >= 1.:
                 self._capture(body)
         self._show_target(body)
-        if self._camera.valid():
-            camera = position(self._camera)
-            camera[:2] = xy + self._camera_offset
-            self._camera.transform.set_global_position(Vec3(*camera))
+        if self._camera_offset is not None:
+            self._camera.transform.set_global_position(self._body.transform.global_position + self._camera_offset)
         dock_offset = abs(xy - self._dock)
         if self.status == "Parked" and dock_offset[0] < 1.5 and dock_offset[1] < 1.4 and height > 1.1:
             self._dock_hold += dt
