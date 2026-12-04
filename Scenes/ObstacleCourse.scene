@@ -8879,6 +8879,3326 @@
         ]
       },
       {
+        "uuid": "d81fdcc2-4bf7-596a-8fe8-38731db13737",
+        "name": "Roller 44 tray",
+        "priority": 0.0,
+        "visible": true,
+        "enabled": true,
+        "pickable": true,
+        "selectable": true,
+        "layer": 0.0,
+        "flags": 0.0,
+        "pose": {
+          "position": [
+            6.0,
+            -44.0,
+            0.65
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "source_id": "d81fdcc2-4bf7-596a-8fe8-38731db13737-MeshComponent",
+            "type": "MeshComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "mesh_generated": false,
+              "mesh": {
+                "uuid": "00000000-0000-0000-0003-000000000001",
+                "name": "Cube",
+                "type": "uuid",
+                "kind": "tc_mesh"
+              },
+              "mesh_offset_enabled": true,
+              "mesh_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_scale": [
+                2.0,
+                2.2,
+                0.3
+              ]
+            }
+          },
+          {
+            "source_id": "d81fdcc2-4bf7-596a-8fe8-38731db13737-MeshRenderer",
+            "type": "MeshRenderer",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "material": {
+                "uuid": "spider-yardsteel-material",
+                "name": "YardSteel",
+                "type": "uuid",
+                "kind": "tc_material"
+              },
+              "cast_shadow": true,
+              "_override_material": false,
+              "materials": []
+            }
+          },
+          {
+            "source_id": "d81fdcc2-4bf7-596a-8fe8-38731db13737-ColliderComponent",
+            "type": "ColliderComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "collider_type": "Box",
+              "convex_hull_mesh_source": "Field",
+              "box_size": [
+                2.0,
+                2.2,
+                0.3
+              ],
+              "convex_hull_mesh": {
+                "type": "none"
+              },
+              "collider_offset_enabled": false,
+              "collider_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "collider_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "uuid": "663a4f9c-d696-5fc6-855d-ec848aa2108a",
+        "name": "Roller 44 chute",
+        "priority": 0.0,
+        "visible": true,
+        "enabled": true,
+        "pickable": true,
+        "selectable": true,
+        "layer": 0.0,
+        "flags": 0.0,
+        "pose": {
+          "position": [
+            3.5309195180672397,
+            -44.0,
+            0.28405180724785045
+          ],
+          "rotation": [
+            0.09187635767534774,
+            -0.09187635767534773,
+            -0.7011124980345961,
+            0.7011124980345962
+          ]
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "source_id": "663a4f9c-d696-5fc6-855d-ec848aa2108a-MeshComponent",
+            "type": "MeshComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "mesh_generated": false,
+              "mesh": {
+                "uuid": "00000000-0000-0000-0003-000000000001",
+                "name": "Cube",
+                "type": "uuid",
+                "kind": "tc_mesh"
+              },
+              "mesh_offset_enabled": true,
+              "mesh_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_scale": [
+                2.2,
+                3.104834939252005,
+                0.24
+              ]
+            }
+          },
+          {
+            "source_id": "663a4f9c-d696-5fc6-855d-ec848aa2108a-MeshRenderer",
+            "type": "MeshRenderer",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "material": {
+                "uuid": "spider-yardsteel-material",
+                "name": "YardSteel",
+                "type": "uuid",
+                "kind": "tc_material"
+              },
+              "cast_shadow": true,
+              "_override_material": false,
+              "materials": []
+            }
+          },
+          {
+            "source_id": "663a4f9c-d696-5fc6-855d-ec848aa2108a-ColliderComponent",
+            "type": "ColliderComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "collider_type": "Box",
+              "convex_hull_mesh_source": "Field",
+              "box_size": [
+                2.2,
+                3.104834939252005,
+                0.24
+              ],
+              "convex_hull_mesh": {
+                "type": "none"
+              },
+              "collider_offset_enabled": false,
+              "collider_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "collider_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "uuid": "4a4be9da-59d2-57d3-9d20-8e2e67689316",
+        "name": "Roller 44 lip -1.0",
+        "priority": 0.0,
+        "visible": true,
+        "enabled": true,
+        "pickable": true,
+        "selectable": true,
+        "layer": 0.0,
+        "flags": 0.0,
+        "pose": {
+          "position": [
+            6.0,
+            -45.0,
+            0.99
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "source_id": "4a4be9da-59d2-57d3-9d20-8e2e67689316-MeshComponent",
+            "type": "MeshComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "mesh_generated": false,
+              "mesh": {
+                "uuid": "00000000-0000-0000-0003-000000000001",
+                "name": "Cube",
+                "type": "uuid",
+                "kind": "tc_mesh"
+              },
+              "mesh_offset_enabled": true,
+              "mesh_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_scale": [
+                2.0,
+                0.12,
+                0.38
+              ]
+            }
+          },
+          {
+            "source_id": "4a4be9da-59d2-57d3-9d20-8e2e67689316-MeshRenderer",
+            "type": "MeshRenderer",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "material": {
+                "uuid": "spider-arm-material",
+                "name": "Arm",
+                "type": "uuid",
+                "kind": "tc_material"
+              },
+              "cast_shadow": false,
+              "_override_material": false,
+              "materials": []
+            }
+          },
+          {
+            "source_id": "4a4be9da-59d2-57d3-9d20-8e2e67689316-ColliderComponent",
+            "type": "ColliderComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "collider_type": "Box",
+              "convex_hull_mesh_source": "Field",
+              "box_size": [
+                2.0,
+                0.12,
+                0.38
+              ],
+              "convex_hull_mesh": {
+                "type": "none"
+              },
+              "collider_offset_enabled": false,
+              "collider_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "collider_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "uuid": "dc06de67-f511-5c80-a571-7193ddd299dd",
+        "name": "Roller 44 lip 1.0",
+        "priority": 0.0,
+        "visible": true,
+        "enabled": true,
+        "pickable": true,
+        "selectable": true,
+        "layer": 0.0,
+        "flags": 0.0,
+        "pose": {
+          "position": [
+            6.0,
+            -43.0,
+            0.99
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "source_id": "dc06de67-f511-5c80-a571-7193ddd299dd-MeshComponent",
+            "type": "MeshComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "mesh_generated": false,
+              "mesh": {
+                "uuid": "00000000-0000-0000-0003-000000000001",
+                "name": "Cube",
+                "type": "uuid",
+                "kind": "tc_mesh"
+              },
+              "mesh_offset_enabled": true,
+              "mesh_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_scale": [
+                2.0,
+                0.12,
+                0.38
+              ]
+            }
+          },
+          {
+            "source_id": "dc06de67-f511-5c80-a571-7193ddd299dd-MeshRenderer",
+            "type": "MeshRenderer",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "material": {
+                "uuid": "spider-arm-material",
+                "name": "Arm",
+                "type": "uuid",
+                "kind": "tc_material"
+              },
+              "cast_shadow": false,
+              "_override_material": false,
+              "materials": []
+            }
+          },
+          {
+            "source_id": "dc06de67-f511-5c80-a571-7193ddd299dd-ColliderComponent",
+            "type": "ColliderComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "collider_type": "Box",
+              "convex_hull_mesh_source": "Field",
+              "box_size": [
+                2.0,
+                0.12,
+                0.38
+              ],
+              "convex_hull_mesh": {
+                "type": "none"
+              },
+              "collider_offset_enabled": false,
+              "collider_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "collider_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "uuid": "a87ef003-27f1-53c6-8f93-91e15293b83b",
+        "name": "Roller 44 catcher",
+        "priority": 0.0,
+        "visible": true,
+        "enabled": true,
+        "pickable": true,
+        "selectable": true,
+        "layer": 0.0,
+        "flags": 0.0,
+        "pose": {
+          "position": [
+            -5.9,
+            -44.0,
+            0.64
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "source_id": "a87ef003-27f1-53c6-8f93-91e15293b83b-MeshComponent",
+            "type": "MeshComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "mesh_generated": false,
+              "mesh": {
+                "uuid": "00000000-0000-0000-0003-000000000001",
+                "name": "Cube",
+                "type": "uuid",
+                "kind": "tc_mesh"
+              },
+              "mesh_offset_enabled": true,
+              "mesh_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_scale": [
+                0.24,
+                3.2,
+                1.28
+              ]
+            }
+          },
+          {
+            "source_id": "a87ef003-27f1-53c6-8f93-91e15293b83b-MeshRenderer",
+            "type": "MeshRenderer",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "material": {
+                "uuid": "spider-yardsteel-material",
+                "name": "YardSteel",
+                "type": "uuid",
+                "kind": "tc_material"
+              },
+              "cast_shadow": true,
+              "_override_material": false,
+              "materials": []
+            }
+          },
+          {
+            "source_id": "a87ef003-27f1-53c6-8f93-91e15293b83b-ColliderComponent",
+            "type": "ColliderComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "collider_type": "Box",
+              "convex_hull_mesh_source": "Field",
+              "box_size": [
+                0.24,
+                3.2,
+                1.28
+              ],
+              "convex_hull_mesh": {
+                "type": "none"
+              },
+              "collider_offset_enabled": false,
+              "collider_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "collider_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "uuid": "022ad154-6a43-5a9f-a21e-51c51973ad80",
+        "name": "Roller 44 wait line -1.6",
+        "priority": 0.0,
+        "visible": true,
+        "enabled": true,
+        "pickable": true,
+        "selectable": true,
+        "layer": 0.0,
+        "flags": 0.0,
+        "pose": {
+          "position": [
+            -1.6,
+            -41.3,
+            0.009
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "source_id": "022ad154-6a43-5a9f-a21e-51c51973ad80-MeshComponent",
+            "type": "MeshComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "mesh_generated": false,
+              "mesh": {
+                "uuid": "00000000-0000-0000-0003-000000000001",
+                "name": "Cube",
+                "type": "uuid",
+                "kind": "tc_mesh"
+              },
+              "mesh_offset_enabled": true,
+              "mesh_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_scale": [
+                1.25,
+                0.16,
+                0.014
+              ]
+            }
+          },
+          {
+            "source_id": "022ad154-6a43-5a9f-a21e-51c51973ad80-MeshRenderer",
+            "type": "MeshRenderer",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "material": {
+                "uuid": "spider-arm-material",
+                "name": "Arm",
+                "type": "uuid",
+                "kind": "tc_material"
+              },
+              "cast_shadow": false,
+              "_override_material": false,
+              "materials": []
+            }
+          }
+        ]
+      },
+      {
+        "uuid": "70f768e0-2fca-58a9-922e-d3b693675c21",
+        "name": "Roller 44 wait line 1.6",
+        "priority": 0.0,
+        "visible": true,
+        "enabled": true,
+        "pickable": true,
+        "selectable": true,
+        "layer": 0.0,
+        "flags": 0.0,
+        "pose": {
+          "position": [
+            1.6,
+            -41.3,
+            0.009
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "source_id": "70f768e0-2fca-58a9-922e-d3b693675c21-MeshComponent",
+            "type": "MeshComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "mesh_generated": false,
+              "mesh": {
+                "uuid": "00000000-0000-0000-0003-000000000001",
+                "name": "Cube",
+                "type": "uuid",
+                "kind": "tc_mesh"
+              },
+              "mesh_offset_enabled": true,
+              "mesh_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_scale": [
+                1.25,
+                0.16,
+                0.014
+              ]
+            }
+          },
+          {
+            "source_id": "70f768e0-2fca-58a9-922e-d3b693675c21-MeshRenderer",
+            "type": "MeshRenderer",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "material": {
+                "uuid": "spider-arm-material",
+                "name": "Arm",
+                "type": "uuid",
+                "kind": "tc_material"
+              },
+              "cast_shadow": false,
+              "_override_material": false,
+              "materials": []
+            }
+          }
+        ]
+      },
+      {
+        "uuid": "84ac1798-a1bd-59cf-beb9-57bd4e5d60fd",
+        "name": "Roller 44",
+        "priority": 0.0,
+        "visible": true,
+        "enabled": true,
+        "pickable": true,
+        "selectable": true,
+        "layer": 0.0,
+        "flags": 0.0,
+        "pose": {
+          "position": [
+            6.0,
+            -44.0,
+            1.47
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "source_id": "84ac1798-a1bd-59cf-beb9-57bd4e5d60fd-MeshComponent",
+            "type": "MeshComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "mesh_generated": false,
+              "mesh": {
+                "uuid": "00000000-0000-0000-0003-000000000002",
+                "name": "Sphere",
+                "type": "uuid",
+                "kind": "tc_mesh"
+              },
+              "mesh_offset_enabled": true,
+              "mesh_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_scale": [
+                1.32,
+                1.32,
+                1.32
+              ]
+            }
+          },
+          {
+            "source_id": "84ac1798-a1bd-59cf-beb9-57bd4e5d60fd-MeshRenderer",
+            "type": "MeshRenderer",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "material": {
+                "uuid": "spider-arm-material",
+                "name": "Arm",
+                "type": "uuid",
+                "kind": "tc_material"
+              },
+              "cast_shadow": true,
+              "_override_material": false,
+              "materials": []
+            }
+          },
+          {
+            "source_id": "84ac1798-a1bd-59cf-beb9-57bd4e5d60fd-ColliderComponent",
+            "type": "ColliderComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "collider_type": "Sphere",
+              "convex_hull_mesh_source": "Field",
+              "box_size": [
+                1.32,
+                1.32,
+                1.32
+              ],
+              "convex_hull_mesh": {
+                "type": "none"
+              },
+              "collider_offset_enabled": false,
+              "collider_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "collider_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "source_id": "84ac1798-a1bd-59cf-beb9-57bd4e5d60fd-body",
+            "type": "FEMRigidBodyComponent",
+            "data": {
+              "mass": 12.0,
+              "inertia_diagonal": [
+                2.0908800000000003,
+                2.0908800000000003,
+                2.0908800000000003
+              ],
+              "linear_damping": 0.0,
+              "angular_damping": 0.0
+            }
+          },
+          {
+            "source_id": "Roller 44-feed",
+            "type": "CourseBallFeeder",
+            "data": {
+              "enabled": true,
+              "fixed_update_priority": -10.0
+            }
+          }
+        ],
+        "children": [
+          {
+            "uuid": "2f585836-7e53-5595-8e82-201ff3b2187c",
+            "name": "Roller 44 marking",
+            "priority": 0.0,
+            "visible": true,
+            "enabled": true,
+            "pickable": true,
+            "selectable": true,
+            "layer": 0.0,
+            "flags": 0.0,
+            "pose": {
+              "position": [
+                0.0,
+                0.0,
+                0.62
+              ],
+              "rotation": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "components": [
+              {
+                "source_id": "2f585836-7e53-5595-8e82-201ff3b2187c-MeshComponent",
+                "type": "MeshComponent",
+                "data": {
+                  "enabled": true,
+                  "update_priority": 0.0,
+                  "fixed_update_priority": 0.0,
+                  "late_update_priority": 0.0,
+                  "mesh_generated": false,
+                  "mesh": {
+                    "uuid": "00000000-0000-0000-0003-000000000002",
+                    "name": "Sphere",
+                    "type": "uuid",
+                    "kind": "tc_mesh"
+                  },
+                  "mesh_offset_enabled": true,
+                  "mesh_offset_position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "mesh_offset_euler": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "mesh_offset_scale": [
+                    0.52,
+                    0.43,
+                    0.14
+                  ]
+                }
+              },
+              {
+                "source_id": "2f585836-7e53-5595-8e82-201ff3b2187c-MeshRenderer",
+                "type": "MeshRenderer",
+                "data": {
+                  "enabled": true,
+                  "update_priority": 0.0,
+                  "fixed_update_priority": 0.0,
+                  "late_update_priority": 0.0,
+                  "material": {
+                    "uuid": "spider-joint-material",
+                    "name": "Joint",
+                    "type": "uuid",
+                    "kind": "tc_material"
+                  },
+                  "cast_shadow": false,
+                  "_override_material": false,
+                  "materials": []
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "uuid": "212779d7-cad9-5e2b-aff9-ef29eebf67eb",
+        "name": "Roller 52 tray",
+        "priority": 0.0,
+        "visible": true,
+        "enabled": true,
+        "pickable": true,
+        "selectable": true,
+        "layer": 0.0,
+        "flags": 0.0,
+        "pose": {
+          "position": [
+            -6.0,
+            -52.0,
+            0.65
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "source_id": "212779d7-cad9-5e2b-aff9-ef29eebf67eb-MeshComponent",
+            "type": "MeshComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "mesh_generated": false,
+              "mesh": {
+                "uuid": "00000000-0000-0000-0003-000000000001",
+                "name": "Cube",
+                "type": "uuid",
+                "kind": "tc_mesh"
+              },
+              "mesh_offset_enabled": true,
+              "mesh_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_scale": [
+                2.0,
+                2.2,
+                0.3
+              ]
+            }
+          },
+          {
+            "source_id": "212779d7-cad9-5e2b-aff9-ef29eebf67eb-MeshRenderer",
+            "type": "MeshRenderer",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "material": {
+                "uuid": "spider-yardsteel-material",
+                "name": "YardSteel",
+                "type": "uuid",
+                "kind": "tc_material"
+              },
+              "cast_shadow": true,
+              "_override_material": false,
+              "materials": []
+            }
+          },
+          {
+            "source_id": "212779d7-cad9-5e2b-aff9-ef29eebf67eb-ColliderComponent",
+            "type": "ColliderComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "collider_type": "Box",
+              "convex_hull_mesh_source": "Field",
+              "box_size": [
+                2.0,
+                2.2,
+                0.3
+              ],
+              "convex_hull_mesh": {
+                "type": "none"
+              },
+              "collider_offset_enabled": false,
+              "collider_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "collider_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "uuid": "9f1e7307-9502-5d13-a243-c04b30cd4dc7",
+        "name": "Roller 52 chute",
+        "priority": 0.0,
+        "visible": true,
+        "enabled": true,
+        "pickable": true,
+        "selectable": true,
+        "layer": 0.0,
+        "flags": 0.0,
+        "pose": {
+          "position": [
+            -3.5309195180672397,
+            -52.0,
+            0.28405180724785045
+          ],
+          "rotation": [
+            0.09187635767534774,
+            0.09187635767534773,
+            0.7011124980345961,
+            0.7011124980345962
+          ]
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "source_id": "9f1e7307-9502-5d13-a243-c04b30cd4dc7-MeshComponent",
+            "type": "MeshComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "mesh_generated": false,
+              "mesh": {
+                "uuid": "00000000-0000-0000-0003-000000000001",
+                "name": "Cube",
+                "type": "uuid",
+                "kind": "tc_mesh"
+              },
+              "mesh_offset_enabled": true,
+              "mesh_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_scale": [
+                2.2,
+                3.104834939252005,
+                0.24
+              ]
+            }
+          },
+          {
+            "source_id": "9f1e7307-9502-5d13-a243-c04b30cd4dc7-MeshRenderer",
+            "type": "MeshRenderer",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "material": {
+                "uuid": "spider-yardsteel-material",
+                "name": "YardSteel",
+                "type": "uuid",
+                "kind": "tc_material"
+              },
+              "cast_shadow": true,
+              "_override_material": false,
+              "materials": []
+            }
+          },
+          {
+            "source_id": "9f1e7307-9502-5d13-a243-c04b30cd4dc7-ColliderComponent",
+            "type": "ColliderComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "collider_type": "Box",
+              "convex_hull_mesh_source": "Field",
+              "box_size": [
+                2.2,
+                3.104834939252005,
+                0.24
+              ],
+              "convex_hull_mesh": {
+                "type": "none"
+              },
+              "collider_offset_enabled": false,
+              "collider_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "collider_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "uuid": "5734e6f3-0724-5cbf-9a83-9b87db0a2d12",
+        "name": "Roller 52 lip -1.0",
+        "priority": 0.0,
+        "visible": true,
+        "enabled": true,
+        "pickable": true,
+        "selectable": true,
+        "layer": 0.0,
+        "flags": 0.0,
+        "pose": {
+          "position": [
+            -6.0,
+            -53.0,
+            0.99
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "source_id": "5734e6f3-0724-5cbf-9a83-9b87db0a2d12-MeshComponent",
+            "type": "MeshComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "mesh_generated": false,
+              "mesh": {
+                "uuid": "00000000-0000-0000-0003-000000000001",
+                "name": "Cube",
+                "type": "uuid",
+                "kind": "tc_mesh"
+              },
+              "mesh_offset_enabled": true,
+              "mesh_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_scale": [
+                2.0,
+                0.12,
+                0.38
+              ]
+            }
+          },
+          {
+            "source_id": "5734e6f3-0724-5cbf-9a83-9b87db0a2d12-MeshRenderer",
+            "type": "MeshRenderer",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "material": {
+                "uuid": "spider-arm-material",
+                "name": "Arm",
+                "type": "uuid",
+                "kind": "tc_material"
+              },
+              "cast_shadow": false,
+              "_override_material": false,
+              "materials": []
+            }
+          },
+          {
+            "source_id": "5734e6f3-0724-5cbf-9a83-9b87db0a2d12-ColliderComponent",
+            "type": "ColliderComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "collider_type": "Box",
+              "convex_hull_mesh_source": "Field",
+              "box_size": [
+                2.0,
+                0.12,
+                0.38
+              ],
+              "convex_hull_mesh": {
+                "type": "none"
+              },
+              "collider_offset_enabled": false,
+              "collider_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "collider_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "uuid": "9226a90e-b837-5d26-aaf6-749afa51d05e",
+        "name": "Roller 52 lip 1.0",
+        "priority": 0.0,
+        "visible": true,
+        "enabled": true,
+        "pickable": true,
+        "selectable": true,
+        "layer": 0.0,
+        "flags": 0.0,
+        "pose": {
+          "position": [
+            -6.0,
+            -51.0,
+            0.99
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "source_id": "9226a90e-b837-5d26-aaf6-749afa51d05e-MeshComponent",
+            "type": "MeshComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "mesh_generated": false,
+              "mesh": {
+                "uuid": "00000000-0000-0000-0003-000000000001",
+                "name": "Cube",
+                "type": "uuid",
+                "kind": "tc_mesh"
+              },
+              "mesh_offset_enabled": true,
+              "mesh_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_scale": [
+                2.0,
+                0.12,
+                0.38
+              ]
+            }
+          },
+          {
+            "source_id": "9226a90e-b837-5d26-aaf6-749afa51d05e-MeshRenderer",
+            "type": "MeshRenderer",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "material": {
+                "uuid": "spider-arm-material",
+                "name": "Arm",
+                "type": "uuid",
+                "kind": "tc_material"
+              },
+              "cast_shadow": false,
+              "_override_material": false,
+              "materials": []
+            }
+          },
+          {
+            "source_id": "9226a90e-b837-5d26-aaf6-749afa51d05e-ColliderComponent",
+            "type": "ColliderComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "collider_type": "Box",
+              "convex_hull_mesh_source": "Field",
+              "box_size": [
+                2.0,
+                0.12,
+                0.38
+              ],
+              "convex_hull_mesh": {
+                "type": "none"
+              },
+              "collider_offset_enabled": false,
+              "collider_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "collider_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "uuid": "67b4a896-82b2-5528-b994-f29e729c0e56",
+        "name": "Roller 52 catcher",
+        "priority": 0.0,
+        "visible": true,
+        "enabled": true,
+        "pickable": true,
+        "selectable": true,
+        "layer": 0.0,
+        "flags": 0.0,
+        "pose": {
+          "position": [
+            5.9,
+            -52.0,
+            0.64
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "source_id": "67b4a896-82b2-5528-b994-f29e729c0e56-MeshComponent",
+            "type": "MeshComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "mesh_generated": false,
+              "mesh": {
+                "uuid": "00000000-0000-0000-0003-000000000001",
+                "name": "Cube",
+                "type": "uuid",
+                "kind": "tc_mesh"
+              },
+              "mesh_offset_enabled": true,
+              "mesh_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_scale": [
+                0.24,
+                3.2,
+                1.28
+              ]
+            }
+          },
+          {
+            "source_id": "67b4a896-82b2-5528-b994-f29e729c0e56-MeshRenderer",
+            "type": "MeshRenderer",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "material": {
+                "uuid": "spider-yardsteel-material",
+                "name": "YardSteel",
+                "type": "uuid",
+                "kind": "tc_material"
+              },
+              "cast_shadow": true,
+              "_override_material": false,
+              "materials": []
+            }
+          },
+          {
+            "source_id": "67b4a896-82b2-5528-b994-f29e729c0e56-ColliderComponent",
+            "type": "ColliderComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "collider_type": "Box",
+              "convex_hull_mesh_source": "Field",
+              "box_size": [
+                0.24,
+                3.2,
+                1.28
+              ],
+              "convex_hull_mesh": {
+                "type": "none"
+              },
+              "collider_offset_enabled": false,
+              "collider_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "collider_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "uuid": "1ceb1008-08a0-5aee-b1a1-71094c9af2fc",
+        "name": "Roller 52 wait line -1.6",
+        "priority": 0.0,
+        "visible": true,
+        "enabled": true,
+        "pickable": true,
+        "selectable": true,
+        "layer": 0.0,
+        "flags": 0.0,
+        "pose": {
+          "position": [
+            -1.6,
+            -49.3,
+            0.009
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "source_id": "1ceb1008-08a0-5aee-b1a1-71094c9af2fc-MeshComponent",
+            "type": "MeshComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "mesh_generated": false,
+              "mesh": {
+                "uuid": "00000000-0000-0000-0003-000000000001",
+                "name": "Cube",
+                "type": "uuid",
+                "kind": "tc_mesh"
+              },
+              "mesh_offset_enabled": true,
+              "mesh_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_scale": [
+                1.25,
+                0.16,
+                0.014
+              ]
+            }
+          },
+          {
+            "source_id": "1ceb1008-08a0-5aee-b1a1-71094c9af2fc-MeshRenderer",
+            "type": "MeshRenderer",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "material": {
+                "uuid": "spider-arm-material",
+                "name": "Arm",
+                "type": "uuid",
+                "kind": "tc_material"
+              },
+              "cast_shadow": false,
+              "_override_material": false,
+              "materials": []
+            }
+          }
+        ]
+      },
+      {
+        "uuid": "347df969-48ee-5485-b789-2e9eef704c3b",
+        "name": "Roller 52 wait line 1.6",
+        "priority": 0.0,
+        "visible": true,
+        "enabled": true,
+        "pickable": true,
+        "selectable": true,
+        "layer": 0.0,
+        "flags": 0.0,
+        "pose": {
+          "position": [
+            1.6,
+            -49.3,
+            0.009
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "source_id": "347df969-48ee-5485-b789-2e9eef704c3b-MeshComponent",
+            "type": "MeshComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "mesh_generated": false,
+              "mesh": {
+                "uuid": "00000000-0000-0000-0003-000000000001",
+                "name": "Cube",
+                "type": "uuid",
+                "kind": "tc_mesh"
+              },
+              "mesh_offset_enabled": true,
+              "mesh_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_scale": [
+                1.25,
+                0.16,
+                0.014
+              ]
+            }
+          },
+          {
+            "source_id": "347df969-48ee-5485-b789-2e9eef704c3b-MeshRenderer",
+            "type": "MeshRenderer",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "material": {
+                "uuid": "spider-arm-material",
+                "name": "Arm",
+                "type": "uuid",
+                "kind": "tc_material"
+              },
+              "cast_shadow": false,
+              "_override_material": false,
+              "materials": []
+            }
+          }
+        ]
+      },
+      {
+        "uuid": "12d30c30-579f-5a18-8508-1f27fdf1b39b",
+        "name": "Roller 52",
+        "priority": 0.0,
+        "visible": true,
+        "enabled": true,
+        "pickable": true,
+        "selectable": true,
+        "layer": 0.0,
+        "flags": 0.0,
+        "pose": {
+          "position": [
+            -6.0,
+            -52.0,
+            1.47
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "source_id": "12d30c30-579f-5a18-8508-1f27fdf1b39b-MeshComponent",
+            "type": "MeshComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "mesh_generated": false,
+              "mesh": {
+                "uuid": "00000000-0000-0000-0003-000000000002",
+                "name": "Sphere",
+                "type": "uuid",
+                "kind": "tc_mesh"
+              },
+              "mesh_offset_enabled": true,
+              "mesh_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_scale": [
+                1.32,
+                1.32,
+                1.32
+              ]
+            }
+          },
+          {
+            "source_id": "12d30c30-579f-5a18-8508-1f27fdf1b39b-MeshRenderer",
+            "type": "MeshRenderer",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "material": {
+                "uuid": "spider-arm-material",
+                "name": "Arm",
+                "type": "uuid",
+                "kind": "tc_material"
+              },
+              "cast_shadow": true,
+              "_override_material": false,
+              "materials": []
+            }
+          },
+          {
+            "source_id": "12d30c30-579f-5a18-8508-1f27fdf1b39b-ColliderComponent",
+            "type": "ColliderComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "collider_type": "Sphere",
+              "convex_hull_mesh_source": "Field",
+              "box_size": [
+                1.32,
+                1.32,
+                1.32
+              ],
+              "convex_hull_mesh": {
+                "type": "none"
+              },
+              "collider_offset_enabled": false,
+              "collider_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "collider_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "source_id": "12d30c30-579f-5a18-8508-1f27fdf1b39b-body",
+            "type": "FEMRigidBodyComponent",
+            "data": {
+              "mass": 12.0,
+              "inertia_diagonal": [
+                2.0908800000000003,
+                2.0908800000000003,
+                2.0908800000000003
+              ],
+              "linear_damping": 0.0,
+              "angular_damping": 0.0
+            }
+          },
+          {
+            "source_id": "Roller 52-feed",
+            "type": "CourseBallFeeder",
+            "data": {
+              "enabled": true,
+              "fixed_update_priority": -10.0
+            }
+          }
+        ],
+        "children": [
+          {
+            "uuid": "79abf949-6bcc-513f-8e57-6a688c71d7a8",
+            "name": "Roller 52 marking",
+            "priority": 0.0,
+            "visible": true,
+            "enabled": true,
+            "pickable": true,
+            "selectable": true,
+            "layer": 0.0,
+            "flags": 0.0,
+            "pose": {
+              "position": [
+                0.0,
+                0.0,
+                0.62
+              ],
+              "rotation": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "components": [
+              {
+                "source_id": "79abf949-6bcc-513f-8e57-6a688c71d7a8-MeshComponent",
+                "type": "MeshComponent",
+                "data": {
+                  "enabled": true,
+                  "update_priority": 0.0,
+                  "fixed_update_priority": 0.0,
+                  "late_update_priority": 0.0,
+                  "mesh_generated": false,
+                  "mesh": {
+                    "uuid": "00000000-0000-0000-0003-000000000002",
+                    "name": "Sphere",
+                    "type": "uuid",
+                    "kind": "tc_mesh"
+                  },
+                  "mesh_offset_enabled": true,
+                  "mesh_offset_position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "mesh_offset_euler": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "mesh_offset_scale": [
+                    0.52,
+                    0.43,
+                    0.14
+                  ]
+                }
+              },
+              {
+                "source_id": "79abf949-6bcc-513f-8e57-6a688c71d7a8-MeshRenderer",
+                "type": "MeshRenderer",
+                "data": {
+                  "enabled": true,
+                  "update_priority": 0.0,
+                  "fixed_update_priority": 0.0,
+                  "late_update_priority": 0.0,
+                  "material": {
+                    "uuid": "spider-joint-material",
+                    "name": "Joint",
+                    "type": "uuid",
+                    "kind": "tc_material"
+                  },
+                  "cast_shadow": false,
+                  "_override_material": false,
+                  "materials": []
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "uuid": "b37814ff-23b6-535b-a038-5457b238851c",
+        "name": "Pendulum 65",
+        "priority": 0.0,
+        "visible": true,
+        "enabled": true,
+        "pickable": true,
+        "selectable": true,
+        "layer": 0.0,
+        "flags": 0.0,
+        "pose": {
+          "position": [
+            -0.0033931865273686412,
+            -65.0,
+            3.641347163797219
+          ],
+          "rotation": [
+            0.0,
+            -0.48480962024633706,
+            0.0,
+            0.8746197071393957
+          ]
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "source_id": "b37814ff-23b6-535b-a038-5457b238851c-MeshComponent",
+            "type": "MeshComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "mesh_generated": false,
+              "mesh": {
+                "uuid": "00000000-0000-0000-0003-000000000002",
+                "name": "Sphere",
+                "type": "uuid",
+                "kind": "tc_mesh"
+              },
+              "mesh_offset_enabled": true,
+              "mesh_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_scale": [
+                1.68,
+                1.68,
+                1.68
+              ]
+            }
+          },
+          {
+            "source_id": "b37814ff-23b6-535b-a038-5457b238851c-MeshRenderer",
+            "type": "MeshRenderer",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "material": {
+                "uuid": "spider-arm-material",
+                "name": "Arm",
+                "type": "uuid",
+                "kind": "tc_material"
+              },
+              "cast_shadow": true,
+              "_override_material": false,
+              "materials": []
+            }
+          },
+          {
+            "source_id": "b37814ff-23b6-535b-a038-5457b238851c-ColliderComponent",
+            "type": "ColliderComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "collider_type": "Sphere",
+              "convex_hull_mesh_source": "Field",
+              "box_size": [
+                1.68,
+                1.68,
+                1.68
+              ],
+              "convex_hull_mesh": {
+                "type": "none"
+              },
+              "collider_offset_enabled": false,
+              "collider_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "collider_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "source_id": "b37814ff-23b6-535b-a038-5457b238851c-body",
+            "type": "FEMRigidBodyComponent",
+            "data": {
+              "mass": 96.0,
+              "inertia_diagonal": [
+                27.09504,
+                27.09504,
+                27.09504
+              ],
+              "linear_damping": 0.0,
+              "angular_damping": 0.0
+            }
+          }
+        ],
+        "children": [
+          {
+            "uuid": "d5efaffd-28ac-5662-a684-a84a31be1509",
+            "name": "Pendulum 65 rod",
+            "priority": 0.0,
+            "visible": true,
+            "enabled": true,
+            "pickable": true,
+            "selectable": true,
+            "layer": 0.0,
+            "flags": 0.0,
+            "pose": {
+              "position": [
+                0.0,
+                0.0,
+                2.15
+              ],
+              "rotation": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "components": [
+              {
+                "source_id": "d5efaffd-28ac-5662-a684-a84a31be1509-MeshComponent",
+                "type": "MeshComponent",
+                "data": {
+                  "enabled": true,
+                  "update_priority": 0.0,
+                  "fixed_update_priority": 0.0,
+                  "late_update_priority": 0.0,
+                  "mesh_generated": false,
+                  "mesh": {
+                    "uuid": "00000000-0000-0000-0003-000000000001",
+                    "name": "Cube",
+                    "type": "uuid",
+                    "kind": "tc_mesh"
+                  },
+                  "mesh_offset_enabled": true,
+                  "mesh_offset_position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "mesh_offset_euler": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "mesh_offset_scale": [
+                    0.1,
+                    0.1,
+                    4.3
+                  ]
+                }
+              },
+              {
+                "source_id": "d5efaffd-28ac-5662-a684-a84a31be1509-MeshRenderer",
+                "type": "MeshRenderer",
+                "data": {
+                  "enabled": true,
+                  "update_priority": 0.0,
+                  "fixed_update_priority": 0.0,
+                  "late_update_priority": 0.0,
+                  "material": {
+                    "uuid": "spider-leg-material",
+                    "name": "Leg",
+                    "type": "uuid",
+                    "kind": "tc_material"
+                  },
+                  "cast_shadow": true,
+                  "_override_material": false,
+                  "materials": []
+                }
+              },
+              {
+                "source_id": "d5efaffd-28ac-5662-a684-a84a31be1509-ColliderComponent",
+                "type": "ColliderComponent",
+                "data": {
+                  "enabled": true,
+                  "update_priority": 0.0,
+                  "fixed_update_priority": 0.0,
+                  "late_update_priority": 0.0,
+                  "collider_type": "Box",
+                  "convex_hull_mesh_source": "Field",
+                  "box_size": [
+                    0.1,
+                    0.1,
+                    4.3
+                  ],
+                  "convex_hull_mesh": {
+                    "type": "none"
+                  },
+                  "collider_offset_enabled": false,
+                  "collider_offset_position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "collider_offset_euler": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "uuid": "c2d4a20c-7376-5d76-9f7e-d9cdfd95ba60",
+        "name": "Pendulum 65 tower",
+        "priority": 0.0,
+        "visible": true,
+        "enabled": true,
+        "pickable": true,
+        "selectable": true,
+        "layer": 0.0,
+        "flags": 0.0,
+        "pose": {
+          "position": [
+            -5.1,
+            -63.35,
+            2.46
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "source_id": "c2d4a20c-7376-5d76-9f7e-d9cdfd95ba60-MeshComponent",
+            "type": "MeshComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "mesh_generated": false,
+              "mesh": {
+                "uuid": "00000000-0000-0000-0003-000000000001",
+                "name": "Cube",
+                "type": "uuid",
+                "kind": "tc_mesh"
+              },
+              "mesh_offset_enabled": true,
+              "mesh_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_scale": [
+                0.42,
+                0.65,
+                6.92
+              ]
+            }
+          },
+          {
+            "source_id": "c2d4a20c-7376-5d76-9f7e-d9cdfd95ba60-MeshRenderer",
+            "type": "MeshRenderer",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "material": {
+                "uuid": "spider-yardsteel-material",
+                "name": "YardSteel",
+                "type": "uuid",
+                "kind": "tc_material"
+              },
+              "cast_shadow": true,
+              "_override_material": false,
+              "materials": []
+            }
+          },
+          {
+            "source_id": "c2d4a20c-7376-5d76-9f7e-d9cdfd95ba60-ColliderComponent",
+            "type": "ColliderComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "collider_type": "Box",
+              "convex_hull_mesh_source": "Field",
+              "box_size": [
+                0.42,
+                0.65,
+                6.92
+              ],
+              "convex_hull_mesh": {
+                "type": "none"
+              },
+              "collider_offset_enabled": false,
+              "collider_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "collider_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "uuid": "6cd68b8d-e2b6-5ab7-844e-8eb93533be91",
+        "name": "Pendulum 65 cantilever",
+        "priority": 0.0,
+        "visible": true,
+        "enabled": true,
+        "pickable": true,
+        "selectable": true,
+        "layer": 0.0,
+        "flags": 0.0,
+        "pose": {
+          "position": [
+            -4.375,
+            -63.35,
+            5.92
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "source_id": "6cd68b8d-e2b6-5ab7-844e-8eb93533be91-MeshComponent",
+            "type": "MeshComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "mesh_generated": false,
+              "mesh": {
+                "uuid": "00000000-0000-0000-0003-000000000001",
+                "name": "Cube",
+                "type": "uuid",
+                "kind": "tc_mesh"
+              },
+              "mesh_offset_enabled": true,
+              "mesh_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_scale": [
+                1.8699999999999997,
+                0.48,
+                0.32
+              ]
+            }
+          },
+          {
+            "source_id": "6cd68b8d-e2b6-5ab7-844e-8eb93533be91-MeshRenderer",
+            "type": "MeshRenderer",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "material": {
+                "uuid": "spider-yardsteel-material",
+                "name": "YardSteel",
+                "type": "uuid",
+                "kind": "tc_material"
+              },
+              "cast_shadow": true,
+              "_override_material": false,
+              "materials": []
+            }
+          }
+        ]
+      },
+      {
+        "uuid": "45d98ec8-727f-59bd-9ff0-09a817f9a788",
+        "name": "Pendulum 65 axle",
+        "priority": 0.0,
+        "visible": true,
+        "enabled": true,
+        "pickable": true,
+        "selectable": true,
+        "layer": 0.0,
+        "flags": 0.0,
+        "pose": {
+          "position": [
+            -3.65,
+            -65.0,
+            5.92
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "source_id": "45d98ec8-727f-59bd-9ff0-09a817f9a788-MeshComponent",
+            "type": "MeshComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "mesh_generated": false,
+              "mesh": {
+                "uuid": "00000000-0000-0000-0003-000000000001",
+                "name": "Cube",
+                "type": "uuid",
+                "kind": "tc_mesh"
+              },
+              "mesh_offset_enabled": true,
+              "mesh_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_scale": [
+                0.24,
+                3.4,
+                0.24
+              ]
+            }
+          },
+          {
+            "source_id": "45d98ec8-727f-59bd-9ff0-09a817f9a788-MeshRenderer",
+            "type": "MeshRenderer",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "material": {
+                "uuid": "spider-joint-material",
+                "name": "Joint",
+                "type": "uuid",
+                "kind": "tc_material"
+              },
+              "cast_shadow": true,
+              "_override_material": false,
+              "materials": []
+            }
+          },
+          {
+            "source_id": "Pendulum 65-hinge",
+            "type": "FEMFixedJointComponent",
+            "data": {
+              "body_entity_name": "Pendulum 65",
+              "joint_axis_in_body": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "damping": 0.0
+            }
+          }
+        ]
+      },
+      {
+        "uuid": "92f84f8c-9c70-5c53-89b0-7dcd8fb612fd",
+        "name": "Gate -65.0 guide -0.38",
+        "priority": 0.0,
+        "visible": true,
+        "enabled": true,
+        "pickable": true,
+        "selectable": true,
+        "layer": 0.0,
+        "flags": 0.0,
+        "pose": {
+          "position": [
+            1.27,
+            -65.0,
+            0.47000000000000003
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "source_id": "92f84f8c-9c70-5c53-89b0-7dcd8fb612fd-MeshComponent",
+            "type": "MeshComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "mesh_generated": false,
+              "mesh": {
+                "uuid": "00000000-0000-0000-0003-000000000001",
+                "name": "Cube",
+                "type": "uuid",
+                "kind": "tc_mesh"
+              },
+              "mesh_offset_enabled": true,
+              "mesh_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_scale": [
+                0.14,
+                2.6,
+                0.015
+              ]
+            }
+          },
+          {
+            "source_id": "92f84f8c-9c70-5c53-89b0-7dcd8fb612fd-MeshRenderer",
+            "type": "MeshRenderer",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "material": {
+                "uuid": "spider-arm-material",
+                "name": "Arm",
+                "type": "uuid",
+                "kind": "tc_material"
+              },
+              "cast_shadow": false,
+              "_override_material": false,
+              "materials": []
+            }
+          }
+        ]
+      },
+      {
+        "uuid": "516383b9-e52c-51f7-9e72-8ea82a4a0611",
+        "name": "Gate -65.0 guide 0.38",
+        "priority": 0.0,
+        "visible": true,
+        "enabled": true,
+        "pickable": true,
+        "selectable": true,
+        "layer": 0.0,
+        "flags": 0.0,
+        "pose": {
+          "position": [
+            2.03,
+            -65.0,
+            0.47000000000000003
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "source_id": "516383b9-e52c-51f7-9e72-8ea82a4a0611-MeshComponent",
+            "type": "MeshComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "mesh_generated": false,
+              "mesh": {
+                "uuid": "00000000-0000-0000-0003-000000000001",
+                "name": "Cube",
+                "type": "uuid",
+                "kind": "tc_mesh"
+              },
+              "mesh_offset_enabled": true,
+              "mesh_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_scale": [
+                0.14,
+                2.6,
+                0.015
+              ]
+            }
+          },
+          {
+            "source_id": "516383b9-e52c-51f7-9e72-8ea82a4a0611-MeshRenderer",
+            "type": "MeshRenderer",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "material": {
+                "uuid": "spider-arm-material",
+                "name": "Arm",
+                "type": "uuid",
+                "kind": "tc_material"
+              },
+              "cast_shadow": false,
+              "_override_material": false,
+              "materials": []
+            }
+          }
+        ]
+      },
+      {
+        "uuid": "22059dbe-ca97-5d24-bd80-9de7d6d91fea",
+        "name": "Pendulum 76",
+        "priority": 0.0,
+        "visible": true,
+        "enabled": true,
+        "pickable": true,
+        "selectable": true,
+        "layer": 0.0,
+        "flags": 0.0,
+        "pose": {
+          "position": [
+            0.0033931865273686412,
+            -76.0,
+            3.641347163797219
+          ],
+          "rotation": [
+            0.0,
+            0.48480962024633706,
+            0.0,
+            0.8746197071393957
+          ]
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "source_id": "22059dbe-ca97-5d24-bd80-9de7d6d91fea-MeshComponent",
+            "type": "MeshComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "mesh_generated": false,
+              "mesh": {
+                "uuid": "00000000-0000-0000-0003-000000000002",
+                "name": "Sphere",
+                "type": "uuid",
+                "kind": "tc_mesh"
+              },
+              "mesh_offset_enabled": true,
+              "mesh_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_scale": [
+                1.68,
+                1.68,
+                1.68
+              ]
+            }
+          },
+          {
+            "source_id": "22059dbe-ca97-5d24-bd80-9de7d6d91fea-MeshRenderer",
+            "type": "MeshRenderer",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "material": {
+                "uuid": "spider-arm-material",
+                "name": "Arm",
+                "type": "uuid",
+                "kind": "tc_material"
+              },
+              "cast_shadow": true,
+              "_override_material": false,
+              "materials": []
+            }
+          },
+          {
+            "source_id": "22059dbe-ca97-5d24-bd80-9de7d6d91fea-ColliderComponent",
+            "type": "ColliderComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "collider_type": "Sphere",
+              "convex_hull_mesh_source": "Field",
+              "box_size": [
+                1.68,
+                1.68,
+                1.68
+              ],
+              "convex_hull_mesh": {
+                "type": "none"
+              },
+              "collider_offset_enabled": false,
+              "collider_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "collider_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "source_id": "22059dbe-ca97-5d24-bd80-9de7d6d91fea-body",
+            "type": "FEMRigidBodyComponent",
+            "data": {
+              "mass": 96.0,
+              "inertia_diagonal": [
+                27.09504,
+                27.09504,
+                27.09504
+              ],
+              "linear_damping": 0.0,
+              "angular_damping": 0.0
+            }
+          }
+        ],
+        "children": [
+          {
+            "uuid": "e95fb957-1474-53f2-a23e-214dc6b5cf66",
+            "name": "Pendulum 76 rod",
+            "priority": 0.0,
+            "visible": true,
+            "enabled": true,
+            "pickable": true,
+            "selectable": true,
+            "layer": 0.0,
+            "flags": 0.0,
+            "pose": {
+              "position": [
+                0.0,
+                0.0,
+                2.15
+              ],
+              "rotation": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "components": [
+              {
+                "source_id": "e95fb957-1474-53f2-a23e-214dc6b5cf66-MeshComponent",
+                "type": "MeshComponent",
+                "data": {
+                  "enabled": true,
+                  "update_priority": 0.0,
+                  "fixed_update_priority": 0.0,
+                  "late_update_priority": 0.0,
+                  "mesh_generated": false,
+                  "mesh": {
+                    "uuid": "00000000-0000-0000-0003-000000000001",
+                    "name": "Cube",
+                    "type": "uuid",
+                    "kind": "tc_mesh"
+                  },
+                  "mesh_offset_enabled": true,
+                  "mesh_offset_position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "mesh_offset_euler": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "mesh_offset_scale": [
+                    0.1,
+                    0.1,
+                    4.3
+                  ]
+                }
+              },
+              {
+                "source_id": "e95fb957-1474-53f2-a23e-214dc6b5cf66-MeshRenderer",
+                "type": "MeshRenderer",
+                "data": {
+                  "enabled": true,
+                  "update_priority": 0.0,
+                  "fixed_update_priority": 0.0,
+                  "late_update_priority": 0.0,
+                  "material": {
+                    "uuid": "spider-leg-material",
+                    "name": "Leg",
+                    "type": "uuid",
+                    "kind": "tc_material"
+                  },
+                  "cast_shadow": true,
+                  "_override_material": false,
+                  "materials": []
+                }
+              },
+              {
+                "source_id": "e95fb957-1474-53f2-a23e-214dc6b5cf66-ColliderComponent",
+                "type": "ColliderComponent",
+                "data": {
+                  "enabled": true,
+                  "update_priority": 0.0,
+                  "fixed_update_priority": 0.0,
+                  "late_update_priority": 0.0,
+                  "collider_type": "Box",
+                  "convex_hull_mesh_source": "Field",
+                  "box_size": [
+                    0.1,
+                    0.1,
+                    4.3
+                  ],
+                  "convex_hull_mesh": {
+                    "type": "none"
+                  },
+                  "collider_offset_enabled": false,
+                  "collider_offset_position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "collider_offset_euler": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "uuid": "f33ec462-7175-5100-b011-b0f49fa212a5",
+        "name": "Pendulum 76 tower",
+        "priority": 0.0,
+        "visible": true,
+        "enabled": true,
+        "pickable": true,
+        "selectable": true,
+        "layer": 0.0,
+        "flags": 0.0,
+        "pose": {
+          "position": [
+            5.1,
+            -74.35,
+            2.46
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "source_id": "f33ec462-7175-5100-b011-b0f49fa212a5-MeshComponent",
+            "type": "MeshComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "mesh_generated": false,
+              "mesh": {
+                "uuid": "00000000-0000-0000-0003-000000000001",
+                "name": "Cube",
+                "type": "uuid",
+                "kind": "tc_mesh"
+              },
+              "mesh_offset_enabled": true,
+              "mesh_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_scale": [
+                0.42,
+                0.65,
+                6.92
+              ]
+            }
+          },
+          {
+            "source_id": "f33ec462-7175-5100-b011-b0f49fa212a5-MeshRenderer",
+            "type": "MeshRenderer",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "material": {
+                "uuid": "spider-yardsteel-material",
+                "name": "YardSteel",
+                "type": "uuid",
+                "kind": "tc_material"
+              },
+              "cast_shadow": true,
+              "_override_material": false,
+              "materials": []
+            }
+          },
+          {
+            "source_id": "f33ec462-7175-5100-b011-b0f49fa212a5-ColliderComponent",
+            "type": "ColliderComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "collider_type": "Box",
+              "convex_hull_mesh_source": "Field",
+              "box_size": [
+                0.42,
+                0.65,
+                6.92
+              ],
+              "convex_hull_mesh": {
+                "type": "none"
+              },
+              "collider_offset_enabled": false,
+              "collider_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "collider_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "uuid": "8b56ac56-34d4-5601-962b-c8581f3bbd43",
+        "name": "Pendulum 76 cantilever",
+        "priority": 0.0,
+        "visible": true,
+        "enabled": true,
+        "pickable": true,
+        "selectable": true,
+        "layer": 0.0,
+        "flags": 0.0,
+        "pose": {
+          "position": [
+            4.375,
+            -74.35,
+            5.92
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "source_id": "8b56ac56-34d4-5601-962b-c8581f3bbd43-MeshComponent",
+            "type": "MeshComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "mesh_generated": false,
+              "mesh": {
+                "uuid": "00000000-0000-0000-0003-000000000001",
+                "name": "Cube",
+                "type": "uuid",
+                "kind": "tc_mesh"
+              },
+              "mesh_offset_enabled": true,
+              "mesh_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_scale": [
+                1.8699999999999997,
+                0.48,
+                0.32
+              ]
+            }
+          },
+          {
+            "source_id": "8b56ac56-34d4-5601-962b-c8581f3bbd43-MeshRenderer",
+            "type": "MeshRenderer",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "material": {
+                "uuid": "spider-yardsteel-material",
+                "name": "YardSteel",
+                "type": "uuid",
+                "kind": "tc_material"
+              },
+              "cast_shadow": true,
+              "_override_material": false,
+              "materials": []
+            }
+          }
+        ]
+      },
+      {
+        "uuid": "7e782d81-c00c-53b7-9878-59c58c38514d",
+        "name": "Pendulum 76 axle",
+        "priority": 0.0,
+        "visible": true,
+        "enabled": true,
+        "pickable": true,
+        "selectable": true,
+        "layer": 0.0,
+        "flags": 0.0,
+        "pose": {
+          "position": [
+            3.65,
+            -76.0,
+            5.92
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "source_id": "7e782d81-c00c-53b7-9878-59c58c38514d-MeshComponent",
+            "type": "MeshComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "mesh_generated": false,
+              "mesh": {
+                "uuid": "00000000-0000-0000-0003-000000000001",
+                "name": "Cube",
+                "type": "uuid",
+                "kind": "tc_mesh"
+              },
+              "mesh_offset_enabled": true,
+              "mesh_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_scale": [
+                0.24,
+                3.4,
+                0.24
+              ]
+            }
+          },
+          {
+            "source_id": "7e782d81-c00c-53b7-9878-59c58c38514d-MeshRenderer",
+            "type": "MeshRenderer",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "material": {
+                "uuid": "spider-joint-material",
+                "name": "Joint",
+                "type": "uuid",
+                "kind": "tc_material"
+              },
+              "cast_shadow": true,
+              "_override_material": false,
+              "materials": []
+            }
+          },
+          {
+            "source_id": "Pendulum 76-hinge",
+            "type": "FEMFixedJointComponent",
+            "data": {
+              "body_entity_name": "Pendulum 76",
+              "joint_axis_in_body": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "damping": 0.0
+            }
+          }
+        ]
+      },
+      {
+        "uuid": "40e0b632-59be-59a4-8021-05deb9349ba4",
+        "name": "Gate -76.0 guide -0.38",
+        "priority": 0.0,
+        "visible": true,
+        "enabled": true,
+        "pickable": true,
+        "selectable": true,
+        "layer": 0.0,
+        "flags": 0.0,
+        "pose": {
+          "position": [
+            -2.03,
+            -76.0,
+            0.47000000000000003
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "source_id": "40e0b632-59be-59a4-8021-05deb9349ba4-MeshComponent",
+            "type": "MeshComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "mesh_generated": false,
+              "mesh": {
+                "uuid": "00000000-0000-0000-0003-000000000001",
+                "name": "Cube",
+                "type": "uuid",
+                "kind": "tc_mesh"
+              },
+              "mesh_offset_enabled": true,
+              "mesh_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_scale": [
+                0.14,
+                2.6,
+                0.015
+              ]
+            }
+          },
+          {
+            "source_id": "40e0b632-59be-59a4-8021-05deb9349ba4-MeshRenderer",
+            "type": "MeshRenderer",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "material": {
+                "uuid": "spider-arm-material",
+                "name": "Arm",
+                "type": "uuid",
+                "kind": "tc_material"
+              },
+              "cast_shadow": false,
+              "_override_material": false,
+              "materials": []
+            }
+          }
+        ]
+      },
+      {
+        "uuid": "09ae70aa-226f-5faa-8dea-8ac30a0e67c8",
+        "name": "Gate -76.0 guide 0.38",
+        "priority": 0.0,
+        "visible": true,
+        "enabled": true,
+        "pickable": true,
+        "selectable": true,
+        "layer": 0.0,
+        "flags": 0.0,
+        "pose": {
+          "position": [
+            -1.27,
+            -76.0,
+            0.47000000000000003
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "source_id": "09ae70aa-226f-5faa-8dea-8ac30a0e67c8-MeshComponent",
+            "type": "MeshComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "mesh_generated": false,
+              "mesh": {
+                "uuid": "00000000-0000-0000-0003-000000000001",
+                "name": "Cube",
+                "type": "uuid",
+                "kind": "tc_mesh"
+              },
+              "mesh_offset_enabled": true,
+              "mesh_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_scale": [
+                0.14,
+                2.6,
+                0.015
+              ]
+            }
+          },
+          {
+            "source_id": "09ae70aa-226f-5faa-8dea-8ac30a0e67c8-MeshRenderer",
+            "type": "MeshRenderer",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "material": {
+                "uuid": "spider-arm-material",
+                "name": "Arm",
+                "type": "uuid",
+                "kind": "tc_material"
+              },
+              "cast_shadow": false,
+              "_override_material": false,
+              "materials": []
+            }
+          }
+        ]
+      },
+      {
         "uuid": "a82245f9-54c7-5f8a-9781-e1bdcbb8a475",
         "name": "Slalom barrier 1",
         "priority": 0.0,
@@ -10349,6 +13669,348 @@
             ]
           },
           {
+            "uuid": "13c668ab-ba02-59e4-af38-70461df03254",
+            "name": "Feeder hall",
+            "priority": 0.0,
+            "visible": true,
+            "enabled": true,
+            "pickable": true,
+            "selectable": true,
+            "layer": 0.0,
+            "flags": 0.0,
+            "pose": {
+              "position": [
+                0.0,
+                -46.0,
+                -0.3
+              ],
+              "rotation": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "components": [
+              {
+                "source_id": "13c668ab-ba02-59e4-af38-70461df03254-MeshComponent",
+                "type": "MeshComponent",
+                "data": {
+                  "enabled": true,
+                  "update_priority": 0.0,
+                  "fixed_update_priority": 0.0,
+                  "late_update_priority": 0.0,
+                  "mesh_generated": false,
+                  "mesh": {
+                    "uuid": "00000000-0000-0000-0003-000000000001",
+                    "name": "Cube",
+                    "type": "uuid",
+                    "kind": "tc_mesh"
+                  },
+                  "mesh_offset_enabled": true,
+                  "mesh_offset_position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "mesh_offset_euler": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "mesh_offset_scale": [
+                    15.0,
+                    26.0,
+                    0.6
+                  ]
+                }
+              },
+              {
+                "source_id": "13c668ab-ba02-59e4-af38-70461df03254-MeshRenderer",
+                "type": "MeshRenderer",
+                "data": {
+                  "enabled": true,
+                  "update_priority": 0.0,
+                  "fixed_update_priority": 0.0,
+                  "late_update_priority": 0.0,
+                  "material": {
+                    "uuid": "spider-yardconcrete-material",
+                    "name": "YardConcrete",
+                    "type": "uuid",
+                    "kind": "tc_material"
+                  },
+                  "cast_shadow": true,
+                  "_override_material": false,
+                  "materials": []
+                }
+              },
+              {
+                "source_id": "13c668ab-ba02-59e4-af38-70461df03254-ColliderComponent",
+                "type": "ColliderComponent",
+                "data": {
+                  "enabled": true,
+                  "update_priority": 0.0,
+                  "fixed_update_priority": 0.0,
+                  "late_update_priority": 0.0,
+                  "collider_type": "Box",
+                  "convex_hull_mesh_source": "Field",
+                  "box_size": [
+                    15.0,
+                    26.0,
+                    0.6
+                  ],
+                  "convex_hull_mesh": {
+                    "type": "none"
+                  },
+                  "collider_offset_enabled": false,
+                  "collider_offset_position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "collider_offset_euler": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "uuid": "766eb2cd-0f18-5289-a6ba-8d4a51ea8c08",
+            "name": "Gantry pit",
+            "priority": 0.0,
+            "visible": true,
+            "enabled": true,
+            "pickable": true,
+            "selectable": true,
+            "layer": 0.0,
+            "flags": 0.0,
+            "pose": {
+              "position": [
+                0.0,
+                -70.0,
+                -1.6
+              ],
+              "rotation": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "components": [
+              {
+                "source_id": "766eb2cd-0f18-5289-a6ba-8d4a51ea8c08-MeshComponent",
+                "type": "MeshComponent",
+                "data": {
+                  "enabled": true,
+                  "update_priority": 0.0,
+                  "fixed_update_priority": 0.0,
+                  "late_update_priority": 0.0,
+                  "mesh_generated": false,
+                  "mesh": {
+                    "uuid": "00000000-0000-0000-0003-000000000001",
+                    "name": "Cube",
+                    "type": "uuid",
+                    "kind": "tc_mesh"
+                  },
+                  "mesh_offset_enabled": true,
+                  "mesh_offset_position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "mesh_offset_euler": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "mesh_offset_scale": [
+                    17.0,
+                    22.0,
+                    0.5
+                  ]
+                }
+              },
+              {
+                "source_id": "766eb2cd-0f18-5289-a6ba-8d4a51ea8c08-MeshRenderer",
+                "type": "MeshRenderer",
+                "data": {
+                  "enabled": true,
+                  "update_priority": 0.0,
+                  "fixed_update_priority": 0.0,
+                  "late_update_priority": 0.0,
+                  "material": {
+                    "uuid": "spider-ground-material",
+                    "name": "Ground",
+                    "type": "uuid",
+                    "kind": "tc_material"
+                  },
+                  "cast_shadow": true,
+                  "_override_material": false,
+                  "materials": []
+                }
+              },
+              {
+                "source_id": "766eb2cd-0f18-5289-a6ba-8d4a51ea8c08-ColliderComponent",
+                "type": "ColliderComponent",
+                "data": {
+                  "enabled": true,
+                  "update_priority": 0.0,
+                  "fixed_update_priority": 0.0,
+                  "late_update_priority": 0.0,
+                  "collider_type": "Box",
+                  "convex_hull_mesh_source": "Field",
+                  "box_size": [
+                    17.0,
+                    22.0,
+                    0.5
+                  ],
+                  "convex_hull_mesh": {
+                    "type": "none"
+                  },
+                  "collider_offset_enabled": false,
+                  "collider_offset_position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "collider_offset_euler": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "uuid": "123c986c-4004-51ff-bf5e-2da658647c2a",
+            "name": "Gantry bridge",
+            "priority": 0.0,
+            "visible": true,
+            "enabled": true,
+            "pickable": true,
+            "selectable": true,
+            "layer": 0.0,
+            "flags": 0.0,
+            "pose": {
+              "position": [
+                0.0,
+                -70.0,
+                0.31000000000000005
+              ],
+              "rotation": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "components": [
+              {
+                "source_id": "123c986c-4004-51ff-bf5e-2da658647c2a-MeshComponent",
+                "type": "MeshComponent",
+                "data": {
+                  "enabled": true,
+                  "update_priority": 0.0,
+                  "fixed_update_priority": 0.0,
+                  "late_update_priority": 0.0,
+                  "mesh_generated": false,
+                  "mesh": {
+                    "uuid": "00000000-0000-0000-0003-000000000001",
+                    "name": "Cube",
+                    "type": "uuid",
+                    "kind": "tc_mesh"
+                  },
+                  "mesh_offset_enabled": true,
+                  "mesh_offset_position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "mesh_offset_euler": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "mesh_offset_scale": [
+                    7.6,
+                    22.0,
+                    0.3
+                  ]
+                }
+              },
+              {
+                "source_id": "123c986c-4004-51ff-bf5e-2da658647c2a-MeshRenderer",
+                "type": "MeshRenderer",
+                "data": {
+                  "enabled": true,
+                  "update_priority": 0.0,
+                  "fixed_update_priority": 0.0,
+                  "late_update_priority": 0.0,
+                  "material": {
+                    "uuid": "spider-yardsteel-material",
+                    "name": "YardSteel",
+                    "type": "uuid",
+                    "kind": "tc_material"
+                  },
+                  "cast_shadow": true,
+                  "_override_material": false,
+                  "materials": []
+                }
+              },
+              {
+                "source_id": "123c986c-4004-51ff-bf5e-2da658647c2a-ColliderComponent",
+                "type": "ColliderComponent",
+                "data": {
+                  "enabled": true,
+                  "update_priority": 0.0,
+                  "fixed_update_priority": 0.0,
+                  "late_update_priority": 0.0,
+                  "collider_type": "Box",
+                  "convex_hull_mesh_source": "Field",
+                  "box_size": [
+                    7.6,
+                    22.0,
+                    0.3
+                  ],
+                  "convex_hull_mesh": {
+                    "type": "none"
+                  },
+                  "collider_offset_enabled": false,
+                  "collider_offset_position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "collider_offset_euler": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                }
+              }
+            ]
+          },
+          {
             "uuid": "282c4e2f-da0f-584b-927c-7ac240b41e80",
             "name": "Finish apron",
             "priority": 0.0,
@@ -10361,7 +14023,7 @@
             "pose": {
               "position": [
                 0.0,
-                -39.0,
+                -87.0,
                 -0.3
               ],
               "rotation": [
@@ -10443,6 +14105,234 @@
                     12.0,
                     12.0,
                     0.6
+                  ],
+                  "convex_hull_mesh": {
+                    "type": "none"
+                  },
+                  "collider_offset_enabled": false,
+                  "collider_offset_position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "collider_offset_euler": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "uuid": "9347e3f1-8619-5e08-b5df-6cec60dd6a9a",
+            "name": "Gantry approach",
+            "priority": 0.0,
+            "visible": true,
+            "enabled": true,
+            "pickable": true,
+            "selectable": true,
+            "layer": 0.0,
+            "flags": 0.0,
+            "pose": {
+              "position": [
+                0.0,
+                -57.01370964274973,
+                0.11078571521971581
+              ],
+              "rotation": [
+                -0.057217247535008904,
+                0.0,
+                0.0,
+                0.9983617513629603
+              ]
+            },
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "components": [
+              {
+                "source_id": "9347e3f1-8619-5e08-b5df-6cec60dd6a9a-MeshComponent",
+                "type": "MeshComponent",
+                "data": {
+                  "enabled": true,
+                  "update_priority": 0.0,
+                  "fixed_update_priority": 0.0,
+                  "late_update_priority": 0.0,
+                  "mesh_generated": false,
+                  "mesh": {
+                    "uuid": "00000000-0000-0000-0003-000000000001",
+                    "name": "Cube",
+                    "type": "uuid",
+                    "kind": "tc_mesh"
+                  },
+                  "mesh_offset_enabled": true,
+                  "mesh_offset_position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "mesh_offset_euler": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "mesh_offset_scale": [
+                    7.6,
+                    4.0263631232167825,
+                    0.24
+                  ]
+                }
+              },
+              {
+                "source_id": "9347e3f1-8619-5e08-b5df-6cec60dd6a9a-MeshRenderer",
+                "type": "MeshRenderer",
+                "data": {
+                  "enabled": true,
+                  "update_priority": 0.0,
+                  "fixed_update_priority": 0.0,
+                  "late_update_priority": 0.0,
+                  "material": {
+                    "uuid": "spider-yardsteel-material",
+                    "name": "YardSteel",
+                    "type": "uuid",
+                    "kind": "tc_material"
+                  },
+                  "cast_shadow": false,
+                  "_override_material": false,
+                  "materials": []
+                }
+              },
+              {
+                "source_id": "9347e3f1-8619-5e08-b5df-6cec60dd6a9a-ColliderComponent",
+                "type": "ColliderComponent",
+                "data": {
+                  "enabled": true,
+                  "update_priority": 0.0,
+                  "fixed_update_priority": 0.0,
+                  "late_update_priority": 0.0,
+                  "collider_type": "Box",
+                  "convex_hull_mesh_source": "Field",
+                  "box_size": [
+                    7.6,
+                    4.0263631232167825,
+                    0.24
+                  ],
+                  "convex_hull_mesh": {
+                    "type": "none"
+                  },
+                  "collider_offset_enabled": false,
+                  "collider_offset_position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "collider_offset_euler": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "uuid": "cc36c0a2-6eb6-5f92-9c13-901e83a85ed0",
+            "name": "Gantry exit",
+            "priority": 0.0,
+            "visible": true,
+            "enabled": true,
+            "pickable": true,
+            "selectable": true,
+            "layer": 0.0,
+            "flags": 0.0,
+            "pose": {
+              "position": [
+                0.0,
+                -82.98629035725027,
+                0.11078571521971581
+              ],
+              "rotation": [
+                0.057217247535008904,
+                0.0,
+                0.0,
+                0.9983617513629603
+              ]
+            },
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "components": [
+              {
+                "source_id": "cc36c0a2-6eb6-5f92-9c13-901e83a85ed0-MeshComponent",
+                "type": "MeshComponent",
+                "data": {
+                  "enabled": true,
+                  "update_priority": 0.0,
+                  "fixed_update_priority": 0.0,
+                  "late_update_priority": 0.0,
+                  "mesh_generated": false,
+                  "mesh": {
+                    "uuid": "00000000-0000-0000-0003-000000000001",
+                    "name": "Cube",
+                    "type": "uuid",
+                    "kind": "tc_mesh"
+                  },
+                  "mesh_offset_enabled": true,
+                  "mesh_offset_position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "mesh_offset_euler": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "mesh_offset_scale": [
+                    7.6,
+                    4.0263631232167825,
+                    0.24
+                  ]
+                }
+              },
+              {
+                "source_id": "cc36c0a2-6eb6-5f92-9c13-901e83a85ed0-MeshRenderer",
+                "type": "MeshRenderer",
+                "data": {
+                  "enabled": true,
+                  "update_priority": 0.0,
+                  "fixed_update_priority": 0.0,
+                  "late_update_priority": 0.0,
+                  "material": {
+                    "uuid": "spider-yardsteel-material",
+                    "name": "YardSteel",
+                    "type": "uuid",
+                    "kind": "tc_material"
+                  },
+                  "cast_shadow": false,
+                  "_override_material": false,
+                  "materials": []
+                }
+              },
+              {
+                "source_id": "cc36c0a2-6eb6-5f92-9c13-901e83a85ed0-ColliderComponent",
+                "type": "ColliderComponent",
+                "data": {
+                  "enabled": true,
+                  "update_priority": 0.0,
+                  "fixed_update_priority": 0.0,
+                  "late_update_priority": 0.0,
+                  "collider_type": "Box",
+                  "convex_hull_mesh_source": "Field",
+                  "box_size": [
+                    7.6,
+                    4.0263631232167825,
+                    0.24
                   ],
                   "convex_hull_mesh": {
                     "type": "none"
@@ -13912,7 +17802,7 @@
         "pose": {
           "position": [
             0.0,
-            -40.0,
+            -88.0,
             0.008
           ],
           "rotation": [
@@ -13995,7 +17885,7 @@
         "pose": {
           "position": [
             -1.75,
-            -38.76,
+            -86.76,
             0.02
           ],
           "rotation": [
@@ -14078,7 +17968,7 @@
         "pose": {
           "position": [
             -0.75,
-            -38.76,
+            -86.76,
             0.02
           ],
           "rotation": [
@@ -14161,7 +18051,7 @@
         "pose": {
           "position": [
             0.25,
-            -38.76,
+            -86.76,
             0.02
           ],
           "rotation": [
@@ -14244,7 +18134,7 @@
         "pose": {
           "position": [
             1.25,
-            -38.76,
+            -86.76,
             0.02
           ],
           "rotation": [
@@ -14327,7 +18217,7 @@
         "pose": {
           "position": [
             -1.25,
-            -39.26,
+            -87.26,
             0.02
           ],
           "rotation": [
@@ -14410,7 +18300,7 @@
         "pose": {
           "position": [
             -0.25,
-            -39.26,
+            -87.26,
             0.02
           ],
           "rotation": [
@@ -14493,7 +18383,7 @@
         "pose": {
           "position": [
             0.75,
-            -39.26,
+            -87.26,
             0.02
           ],
           "rotation": [
@@ -14576,7 +18466,7 @@
         "pose": {
           "position": [
             1.75,
-            -39.26,
+            -87.26,
             0.02
           ],
           "rotation": [

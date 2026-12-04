@@ -17,9 +17,14 @@ sys.path.insert(0, str(ROOT))
 from Scripts.SpiderCargo import DOCK_Y, LEG_LABELS, MAX_SPEED, RIDGES, course_height, position, wrap
 
 RECOVERY_TILTS = {"right": 90, "left": -90, "belly": 70, "back": 180}
-COURSE_DOCK_Y = -40.
+COURSE_DOCK_Y = -88.
+ROLLER_LANES = ((1., -44.), (-1., -52.))
+PENDULUM_GATES = ((-1., -65.), (1., -76.))
+GANTRY_DECK = .46
+GANTRY_WIDTH = 7.6
 COURSE_WAYPOINTS = ((2.65, -4.5), (2.65, -6.5), (-2.65, -11.5), (-2.65, -13.5),
-                    (0., -17.), (0., -24.), (0., -34.))
+                    (0., -17.), (0., -24.), (0., -34.), (0., -54.),
+                    (1.65, -60.), (1.65, -67.), (-1.65, -72.5), (-1.65, -78.5), (0., -84.))
 YARD_DOCK_Y = -27.
 YARD_WAYPOINTS = ((.9, -4.5), (0., -9.), (0., -21.5), (-.6, -24.3))
 BRIDGE_HEIGHT = .42
@@ -239,6 +244,78 @@ def cargo_crate(ground, name, center):
     return crate
 
 
+def course_ball(ground, name, center, radius, mass, material):
+    diameter = 2 * radius
+    ball = box(ground, name, center, (diameter,) * 3, material, collision=True, cast_shadow=True)
+    component(ball, "MeshComponent")["mesh"] = {
+        "uuid": "00000000-0000-0000-0003-000000000002", "name": "Sphere", "type": "uuid", "kind": "tc_mesh",
+    }
+    component(ball, "ColliderComponent")["collider_type"] = "Sphere"
+    ball["components"].append({
+        "source_id": f"{ball['uuid']}-body", "type": "FEMRigidBodyComponent",
+        "data": {"mass": mass, "inertia_diagonal": [.4 * mass * radius**2] * 3,
+                 "linear_damping": 0., "angular_damping": 0.},
+    })
+    return ball
+
+
+def roller_lane(entities, ground, side, y):
+    label = f"Roller {abs(int(y))}"
+    entities.append(box(ground, label + " tray", (side * 6., y, .65), (2., 2.2, .30),
+                        "YardSteel", collision=True, cast_shadow=True))
+    chute = ramp(ground, label + " chute", 5., 2., .8, 0., 2.2, "YardSteel", cast_shadow=True)
+    # Turn the longitudinal ramp across the route. Rotate its surface-normal offset too.
+    from termin.geombase import Quat, Vec3
+    rot = Quat.from_axis_angle(Vec3.unit_z(), -side * math.pi / 2)
+    surface = chute["pose"]
+    center = rot.rotate(Vec3(*surface["position"]))
+    surface["position"] = [center.x, y + center.y, center.z]
+    orient = rot * Quat(*surface["rotation"])
+    surface["rotation"] = [orient.x, orient.y, orient.z, orient.w]
+    entities.append(chute)
+    for edge in (-1., 1.):
+        entities.append(box(ground, f"{label} lip {edge}", (side * 6., y + edge, .99),
+                            (2., .12, .38), "Arm", collision=True))
+    entities.append(box(ground, label + " catcher", (-side * 5.9, y, .64), (.24, 3.2, 1.28),
+                        "YardSteel", collision=True, cast_shadow=True))
+    for x in (-1.6, 1.6):
+        entities.append(box(ground, f"{label} wait line {x}", (x, y + 2.7, .009),
+                            (1.25, .16, .014), "Arm"))
+    ball = course_ball(ground, label, (side * 6., y, 1.47), .66, 12., "Arm")
+    cap = box(ground, label + " marking", (0., 0., .62), (.52, .43, .14), "Joint")
+    component(cap, "MeshComponent")["mesh"] = component(ball, "MeshComponent")["mesh"]
+    ball["children"] = [cap]
+    ball["components"].append({"source_id": label + "-feed", "type": "CourseBallFeeder",
+                               "data": {"enabled": True, "fixed_update_priority": -10.}})
+    entities.append(ball)
+
+
+def pendulum_gate(entities, ground, side, y):
+    label = f"Pendulum {abs(int(y))}"
+    length, radius = 4.3, .84
+    angle = side * math.radians(58.)
+    anchor_x = side * 3.65
+    anchor_z = GANTRY_DECK + 1.16 + length
+    anchor = (anchor_x, y, anchor_z)
+    center = (anchor_x - length * math.sin(angle), y, anchor_z - length * math.cos(angle))
+    bob = course_ball(ground, label, center, radius, 96., "Arm")
+    bob["pose"]["rotation"] = [0., math.sin(angle/2), 0., math.cos(angle/2)]
+    bob["children"] = [box(ground, label + " rod", (0., 0., length/2), (.10, .10, length),
+                           "Leg", collision=True, cast_shadow=True)]
+    entities.append(bob)
+    post_x = side * 5.1
+    entities.append(box(ground, label + " tower", (post_x, y + 1.65, (anchor_z - 1.)/2),
+                        (.42, .65, anchor_z + 1.), "YardSteel", collision=True, cast_shadow=True))
+    entities.append(box(ground, label + " cantilever", ((post_x + anchor_x)/2, y + 1.65, anchor_z),
+                        (abs(post_x - anchor_x) + .42, .48, .32), "YardSteel", cast_shadow=True))
+    bearing = box(ground, label + " axle", anchor, (.24, 3.4, .24), "Joint", cast_shadow=True)
+    bearing["components"].append({
+        "source_id": label + "-hinge", "type": "FEMFixedJointComponent",
+        "data": {"body_entity_name": label, "joint_axis_in_body": [0., 1., 0.], "damping": 0.},
+    })
+    entities.append(bearing)
+
+
 def build_obstacle_course(scene, ground):
     entities = scene["entities"]
     entities.remove(ground)
@@ -249,7 +326,19 @@ def build_obstacle_course(scene, ground):
 
     platform("Slalom floor", (0., -11., -.3), (12., 32., .6), "YardConcrete")
     platform("Channel bed", (0., -30., -1.05), (12., 6., .3), "Ground")
-    platform("Finish apron", (0., -39., -.3), (12., 12., .6), "YardConcrete")
+    platform("Feeder hall", (0., -46., -.3), (15., 26., .6), "YardConcrete")
+    platform("Gantry pit", (0., -70., -1.6), (17., 22., .5), "Ground")
+    platform("Gantry bridge", (0., -70., GANTRY_DECK - .15), (GANTRY_WIDTH, 22., .3), "YardSteel")
+    platform("Finish apron", (0., -87., -.3), (12., 12., .6), "YardConcrete")
+    surfaces.extend([ramp(ground, "Gantry approach", -55., -59., 0., GANTRY_DECK, GANTRY_WIDTH, "YardSteel"),
+                     ramp(ground, "Gantry exit", -81., -85., GANTRY_DECK, 0., GANTRY_WIDTH, "YardSteel")])
+    for side, y in ROLLER_LANES:
+        roller_lane(entities, ground, side, y)
+    for side, y in PENDULUM_GATES:
+        pendulum_gate(entities, ground, side, y)
+        for dx in (-.38, .38):
+            entities.append(box(ground, f"Gate {y} guide {dx}", (-side * 1.65 + dx, y, GANTRY_DECK + .01),
+                                (.14, 2.6, .015), "Arm"))
 
     for number, (x, y) in enumerate(((-2.95, -5.), (2.95, -12.)), 1):
         # Alternating barriers extend from the edge of the floor to its centre.
@@ -329,6 +418,11 @@ def prepare_recovery_trial(body, recovery_pose):
 def check(package, route, pace, recovery_pose=None):
     from termin.player.headless import HeadlessRuntime
 
+    if route == "course-impact":
+        generator = next(e for e in package["scene"]["entities"] if e["name"] == "Spider Generator")
+        start = generator["children"][0]["pose"]["position"]
+        start[:2] = [-2.22, PENDULUM_GATES[0][1]]
+        start[2] += GANTRY_DECK
     if route == "steering":
         # Cross the +180/-180 seam while checking the left steering stop.
         generator = next(e for e in package["scene"]["entities"] if e["name"] == "Spider Generator")
@@ -549,6 +643,14 @@ def check_runtime(runtime, route, pace, recovery_pose):
         return check_recovery(runtime, recovery_pose, body, world, controller)
     if route == "steering":
         return check_steering(runtime, controller, body)
+    if route == "course-impact":
+        for _ in range(2500):
+            runtime.step(.001)
+        x, y, z = position(body)
+        if not world.telemetry.initialized or x >= -GANTRY_WIDTH/2 or z >= GANTRY_DECK:
+            raise RuntimeError(f"Pendulum did not knock the spider off the bridge: {x:.2f}, {y:.2f}, {z:.2f}")
+        print(f"course-impact: body at x={x:.2f}, z={z:.2f} after 2.5 s")
+        return
     if route == "yard-crates":
         return check_staging_crates(runtime, world, controller, pace)
     if route == "yard-step":
@@ -564,14 +666,18 @@ def check_runtime(runtime, route, pace, recovery_pose):
         bridge_crossed = False
     elif route == "course":
         waypoints = [*COURSE_WAYPOINTS, (0., COURSE_DOCK_Y)]
-        gates = [(2.65, -5.), (-2.65, -12.), (0., -20.), (0., -30.)]
+        gates = [(2.65, -5.), (-2.65, -12.), (0., -20.), (0., -30.), (0., -44.), (0., -52.), (1.65, -65.), (-1.65, -76.)]
+        rollers = [scene.find_entity_by_name(f"Roller {abs(int(y))}") for _, y in ROLLER_LANES]
+        crossed = set()
+        pendulums = [scene.find_entity_by_name(f"Pendulum {abs(int(y))}") for _, y in PENDULUM_GATES]
+        swing_samples = [[], []]
         checkpoint = 0
         feet = [scene.find_entity_by_name(f"{label} Foot Contact") for label in LEG_LABELS]
         beam_contacts = set()
         crate = scene.find_entity_by_name("Loose finish crate")
         crate_start = position(crate)[:2].copy()
     target = np.array(waypoints.pop(0))
-    for index in range(180_000):
+    for index in range(300_000 if route == "course" else 180_000):
         pose = np.asarray(body.model_matrix()).reshape(4, 4)
         offset = target - pose[:2, 3]
         distance = np.linalg.norm(offset)
@@ -583,6 +689,11 @@ def check_runtime(runtime, route, pace, recovery_pose):
             controller.heading = heading if distance > .6 else controller._yaw
             approach_pace = min(pace, .35 * distance) if route in ("yard", "course") and not waypoints else pace
             controller.speed = approach_pace * max(0., math.cos(wrap(heading-yaw)))**2 if distance > .6 else 0.
+            if route == "course":
+                # Pause at the mouth of each chute until the ball clears the feet.
+                for (side, lane_y), ball in zip(ROLLER_LANES, rollers):
+                    if 0. < pose[1, 3] - lane_y < 2.7 and side * position(ball)[0] > -2.5:
+                        controller.speed = 0.
         runtime.step(.001)
         if not world.telemetry.initialized:
             raise RuntimeError(f"Native physics stopped at step {index+1}")
@@ -590,6 +701,12 @@ def check_runtime(runtime, route, pace, recovery_pose):
             bridge_crossed = True
         if route == "course" and index % 20 == 0:
             x, y = pose[:2, 3]
+            for lane, ((side, lane_y), ball) in enumerate(zip(ROLLER_LANES, rollers)):
+                if abs(y - lane_y) < 5.2 and side * position(ball)[0] < -1.:
+                    crossed.add(lane)
+            for gate, ((_, gate_y), bob) in enumerate(zip(PENDULUM_GATES, pendulums)):
+                if abs(y - gate_y) < 2.:
+                    swing_samples[gate].append(position(bob)[0])
             if checkpoint < len(gates):
                 gx, gy = gates[checkpoint]
                 if abs(x - gx) < 1.2 and abs(y - gy) < .3:
@@ -602,12 +719,16 @@ def check_runtime(runtime, route, pace, recovery_pose):
                         beam_contacts.add(leg)
         if controller.status == "Delivered":
             if route == "course":
+                swings = [np.ptp(samples) if samples else 0. for samples in swing_samples]
+                if len(crossed) != len(rollers) or min(swings) < 2.:
+                    raise RuntimeError(f"Inactive hazards: rollers {crossed}, pendulum spans {swings}")
+                print(f"Both rollers crossed; pendulum spans near player: {np.round(swings, 2)} m")
                 pushed = np.linalg.norm(position(crate)[:2] - crate_start)
                 if pushed < .15:
                     raise RuntimeError(f"Finish crate moved only {pushed:.2f} m")
                 print(f"Finish crate pushed {pushed:.2f} m")
             if route == "course" and (checkpoint != len(gates) or len(beam_contacts) != len(feet)):
-                raise RuntimeError(f"Missed course obstacles: {checkpoint}/4 checkpoints, "
+                raise RuntimeError(f"Missed course obstacles: {checkpoint}/{len(gates)} checkpoints, "
                                    f"{len(beam_contacts)}/6 feet on beams")
             if route == "yard" and not bridge_crossed:
                 raise RuntimeError("The robot did not cross the bridge")
@@ -620,7 +741,7 @@ def check_runtime(runtime, route, pace, recovery_pose):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--check", choices=("direct", "bypass", "recovery", "course", "steering", *YARD_CHECKS))
+    parser.add_argument("--check", choices=("direct", "bypass", "recovery", "course", "course-impact", "steering", *YARD_CHECKS))
     parser.add_argument("--pace", type=float, help="Target speed in m/s for a route check")
     scene_kind = parser.add_mutually_exclusive_group()
     scene_kind.add_argument("--side-trial", action="store_true")
@@ -642,7 +763,7 @@ def main():
         check(cargo_scene(args.recovery_pose), args.check, 0., args.recovery_pose)
     elif args.check:
         default_pace = {"course": .45, "yard": .35, "yard-crates": .30, "yard-step": .35}.get(args.check, .20)
-        check(cargo_scene(yard=args.check in YARD_CHECKS, course=args.check in ("course", "steering")), args.check,
+        check(cargo_scene(yard=args.check in YARD_CHECKS, course=args.check in ("course", "course-impact", "steering")), args.check,
               args.pace if args.pace is not None else default_pace)
     else:
         recovery_pose = (args.recovery_pose or "right") if args.side_trial else None
