@@ -259,11 +259,11 @@ def course_ball(ground, name, center, radius, mass, material):
     return ball
 
 
-def roller_lane(entities, ground, side, y):
+def roller_lane(entities, ground, side, y, *, trigger_distance=2.8, setback=0.):
     label = f"Roller {abs(int(y))}"
-    entities.append(box(ground, label + " tray", (side * 6., y, .65), (2., 2.2, .30),
+    entities.append(box(ground, label + " tray", (side * (6. + setback), y, .65), (2., 2.2, .30),
                         "YardSteel", collision=True, cast_shadow=True))
-    chute = ramp(ground, label + " chute", 5., 2., .8, 0., 2.2, "YardSteel", cast_shadow=True)
+    chute = ramp(ground, label + " chute", 5. + setback, 2. + setback, .8, 0., 2.2, "YardSteel", cast_shadow=True)
     # Turn the longitudinal ramp across the route. Rotate its surface-normal offset too.
     from termin.geombase import Quat, Vec3
     rot = Quat.from_axis_angle(Vec3.unit_z(), -side * math.pi / 2)
@@ -274,19 +274,21 @@ def roller_lane(entities, ground, side, y):
     surface["rotation"] = [orient.x, orient.y, orient.z, orient.w]
     entities.append(chute)
     for edge in (-1., 1.):
-        entities.append(box(ground, f"{label} lip {edge}", (side * 6., y + edge, .99),
+        entities.append(box(ground, f"{label} lip {edge}", (side * (6. + setback), y + edge, .99),
                             (2., .12, .38), "Arm", collision=True))
-    entities.append(box(ground, label + " catcher", (-side * 5.9, y, .64), (.24, 3.2, 1.28),
+    entities.append(box(ground, label + " catcher", (-side * (5.9 + setback), y, .64), (.24, 3.2, 1.28),
                         "YardSteel", collision=True, cast_shadow=True))
     for x in (-1.6, 1.6):
-        entities.append(box(ground, f"{label} wait line {x}", (x, y + 2.7, .009),
+        entities.append(box(ground, f"{label} wait line {x}", (x, y + round(trigger_distance - .1, 2), .009),
                             (1.25, .16, .014), "Arm"))
-    ball = course_ball(ground, label, (side * 6., y, 1.47), .66, 12., "Arm")
+    ball = course_ball(ground, label, (side * (6. + setback), y, 1.47), .66, 12., "Arm")
     cap = box(ground, label + " marking", (0., 0., .62), (.52, .43, .14), "Joint")
     component(cap, "MeshComponent")["mesh"] = component(ball, "MeshComponent")["mesh"]
     ball["children"] = [cap]
     ball["components"].append({"source_id": label + "-feed", "type": "CourseBallFeeder",
                                "data": {"enabled": True, "fixed_update_priority": -10.}})
+    if trigger_distance != 2.8:
+        component(ball, "CourseBallFeeder")["trigger_distance"] = trigger_distance
     entities.append(ball)
 
 

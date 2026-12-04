@@ -11,9 +11,10 @@ import uuid
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from cargo_scene import ROOT, box, cargo_crate, cargo_scene, component, configure_yard_view, ramp
+from cargo_scene import (GANTRY_DECK, GANTRY_WIDTH, ROOT, box, cargo_crate, cargo_scene, component,
+                         configure_yard_view, pendulum_gate, ramp, roller_lane)
 from Scripts.SpiderCargo import GAIT_STALLED, SPRINT_PACE
-from Scripts.SpiderRace import GATES, HALF_WIDTH, LANE, START_PACE
+from Scripts.SpiderRace import GATES, HALF_WIDTH, LANE, PENDULUMS, RELEASE_DISTANCE, ROLLERS, START_PACE
 
 SCENE = "Scenes/SpiderRace.scene"
 
@@ -28,6 +29,10 @@ def group(name, children=()):
 
 
 def track_height(y):
+    if -76. < y < -67.:
+        return .14 * min(1., -67.-y, y+76.)
+    if -117. < y < -81.:
+        return GANTRY_DECK * min(1., (-81.-y)/5., (y+117.)/5.)
     # Three-metre ramps on either side of the twenty-centimetre crest.
     return .2 * max(0., min(1., (-12.-y)/3., (y+20.)/3.))
 
@@ -64,18 +69,40 @@ def race_scene():
     component(shell, "MeshRenderer")["material"].update(uuid="spider-heading-material", name="Heading")
     entities.append(rival)
 
-    floor = box(ground, "Starting straight", [0., -18., -.25], [17., 50., .5], "YardConcrete", collision=True)
+    floor = box(ground, "Starting straight", [0., -39.5, -.25], [20., 93., .5], "YardConcrete", collision=True)
     surfaces = [floor, ramp(ground, "Rise", -12., -15., 0., .20, 15., "YardSteel"),
                 box(ground, "Crest", [0., -16., .10], [15., 2., .20], "YardSteel", collision=True),
                 ramp(ground, "Descent", -17., -20., .20, 0., 15., "YardSteel")]
+    surfaces.extend([
+        ramp(ground, "Timber entry", -67., -68., 0., .14, 14., "YardWood"),
+        box(ground, "Timber platform", [0., -71.5, .07], [14., 7., .14], "YardWood", collision=True),
+        ramp(ground, "Timber exit", -75., -76., .14, 0., 14., "YardWood"),
+        ramp(ground, "Bridge entry", -81., -86., 0., GANTRY_DECK, GANTRY_WIDTH, "YardSteel"),
+        box(ground, "Bridge pit", [0., -99., -1.6], [17., 26., .5], "Ground", collision=True),
+        box(ground, "Pendulum bridge", [0., -99., GANTRY_DECK-.15], [GANTRY_WIDTH, 26., .3],
+            "YardSteel", collision=True, cast_shadow=True),
+        ramp(ground, "Bridge exit", -112., -117., GANTRY_DECK, 0., GANTRY_WIDTH, "YardSteel"),
+        box(ground, "Finish straight", [0., -131.5, -.25], [17., 39., .5], "YardConcrete", collision=True),
+    ])
     entities.append(group("Walkable Terrain", surfaces))
+    for y, side in ROLLERS.items():
+        roller_lane(entities, ground, side, y, trigger_distance=RELEASE_DISTANCE, setback=2.)
+    for side, y in PENDULUMS:
+        pendulum_gate(entities, ground, side, y)
+        for dx in (-.38, .38):
+            entities.append(box(ground, f"Bridge guide {y} {dx}", [-side*1.7+dx, y, GANTRY_DECK+.012],
+                                [.14, 2.6, .015], "Arm"))
+
     # Full-width straights reopen after each choke.
-    points = [(0., 4.), (0., 0.), *((cx, y) for cx, y, _ in GATES), (0., -42.)]
+    points = [(0., 4.), (0., 0.), *((cx, y) for cx, y, _, _ in GATES), (0., GATES[-1][1]-6.)]
     for i, ((ax, ay), (bx, by)) in enumerate(zip(points, points[1:])):
         dx, dy = bx - ax, by - ay
         yaw = math.atan2(dx, -dy)
         for side in (-1, 1):
-            rail = box(ground, f"Race rail {i} {side}", (side*(HALF_WIDTH + .22),
+            if -117. < ay <= -86.:
+                continue
+            edge = 9.6 if -60. <= ay <= -36. else HALF_WIDTH + .22
+            rail = box(ground, f"Race rail {i} {side}", (side*edge,
                        (ay + by)/2, .40), (.32, abs(dy), .80), "YardSteel", collision=True)
             entities.append(rail)
         for dash in range(math.ceil(abs(dy)/1.8)):
@@ -87,11 +114,13 @@ def race_scene():
             line["pose"]["rotation"] = [0., 0., math.sin(yaw/2), math.cos(yaw/2)]
             entities.append(line)
 
-    for number, (cx, gy, opening) in enumerate(GATES, 1):
+    for number, (cx, gy, opening, kind) in enumerate(GATES, 1):
+        if kind not in ("chicane", "finish"):
+            continue
         for side in (-1, 1):
             tip = cx + side * opening
             outer = side * (HALF_WIDTH + .22)
-            if number < len(GATES):
+            if kind == "chicane":
                 # Sloping wings close each side all the way to the road boundary.
                 # A loose pair of crates forms the nose. Legs can shove them into the race.
                 crate_ground = track_height(gy)
@@ -111,10 +140,10 @@ def race_scene():
                     cap["pose"]["rotation"] = wing["pose"]["rotation"]
                     entities.append(cap)
             post_x = tip + side * .19
-            height = 3.4 if number == len(GATES) else 2.1
+            height = 3.4 if kind == "finish" else 2.1
             entities.append(box(ground, f"Gate {number} post {side}", [post_x, gy, height/2],
                                 [.38, .45, height], "Arm", collision=True, cast_shadow=True))
-        if number == len(GATES):
+        if kind == "finish":
             entities.append(box(ground, "Finish gantry", [cx, gy, 3.4],
                                 [2*opening + .8, .45, .35], "Arm", cast_shadow=True))
     for label, y in (("Grid", .1), ("Finish", GATES[-1][1])):
@@ -186,30 +215,44 @@ def run_race(runtime, pace, clear):
     choke_contacts = set()
     last_y = bot._body.transform.global_position.y
     peak_speed = 0.
+    crossed_rollers = set()
+    bobs = {y: lookup(f"Pendulum {abs(int(y))}") for _, y in PENDULUMS}
+    swing = {y: [] for y in bobs}
     start = time.perf_counter()
-    for step in range(90_000):
+    for step in range(320_000):
         if clear and race.started and player.speed:
             player.on_key(SimpleNamespace(action=Action.PRESS.value, key=Key.SPACE.value, handled=False))
         elif not clear and race.started and race.finish[0] is None:
             # Supply the test player's steering. The opponent always uses the game AI.
-            cx, gy, _ = GATES[race.gate[0]]
             pos = player._body.transform.global_position
-            offset = LANE if race.gate[0] == len(GATES)-1 else .45
-            player.heading = math.atan2(cx - offset - pos.x, max(1.5, pos.y - gy))
+            x, gy, speed = race.driving_target(0, pos, pace)
+            player.heading = math.atan2(x - pos.x, max(1.5, pos.y - gy))
             if player.status in (*GAIT_STALLED, "Down"):
                 player.on_key(SimpleNamespace(action=Action.PRESS.value, key=Key.R.value, handled=False))
             elif player.status != "Getting up":
-                player.speed = pace
+                player.speed = speed
         runtime.step(.001)
         if (step+1) % 1000 == 0:
             y = bot._body.transform.global_position.y
             peak_speed = max(peak_speed, last_y - y)
             last_y = y
-        if clear and race.finish[1] is not None:
-            if race.finish[1] > 36. or peak_speed < 1.3:
-                raise RuntimeError(f"Slow clear run: {race.finish[1]:.2f} s, peak {peak_speed:.2f} m/s")
-            print(f"Clear run: CPU {race.finish[1]:.2f} s, peak over 1 s {peak_speed:.2f} m/s")
-            return
+        if step % 100 == 0:
+            for y, side in ROLLERS.items():
+                if side * race.rollers[y].transform.global_position.x < -2.8:
+                    crossed_rollers.add(y)
+            for y, bob in bobs.items():
+                if any(abs(d._body.transform.global_position.y - y) < 3. for d in race.drivers):
+                    swing[y].append(bob.transform.global_position.x)
+        if race.finish[1] is not None and (clear or race.finish[0] is not None):
+            spans = [max(xs)-min(xs) if xs else 0. for xs in swing.values()]
+            if len(crossed_rollers) != len(ROLLERS) or min(spans) < 2.:
+                raise RuntimeError(f"Inactive hazards: rollers {crossed_rollers}, pendulum spans {spans}")
+            print(f"Both rollers crossed; pendulum spans near racers: {spans[0]:.2f}, {spans[1]:.2f} m")
+            if clear:
+                if race.finish[1] > 170. or peak_speed < 1.3:
+                    raise RuntimeError(f"Slow clear run: {race.finish[1]:.2f} s, peak {peak_speed:.2f} m/s")
+                print(f"Clear run: CPU {race.finish[1]:.2f} s, peak over 1 s {peak_speed:.2f} m/s")
+                return
         if not clear and step % 40 == 0:
             for patch in collisions.detect_contacts():
                 a, b = patch.collider_a, patch.collider_b
@@ -218,8 +261,8 @@ def run_race(runtime, pace, clear):
                 if a in first and b in second:
                     contacts.add((first[a], second[b]))
                     y = patch.points[0].point_on_a_world.y
-                    for gate, (_, gate_y, _) in enumerate(GATES[:-1], 1):
-                        if abs(y - gate_y) < 3.5:
+                    for gate, (_, gate_y, _, kind) in enumerate(GATES, 1):
+                        if kind == "chicane" and abs(y - gate_y) < 3.5:
                             choke_contacts.add(gate)
         if all(t is not None for t in race.finish):
             if pace == START_PACE and len(choke_contacts) < 2:

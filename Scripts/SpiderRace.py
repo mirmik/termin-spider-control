@@ -9,8 +9,17 @@ from .SpiderCargo import GAIT_STALLED, wrap
 
 log = logging.getLogger(__name__)
 
-# Centre, longitudinal position and clear half-width in metres.
-GATES = ((-.9, -8., 3.35), (1.55, -19., 3.40), (-1.35, -28., 3.35), (0., -36., 5.65))
+# Racing line, longitudinal position, clear half-width and checkpoint type.
+GATES = ((-.9, -8., 3.35, "chicane"), (1.55, -19., 3.40, "chicane"),
+         (-1.35, -28., 3.35, "chicane"), (0., -36., 5.65, "straight"),
+         (0., -48., 5.65, "roller"), (0., -60., 5.65, "roller"), (0., -74., 5.65, "timber"),
+         (1.7, -86., 3.8, "bridge"), (1.7, -98., 3.8, "bridge"),
+         (-1.7, -104., 3.8, "bridge"), (-1.7, -111., 3.8, "bridge"),
+         (0., -117., 3.8, "bridge"), (1.25, -127., 3.35, "chicane"),
+         (-1.55, -136., 3.4, "chicane"), (0., -144., 5.65, "finish"))
+ROLLERS = {-48.: 1., -60.: -1.}
+RELEASE_DISTANCE = 4.7
+PENDULUMS = ((-1., -95.), (1., -108.))
 LANE = 2.15
 HALF_WIDTH = 5.65
 START_PACE = 1.25
@@ -29,6 +38,7 @@ class SpiderRaceComponent(PythonComponent):
         self.drivers = [scene.find_entity_by_name(name).get_python_component("SpiderCargoComponent")
                         for name in ("Spider Generator", "Computer Spider")]
         self._board = scene.find_entity_by_name("Race board").get_tc_component("WorldTextComponent")
+        self.rollers = {y: scene.find_entity_by_name(f"Roller {abs(int(y))}") for y in ROLLERS}
         self.elapsed = 0.
         self.started = False
         self.result = "W  /  START"
@@ -37,6 +47,21 @@ class SpiderRaceComponent(PythonComponent):
         self._clock = 0.
         self._last_y = [0., 0.]
         self._shown = None
+
+    def driving_target(self, racer, pos, pace):
+        x, y, _, kind = GATES[self.gate[racer]]
+        offset = PASSING_OFFSET if racer else -.45
+        if kind in ("straight", "finish"):
+            offset = LANE if racer else -LANE
+        elif kind == "bridge":
+            offset = 0.
+            pace = min(pace, .95)
+        elif kind == "roller":
+            side = ROLLERS[y]
+            # Yield after the leader trips the release, until the ball clears the racing line.
+            if 0. < pos.y - y < RELEASE_DISTANCE - .1 and side * self.rollers[y].transform.global_position.x > -2.8:
+                pace = 0.
+        return x + offset, y, pace
 
     def fixed_update(self, dt):
         self._clock += dt
@@ -54,9 +79,12 @@ class SpiderRaceComponent(PythonComponent):
         for index, driver in enumerate(self.drivers):
             pos = driver._body.transform.global_position
             if self.finish[index] is None:
-                cx, gy, half_width = GATES[self.gate[index]]
+                cx, gy, half_width, kind = GATES[self.gate[index]]
+                if kind == "bridge":
+                    cx = 0.
                 last = self._last_y[index]
-                if pos.y <= gy < last and abs(pos.x - cx) < half_width:
+                if (pos.y <= gy < last and abs(pos.x - cx) < half_width
+                        and (kind != "bridge" or pos.z > 1.)):
                     self.gate[index] += 1
                     if self.gate[index] == len(GATES):
                         self.finish[index] = self.elapsed - dt * (gy - pos.y) / (last - pos.y)
@@ -68,24 +96,21 @@ class SpiderRaceComponent(PythonComponent):
 
         if self.finish[1] is None:
             pos = bot._body.transform.global_position
-            gate = self.gate[1]
-            cx, gy, _ = GATES[gate]
             if bot.status == "Down" or bot.status in GAIT_STALLED:
                 bot._recovery_requested = True
             elif bot.status in ("Parked", "Walking"):
-                # Aim beyond the gate to keep steering smooth as the body crosses its line.
-                # Leave room for the outside feet at each gate; spread out again at the line.
-                offset = LANE if gate == len(GATES)-1 else PASSING_OFFSET
-                desired = math.atan2(cx + offset - pos.x, max(1.5, pos.y - gy))
+                x, y, pace = self.driving_target(1, pos, bot.speed_limit)
+                desired = math.atan2(x - pos.x, max(1.5, pos.y - y))
                 bot.heading = bot._limit_heading(desired)
-                bot.speed = bot.speed_limit * max(.25, math.cos(wrap(desired - bot._forward_heading)))
+                bot.speed = pace * max(.25, math.cos(wrap(desired - bot._forward_heading)))
 
         if any(t is not None for t in self.finish):
             winner = min((t, i) for i, t in enumerate(self.finish) if t is not None)[1]
             self.result = f"{('YOU WIN', 'CPU WINS')[winner]}   {self.finish[winner]:.2f} s"
         else:
             lead = self._last_y[1] - self._last_y[0]
-            self.result = f"{'1/2' if lead >= 0 else '2/2'}    {self.elapsed:.1f} s"
+            distance = max(0., -self._last_y[0])
+            self.result = f"{'1/2' if lead >= 0 else '2/2'}    {distance:.0f}/{-GATES[-1][1]:.0f} m    {self.elapsed:.1f} s"
         if self.result != self._shown and self._board is not None:
             self._board.set_field("text", self.result)
             self._shown = self.result
