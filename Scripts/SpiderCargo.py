@@ -21,7 +21,6 @@ log = logging.getLogger(__name__)
 
 TRIPODS = np.array([0, 1, 1, 0, 0, 1])
 JOINT_NAMES = ("Coxa Yaw", "Hip Pitch", "Knee Pitch")
-LIMITS = np.radians([65., 85., 85.])
 DOCK_Y = -19.
 MAX_SPEED = 1.15
 SPEED_INCREMENT = .15
@@ -117,6 +116,8 @@ class SpiderCargoComponent(InputComponent):
                 femur_length=float(builder.femur_length),
                 tibia_length=float(builder.tibia_length + builder.foot_radius),
             ))
+        self._limits = np.radians([[joint.require_field("coordinate")[1:] for joint in leg]
+                                   for leg in self._rotators])
         self._geometry = tuple(geometries)
         self._nominal = np.radians([[servo.require_field("target_coordinate") for servo in leg]
                                     for leg in self._servos])
@@ -257,7 +258,7 @@ class SpiderCargoComponent(InputComponent):
             angles, _ = hierarchical_leg_step(
                 angles, local[None, :], geometry, nominal, damping=.03, posture_gain=0., max_step=.18,
             )
-            angles = np.clip(angles, -LIMITS, LIMITS)
+            angles = np.clip(angles, self._limits[index, :, 0], self._limits[index, :, 1])
         return np.linalg.norm(leg_forward(angles[0], geometry[0]) - local) < .035
 
     def _plan_ledge_steps(self, body: np.ndarray) -> dict[int, LedgeStep]:
@@ -346,7 +347,7 @@ class SpiderCargoComponent(InputComponent):
             self._angles, local, self._geometry, self._nominal, damping=.03,
             posture_gain=.05, max_step=.045,
         )
-        self._angles = np.clip(self._angles, -LIMITS, LIMITS)
+        self._angles = np.clip(self._angles, self._limits[:, :, 0], self._limits[:, :, 1])
         self._apply_angles(self._angles)
         self._ik_error_duration = self._ik_error_duration + dt if residual > .20 else 0.
         if self._ik_error_duration > .30:

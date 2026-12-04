@@ -227,9 +227,8 @@ def prepare_recovery_trial(body, recovery_pose):
     def prepare(entity):
         if entity["name"].endswith("Right Knee Pitch"):
             rotator = component(entity, "RotatorComponent")
-            rotator["coordinate"][0] *= -1.
-            a = math.radians(rotator["coordinate"][0])
-            entity["pose"]["rotation"] = [0., math.sin(a/2), 0., math.cos(a/2)]
+            rotator["coordinate"][0] = 0.
+            entity["pose"]["rotation"] = [0., 0., 0., 1.]
         if any(c["type"] == "FEMJointServoComponent" for c in entity["components"]):
             servo = component(entity, "FEMJointServoComponent")
             servo["position_control_enabled"] = False

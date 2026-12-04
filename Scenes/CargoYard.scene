@@ -541,6 +541,20 @@
                     }
                   },
                   {
+                    "source_id": "spider-front-left-coxa-yaw-limit",
+                    "type": "FEMJointLimitComponent",
+                    "data": {
+                      "enabled": true,
+                      "update_priority": 0.0,
+                      "fixed_update_priority": 0.0,
+                      "late_update_priority": 0.0,
+                      "minimum_enabled": true,
+                      "minimum_coordinate": -65.0,
+                      "maximum_enabled": true,
+                      "maximum_coordinate": 65.0
+                    }
+                  },
+                  {
                     "source_id": "spider-front-left-coxa-yaw-motor",
                     "type": "FEMArticulationMotorComponent",
                     "data": {
@@ -829,6 +843,20 @@
                             }
                           },
                           {
+                            "source_id": "spider-front-left-hip-pitch-limit",
+                            "type": "FEMJointLimitComponent",
+                            "data": {
+                              "enabled": true,
+                              "update_priority": 0.0,
+                              "fixed_update_priority": 0.0,
+                              "late_update_priority": 0.0,
+                              "minimum_enabled": true,
+                              "minimum_coordinate": -85.0,
+                              "maximum_enabled": true,
+                              "maximum_coordinate": 85.0
+                            }
+                          },
+                          {
                             "source_id": "spider-front-left-hip-pitch-motor",
                             "type": "FEMArticulationMotorComponent",
                             "data": {
@@ -1090,7 +1118,7 @@
                                       "coordinate": [
                                         -55.0,
                                         -85.0,
-                                        85.0
+                                        0.0
                                       ],
                                       "origin_position": [
                                         0.0,
@@ -1114,6 +1142,20 @@
                                         0.0
                                       ],
                                       "coordinate_scale": "0.017453292519943295"
+                                    }
+                                  },
+                                  {
+                                    "source_id": "spider-front-left-knee-pitch-limit",
+                                    "type": "FEMJointLimitComponent",
+                                    "data": {
+                                      "enabled": true,
+                                      "update_priority": 0.0,
+                                      "fixed_update_priority": 0.0,
+                                      "late_update_priority": 0.0,
+                                      "minimum_enabled": true,
+                                      "minimum_coordinate": -85.0,
+                                      "maximum_enabled": true,
+                                      "maximum_coordinate": 0.0
                                     }
                                   },
                                   {
@@ -1616,6 +1658,20 @@
                     }
                   },
                   {
+                    "source_id": "spider-front-right-coxa-yaw-limit",
+                    "type": "FEMJointLimitComponent",
+                    "data": {
+                      "enabled": true,
+                      "update_priority": 0.0,
+                      "fixed_update_priority": 0.0,
+                      "late_update_priority": 0.0,
+                      "minimum_enabled": true,
+                      "minimum_coordinate": -65.0,
+                      "maximum_enabled": true,
+                      "maximum_coordinate": 65.0
+                    }
+                  },
+                  {
                     "source_id": "spider-front-right-coxa-yaw-motor",
                     "type": "FEMArticulationMotorComponent",
                     "data": {
@@ -1904,6 +1960,20 @@
                             }
                           },
                           {
+                            "source_id": "spider-front-right-hip-pitch-limit",
+                            "type": "FEMJointLimitComponent",
+                            "data": {
+                              "enabled": true,
+                              "update_priority": 0.0,
+                              "fixed_update_priority": 0.0,
+                              "late_update_priority": 0.0,
+                              "minimum_enabled": true,
+                              "minimum_coordinate": -85.0,
+                              "maximum_enabled": true,
+                              "maximum_coordinate": 85.0
+                            }
+                          },
+                          {
                             "source_id": "spider-front-right-hip-pitch-motor",
                             "type": "FEMArticulationMotorComponent",
                             "data": {
@@ -2164,7 +2234,7 @@
                                       ],
                                       "coordinate": [
                                         55.0,
-                                        -85.0,
+                                        0.0,
                                         85.0
                                       ],
                                       "origin_position": [
@@ -2189,6 +2259,20 @@
                                         0.0
                                       ],
                                       "coordinate_scale": "0.017453292519943295"
+                                    }
+                                  },
+                                  {
+                                    "source_id": "spider-front-right-knee-pitch-limit",
+                                    "type": "FEMJointLimitComponent",
+                                    "data": {
+                                      "enabled": true,
+                                      "update_priority": 0.0,
+                                      "fixed_update_priority": 0.0,
+                                      "late_update_priority": 0.0,
+                                      "minimum_enabled": true,
+                                      "minimum_coordinate": 0.0,
+                                      "maximum_enabled": true,
+                                      "maximum_coordinate": 85.0
                                     }
                                   },
                                   {
@@ -2691,6 +2775,20 @@
                     }
                   },
                   {
+                    "source_id": "spider-middle-left-coxa-yaw-limit",
+                    "type": "FEMJointLimitComponent",
+                    "data": {
+                      "enabled": true,
+                      "update_priority": 0.0,
+                      "fixed_update_priority": 0.0,
+                      "late_update_priority": 0.0,
+                      "minimum_enabled": true,
+                      "minimum_coordinate": -65.0,
+                      "maximum_enabled": true,
+                      "maximum_coordinate": 65.0
+                    }
+                  },
+                  {
                     "source_id": "spider-middle-left-coxa-yaw-motor",
                     "type": "FEMArticulationMotorComponent",
                     "data": {
@@ -2979,6 +3077,20 @@
                             }
                           },
                           {
+                            "source_id": "spider-middle-left-hip-pitch-limit",
+                            "type": "FEMJointLimitComponent",
+                            "data": {
+                              "enabled": true,
+                              "update_priority": 0.0,
+                              "fixed_update_priority": 0.0,
+                              "late_update_priority": 0.0,
+                              "minimum_enabled": true,
+                              "minimum_coordinate": -85.0,
+                              "maximum_enabled": true,
+                              "maximum_coordinate": 85.0
+                            }
+                          },
+                          {
                             "source_id": "spider-middle-left-hip-pitch-motor",
                             "type": "FEMArticulationMotorComponent",
                             "data": {
@@ -3240,7 +3352,7 @@
                                       "coordinate": [
                                         -55.0,
                                         -85.0,
-                                        85.0
+                                        0.0
                                       ],
                                       "origin_position": [
                                         0.0,
@@ -3264,6 +3376,20 @@
                                         0.0
                                       ],
                                       "coordinate_scale": "0.017453292519943295"
+                                    }
+                                  },
+                                  {
+                                    "source_id": "spider-middle-left-knee-pitch-limit",
+                                    "type": "FEMJointLimitComponent",
+                                    "data": {
+                                      "enabled": true,
+                                      "update_priority": 0.0,
+                                      "fixed_update_priority": 0.0,
+                                      "late_update_priority": 0.0,
+                                      "minimum_enabled": true,
+                                      "minimum_coordinate": -85.0,
+                                      "maximum_enabled": true,
+                                      "maximum_coordinate": 0.0
                                     }
                                   },
                                   {
@@ -3766,6 +3892,20 @@
                     }
                   },
                   {
+                    "source_id": "spider-middle-right-coxa-yaw-limit",
+                    "type": "FEMJointLimitComponent",
+                    "data": {
+                      "enabled": true,
+                      "update_priority": 0.0,
+                      "fixed_update_priority": 0.0,
+                      "late_update_priority": 0.0,
+                      "minimum_enabled": true,
+                      "minimum_coordinate": -65.0,
+                      "maximum_enabled": true,
+                      "maximum_coordinate": 65.0
+                    }
+                  },
+                  {
                     "source_id": "spider-middle-right-coxa-yaw-motor",
                     "type": "FEMArticulationMotorComponent",
                     "data": {
@@ -4054,6 +4194,20 @@
                             }
                           },
                           {
+                            "source_id": "spider-middle-right-hip-pitch-limit",
+                            "type": "FEMJointLimitComponent",
+                            "data": {
+                              "enabled": true,
+                              "update_priority": 0.0,
+                              "fixed_update_priority": 0.0,
+                              "late_update_priority": 0.0,
+                              "minimum_enabled": true,
+                              "minimum_coordinate": -85.0,
+                              "maximum_enabled": true,
+                              "maximum_coordinate": 85.0
+                            }
+                          },
+                          {
                             "source_id": "spider-middle-right-hip-pitch-motor",
                             "type": "FEMArticulationMotorComponent",
                             "data": {
@@ -4314,7 +4468,7 @@
                                       ],
                                       "coordinate": [
                                         55.0,
-                                        -85.0,
+                                        0.0,
                                         85.0
                                       ],
                                       "origin_position": [
@@ -4339,6 +4493,20 @@
                                         0.0
                                       ],
                                       "coordinate_scale": "0.017453292519943295"
+                                    }
+                                  },
+                                  {
+                                    "source_id": "spider-middle-right-knee-pitch-limit",
+                                    "type": "FEMJointLimitComponent",
+                                    "data": {
+                                      "enabled": true,
+                                      "update_priority": 0.0,
+                                      "fixed_update_priority": 0.0,
+                                      "late_update_priority": 0.0,
+                                      "minimum_enabled": true,
+                                      "minimum_coordinate": 0.0,
+                                      "maximum_enabled": true,
+                                      "maximum_coordinate": 85.0
                                     }
                                   },
                                   {
@@ -4841,6 +5009,20 @@
                     }
                   },
                   {
+                    "source_id": "spider-rear-left-coxa-yaw-limit",
+                    "type": "FEMJointLimitComponent",
+                    "data": {
+                      "enabled": true,
+                      "update_priority": 0.0,
+                      "fixed_update_priority": 0.0,
+                      "late_update_priority": 0.0,
+                      "minimum_enabled": true,
+                      "minimum_coordinate": -65.0,
+                      "maximum_enabled": true,
+                      "maximum_coordinate": 65.0
+                    }
+                  },
+                  {
                     "source_id": "spider-rear-left-coxa-yaw-motor",
                     "type": "FEMArticulationMotorComponent",
                     "data": {
@@ -5129,6 +5311,20 @@
                             }
                           },
                           {
+                            "source_id": "spider-rear-left-hip-pitch-limit",
+                            "type": "FEMJointLimitComponent",
+                            "data": {
+                              "enabled": true,
+                              "update_priority": 0.0,
+                              "fixed_update_priority": 0.0,
+                              "late_update_priority": 0.0,
+                              "minimum_enabled": true,
+                              "minimum_coordinate": -85.0,
+                              "maximum_enabled": true,
+                              "maximum_coordinate": 85.0
+                            }
+                          },
+                          {
                             "source_id": "spider-rear-left-hip-pitch-motor",
                             "type": "FEMArticulationMotorComponent",
                             "data": {
@@ -5390,7 +5586,7 @@
                                       "coordinate": [
                                         -55.0,
                                         -85.0,
-                                        85.0
+                                        0.0
                                       ],
                                       "origin_position": [
                                         0.0,
@@ -5414,6 +5610,20 @@
                                         0.0
                                       ],
                                       "coordinate_scale": "0.017453292519943295"
+                                    }
+                                  },
+                                  {
+                                    "source_id": "spider-rear-left-knee-pitch-limit",
+                                    "type": "FEMJointLimitComponent",
+                                    "data": {
+                                      "enabled": true,
+                                      "update_priority": 0.0,
+                                      "fixed_update_priority": 0.0,
+                                      "late_update_priority": 0.0,
+                                      "minimum_enabled": true,
+                                      "minimum_coordinate": -85.0,
+                                      "maximum_enabled": true,
+                                      "maximum_coordinate": 0.0
                                     }
                                   },
                                   {
@@ -5916,6 +6126,20 @@
                     }
                   },
                   {
+                    "source_id": "spider-rear-right-coxa-yaw-limit",
+                    "type": "FEMJointLimitComponent",
+                    "data": {
+                      "enabled": true,
+                      "update_priority": 0.0,
+                      "fixed_update_priority": 0.0,
+                      "late_update_priority": 0.0,
+                      "minimum_enabled": true,
+                      "minimum_coordinate": -65.0,
+                      "maximum_enabled": true,
+                      "maximum_coordinate": 65.0
+                    }
+                  },
+                  {
                     "source_id": "spider-rear-right-coxa-yaw-motor",
                     "type": "FEMArticulationMotorComponent",
                     "data": {
@@ -6204,6 +6428,20 @@
                             }
                           },
                           {
+                            "source_id": "spider-rear-right-hip-pitch-limit",
+                            "type": "FEMJointLimitComponent",
+                            "data": {
+                              "enabled": true,
+                              "update_priority": 0.0,
+                              "fixed_update_priority": 0.0,
+                              "late_update_priority": 0.0,
+                              "minimum_enabled": true,
+                              "minimum_coordinate": -85.0,
+                              "maximum_enabled": true,
+                              "maximum_coordinate": 85.0
+                            }
+                          },
+                          {
                             "source_id": "spider-rear-right-hip-pitch-motor",
                             "type": "FEMArticulationMotorComponent",
                             "data": {
@@ -6464,7 +6702,7 @@
                                       ],
                                       "coordinate": [
                                         55.0,
-                                        -85.0,
+                                        0.0,
                                         85.0
                                       ],
                                       "origin_position": [
@@ -6489,6 +6727,20 @@
                                         0.0
                                       ],
                                       "coordinate_scale": "0.017453292519943295"
+                                    }
+                                  },
+                                  {
+                                    "source_id": "spider-rear-right-knee-pitch-limit",
+                                    "type": "FEMJointLimitComponent",
+                                    "data": {
+                                      "enabled": true,
+                                      "update_priority": 0.0,
+                                      "fixed_update_priority": 0.0,
+                                      "late_update_priority": 0.0,
+                                      "minimum_enabled": true,
+                                      "minimum_coordinate": 0.0,
+                                      "maximum_enabled": true,
+                                      "maximum_coordinate": 85.0
                                     }
                                   },
                                   {
@@ -6991,6 +7243,20 @@
                     }
                   },
                   {
+                    "source_id": "spider-left-arm-shoulder-limit",
+                    "type": "FEMJointLimitComponent",
+                    "data": {
+                      "enabled": true,
+                      "update_priority": 0.0,
+                      "fixed_update_priority": 0.0,
+                      "late_update_priority": 0.0,
+                      "minimum_enabled": true,
+                      "minimum_coordinate": -85.0,
+                      "maximum_enabled": true,
+                      "maximum_coordinate": 85.0
+                    }
+                  },
+                  {
                     "source_id": "spider-left-arm-shoulder-motor",
                     "type": "FEMArticulationMotorComponent",
                     "data": {
@@ -7276,6 +7542,20 @@
                                 0.0
                               ],
                               "coordinate_scale": "0.017453292519943295"
+                            }
+                          },
+                          {
+                            "source_id": "spider-left-arm-elbow-limit",
+                            "type": "FEMJointLimitComponent",
+                            "data": {
+                              "enabled": true,
+                              "update_priority": 0.0,
+                              "fixed_update_priority": 0.0,
+                              "late_update_priority": 0.0,
+                              "minimum_enabled": true,
+                              "minimum_coordinate": -85.0,
+                              "maximum_enabled": true,
+                              "maximum_coordinate": 85.0
                             }
                           },
                           {
@@ -7658,6 +7938,20 @@
                     }
                   },
                   {
+                    "source_id": "spider-right-arm-shoulder-limit",
+                    "type": "FEMJointLimitComponent",
+                    "data": {
+                      "enabled": true,
+                      "update_priority": 0.0,
+                      "fixed_update_priority": 0.0,
+                      "late_update_priority": 0.0,
+                      "minimum_enabled": true,
+                      "minimum_coordinate": -85.0,
+                      "maximum_enabled": true,
+                      "maximum_coordinate": 85.0
+                    }
+                  },
+                  {
                     "source_id": "spider-right-arm-shoulder-motor",
                     "type": "FEMArticulationMotorComponent",
                     "data": {
@@ -7943,6 +8237,20 @@
                                 0.0
                               ],
                               "coordinate_scale": "0.017453292519943295"
+                            }
+                          },
+                          {
+                            "source_id": "spider-right-arm-elbow-limit",
+                            "type": "FEMJointLimitComponent",
+                            "data": {
+                              "enabled": true,
+                              "update_priority": 0.0,
+                              "fixed_update_priority": 0.0,
+                              "late_update_priority": 0.0,
+                              "minimum_enabled": true,
+                              "minimum_coordinate": -85.0,
+                              "maximum_enabled": true,
+                              "maximum_coordinate": 85.0
                             }
                           },
                           {

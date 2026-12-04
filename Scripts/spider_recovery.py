@@ -5,59 +5,65 @@ from collections import deque
 import numpy as np
 
 
-# Rows follow LEG_LABELS, then left and right arm. Leg values are yaw, hip,
-# knee in degrees and arm values are shoulder, elbow. Both sets are expressed
-# for the right side down, with timing tuned in the native cargo scene.
-BRACE_RIGHT = (
-    (-65., 28.36, 85.), (-65., 85., 14.53),
-    (36.73, 28.83, 85.), (-65., 79.74, 1.99),
-    (65., -28.36, 85.), (-65., 85., 14.53),
-    (76.07, -2.52), (-22.48, 41.16),
+# Rows follow LEG_LABELS (yaw, hip, knee), then the two arms (shoulder, elbow).
+# Angles are degrees. Each phase specifies travel and hold time in seconds.
+# The first pose braces the limbs before the push, so the roll can start
+# from different passive leg configurations after impact.
+RIGHT_ROLL = (
+    ((
+        (65., -10., -63.), (-65., -34., 55.),
+        (0., -35., -47.), (0., 10., 7.),
+        (-65., -10., -63.), (65., -34., 55.),
+        (-58., 72.), (-58., 72.),
+    ), .55, .4),
+    ((
+        (-20.24, 51.56, 0.0), (16.2, -79.52, 0.0),
+        (-15.84, 59.69, -68.27), (34.95, -85.0, 0.0),
+        (14.06, 62.03, -59.03), (-53.52, -7.0, 0.0),
+        (63.25, -0.97), (67.05, -81.0),
+    ), 0.2026, 0.15),
+    ((
+        (-3.71, -85.0, -26.74), (-1.98, 61.61, 65.02),
+        (-5.7, -32.71, -50.01), (44.83, 48.32, 59.18),
+        (42.3, -77.36, -44.15), (36.03, 77.8, 85.0),
+        (-85.0, 44.37), (37.68, -85.0),
+    ), 0.3539, 0.2),
+    ((
+        (-65.0, -39.18, -57.5), (-4.71, 55.39, 0.0),
+        (-6.75, 35.61, -85.0), (4.16, 83.33, 0.0),
+        (32.21, -78.8, -36.11), (-29.91, 13.99, 33.54),
+        (-49.73, 48.72), (33.71, -85.0),
+    ), 0.5973, 0.2),
 )
-ROLL_RIGHT = (
-    (-65., 20.07, 78.20), (15.79, 85., 85.),
-    (35.64, 19.29, 78.20), (15.79, 85., 83.22),
-    (65., -20.07, 78.20), (15.79, 85., 85.),
-    (-.13, 60.74), (51.63, 72.48),
-)
-BRACE_LEFT = (
-    (-15.74, -51.136, 28.691), (-65., 85., 16.89),
-    (61.78, 65., 6.664), (-65., 85., 2.36),
-    (31.014, 37.09, 38.003), (-65., 85., -1.012),
-    (74.227, -2.272), (-14.438, 74.36),
-)
-ROLL_LEFT = (
-    (-8.026, 20.31, 28.88), (63.981, 69.91, 84.252),
-    (44.94, 65., 36.679), (59.74, 58.15, 53.528),
-    (5.441, -20.31, 28.88), (55.95, 69.17, 75.99),
-    (33.07, 36.156), (12.875, 68.311),
-)
+RIGHT_RISE = (2., .8)
 
-
-# Loaded spider on its back. Three measured servo poses shift the support
-# from the cargo box to the limbs before handing off to side recovery.
-# Same row order and axes as the side poses above. Motion durations are
-# aligned to the cargo controller's 8 ms update interval.
 BACK_ROLL = (
     ((
-        (-62.7431, 73.1067, -73.4212), (45.4605, 79.9447, -21.4776),
-        (31.8025, 18.1411, 0.5097), (26.8543, 54.0868, 54.7789),
-        (37.5998, 80.4973, -18.0926), (-53.1208, 51.1709, 81.8453),
-        (18.3896, -19.876), (-4.7659, 2.2862),
-    ), 0.144, 0.0),
+        (40., 85., -7.), (-40., -85., 7.),
+        (0., 85., -7.), (0., -85., 7.),
+        (-40., 85., -7.), (40., -85., 7.),
+        (-58., 72.), (-58., 72.),
+    ), .48, .50),
     ((
-        (65.0, -1.7124, -74.8891), (-58.9542, 33.5897, 67.1286),
-        (-59.9989, -23.1251, 10.1277), (27.7611, 50.8258, 33.8196),
-        (52.1433, -7.9155, -81.6059), (18.4462, 32.2007, 43.7321),
-        (-11.5869, -7.7674), (-38.5511, -85.0),
-    ), 0.44, 0.0),
+        (57.09, -49.06, -17.83), (47.45, -41.73, 17.65),
+        (-5.03, -46.1, -81.36), (30.8, -2.73, 56.29),
+        (-1.09, -65.03, -48.84), (-48.95, -26.61, 83.0),
+        (17.2, 23.42), (7.59, 33.95),
+    ), 0.1712, 0.15),
     ((
-        (59.1965, -33.9707, -67.2962), (-34.3709, 69.0926, 8.5183),
-        (-2.9123, -84.7997, -64.922), (-33.967, -21.2067, 78.0729),
-        (65.0, -75.3934, -78.8792), (-26.5204, -0.8155, -83.7771),
-        (-34.9082, 45.476), (-24.2016, -15.7867),
-    ), 0.928, 0.21),
+        (-29.67, -32.72, -74.28), (-18.53, 68.98, 67.26),
+        (-6.57, -66.4, -3.44), (-62.13, -4.05, 76.98),
+        (64.34, -2.35, -57.22), (65.0, -18.73, 30.88),
+        (43.67, -55.18), (-30.45, -47.62),
+    ), 0.4363, 0.2),
+    ((
+        (-52.82, 10.1, -82.46), (-20.76, 30.09, 3.2),
+        (-8.3, 77.48, -62.56), (16.6, 36.39, 85.0),
+        (52.59, -73.53, -63.4), (-17.44, 53.47, 66.39),
+        (70.57, 27.8), (-4.76, -35.91),
+    ), 0.8722, 0.2),
 )
+BACK_RISE = (1.67, .53)
 
 
 def servo_targets(pose, mirror):
@@ -87,38 +93,20 @@ class SpiderRecovery:
         for servo in self._servos:
             servo.set_field("position_control_enabled", True)
             servo.set_field("velocity_gain", 10.)
-        self._rolling_from_back = body[2, 2] < -.85
-        if self._rolling_from_back:
-            mirror = body[2, 0] < -.05
-            self._phases = deque((servo_targets(pose, mirror), duration, hold)
-                                 for pose, duration, hold in BACK_ROLL)
-        else:
-            self._plan_side_roll(body)
+        from_back = body[2, 2] < -.5
+        poses = BACK_ROLL if from_back else RIGHT_ROLL
+        self._rise_duration, self._roll_threshold = BACK_RISE if from_back else RIGHT_RISE
+        mirror = body[2, 0] < -.05 if from_back else body[2, 0] > 0.
+        if body[2, 2] >= .65:
+            poses = ()  # Already belly-down. Extend directly into the stance.
+        self._phases = deque((servo_targets(pose, mirror), duration, hold)
+                             for pose, duration, hold in poses)
         self._elapsed = 0.
         self._steady = 0.
         self._target = None
         self._rising = False
 
-    def _plan_side_roll(self, body):
-        left_down = body[2, 0] > 0.
-        brace, roll = (BRACE_LEFT, ROLL_LEFT) if left_down else (BRACE_RIGHT, ROLL_RIGHT)
-        self._roll_threshold = .559 if left_down else .515
-        self._rise_duration = 1.9 if left_down else 1.613
-        self._phases = deque()
-        if body[2, 2] < .65:
-            timings = ((.956, .129), (.859, .216)) if left_down else ((.982, .196), (.589, .084))
-            for pose, (duration, hold) in zip((brace, roll), timings):
-                self._phases.append((servo_targets(pose, left_down), duration, hold))
-
     def update(self, dt, body, supported):
-        if (self._rolling_from_back and not self._phases and self._target is not None
-                and self._elapsed + .5 * dt >= self._duration + self._hold):
-            self._rolling_from_back = False
-            if body[2, 2] < -.35:
-                return "failed"
-            self._plan_side_roll(body)
-            self._target = None
-
         if self._rising:
             self._steady = self._steady + dt if supported else 0.
             if self._steady >= .3 and self._elapsed >= self._duration:
@@ -126,7 +114,7 @@ class SpiderRecovery:
             if self._elapsed >= self._duration + 1.8:
                 return "failed"
         else:
-            if not self._rolling_from_back and body[2, 2] > self._roll_threshold:
+            if body[2, 2] > self._roll_threshold:
                 self._phases.clear()
                 self._target = None
             if self._target is None or self._elapsed + .5 * dt >= self._duration + self._hold:

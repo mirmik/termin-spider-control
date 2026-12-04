@@ -153,6 +153,7 @@ class SpiderPoseIKComponent(PythonComponent):
         self._base_position = body_matrix[:3, 3].copy()
 
         coordinates = []
+        limits = []
         anchors = []
         geometries = []
         servos = []
@@ -163,13 +164,16 @@ class SpiderPoseIKComponent(PythonComponent):
             foot_contact = entities[f"{label} Foot Contact"]
             joint_entities = (coxa, hip, knee)
             joint_coordinates = []
+            joint_limits = []
             joint_servos = []
             for joint in joint_entities:
                 rotator = joint.get_tc_component("RotatorComponent")
                 servo = joint.get_tc_component("FEMJointServoComponent")
                 if rotator is None or servo is None:
                     raise RuntimeError(f"Incomplete joint components on {joint.name}")
-                joint_coordinates.append(self._bounded_value(rotator.get_field("coordinate")))
+                value, lower, upper = rotator.require_field("coordinate")
+                joint_coordinates.append(value)
+                joint_limits.append([lower, upper])
                 joint_servos.append(servo)
 
             origin = np.asarray(
@@ -178,6 +182,7 @@ class SpiderPoseIKComponent(PythonComponent):
             )
             side = -1.0 if "Left" in label else 1.0
             coordinates.append(np.radians(joint_coordinates))
+            limits.append(joint_limits)
             anchors.append(self._position(foot_contact))
             geometries.append(
                 LegGeometry(
@@ -190,6 +195,7 @@ class SpiderPoseIKComponent(PythonComponent):
             )
             servos.append(tuple(joint_servos))
 
+        self._limits = np.radians(limits)
         self._coordinates = np.asarray(coordinates, dtype=float)
         self._nominal_coordinates = self._coordinates.copy()
         self._anchors = np.asarray(anchors, dtype=float)
@@ -238,8 +244,7 @@ class SpiderPoseIKComponent(PythonComponent):
             max_step=math.radians(0.5),
         )
 
-        limits = np.radians(np.array([[-65.0, 65.0], [-85.0, 85.0], [-85.0, 85.0]]))
-        self._coordinates = np.clip(self._coordinates, limits[:, 0], limits[:, 1])
+        self._coordinates = np.clip(self._coordinates, self._limits[:, :, 0], self._limits[:, :, 1])
         for leg_index, leg_servos in enumerate(self._servos):
             for joint_index, servo in enumerate(leg_servos):
                 servo.set_field(
@@ -268,9 +273,3 @@ class SpiderPoseIKComponent(PythonComponent):
         if hasattr(value, "x"):
             return np.array([value.x, value.y, value.z], dtype=float)
         return np.asarray(value, dtype=float)
-
-    @staticmethod
-    def _bounded_value(value) -> float:
-        if isinstance(value, (list, tuple)):
-            return float(value[0])
-        return float(value)

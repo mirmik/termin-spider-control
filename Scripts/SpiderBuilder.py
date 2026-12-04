@@ -298,7 +298,7 @@ class SpiderBuilderComponent(PythonComponent):
             [0.0, 0.0, -self.femur_length * 0.5],
             [0.0, 1.0, 0.0],
             hip_pitch * side,
-            [-85.0, 85.0],
+            [-85.0, 0.0] if side < 0 else [0.0, 85.0],
             80.0,
         )
         tibia = knee.create_child(name=f"{label} Tibia")
@@ -445,6 +445,13 @@ class SpiderBuilderComponent(PythonComponent):
                 "coordinate_scale": DEG_TO_RAD,
             },
             f"{key}-rotator",
+        )
+        self._add_component(
+            joint,
+            "FEMJointLimitComponent",
+            {"enabled": True, "minimum_enabled": True, "minimum_coordinate": limits[0],
+             "maximum_enabled": True, "maximum_coordinate": limits[1]},
+            f"{key}-limit",
         )
         self._add_component(
             joint,

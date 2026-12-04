@@ -83,8 +83,13 @@ def export(source, destination):
             scale = float(r["coordinate_scale"])
             frame = ET.SubElement(parent, "body", name=name, **transform(entity))
             # The serialized quaternion already contains q0. ref gives q its absolute reading.
-            # Rotator inspector bounds are not physical stops without a FEMJointLimitComponent.
-            ET.SubElement(frame, "joint", name=name, axis=numbers(r["axis"]), ref=str(scale*r["coordinate"][0]))
+            joint = ET.SubElement(frame, "joint", name=name, axis=numbers(r["axis"]),
+                                  ref=str(scale*r["coordinate"][0]))
+            if "FEMJointLimitComponent" in kinds:
+                stops = component(entity, "FEMJointLimitComponent")
+                if stops["enabled"] and stops["minimum_enabled"] and stops["maximum_enabled"]:
+                    joint.set("range", numbers([scale*stops["minimum_coordinate"],
+                                                scale*stops["maximum_coordinate"]]))
             link, = entity["children"]
             inertia(frame, link, **transform(link))
             kp, kd = s["position_gain"], s["velocity_gain"]
