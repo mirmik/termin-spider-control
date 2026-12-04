@@ -20,6 +20,11 @@ RECOVERY_TILTS = {"right": 90, "left": -90, "belly": 70}
 YARD_DOCK_Y = -27.
 YARD_WAYPOINTS = ((.9, -4.5), (0., -9.), (0., -21.5), (-.6, -24.3))
 BRIDGE_HEIGHT = .42
+STAGING_CRATES = (
+    ("Staging crate 1", (4.5, -3.1, .31)),
+    ("Staging crate 2", (5.35, -3.55, .31)),
+    ("Staging crate 3", (4.5, -3.1, .93)),
+)
 
 
 def component(entity, name):
@@ -175,9 +180,6 @@ def build_yard(scene, ground, camera, light):
         ("Spare parts crate", (3.75, -7.1, .53), (2.15, 1.45, 1.06), "YardWood"),
         ("Dispatch barricade", (2.65, -23.4, .44), (1.20, 2.55, .88), "Arm"),
         ("Service bench", (-7.00, -26., .41), (1.0, 1.6, .82), "YardWood"),
-        ("Staging crate 1", (4.5, -3.1, .31), (.66, .64, .62), "YardWood"),
-        ("Staging crate 2", (5.35, -3.55, .31), (.66, .64, .62), "YardWood"),
-        ("Staging crate 3", (4.5, -3.1, .93), (.66, .64, .62), "YardWood"),
         ("Dispatch crate", (-4.7, -25.3, .31), (.80, .72, .62), "YardWood"),
         ("Dock bumper", (0., -30.6, .31), (4.4, .48, .62), "YardSteel"),
         ("West fence", (-8.35, -13.5, .45), (.3, 40., .9), "YardSteel"),
@@ -185,6 +187,19 @@ def build_yard(scene, ground, camera, light):
     )
     for name, center, size, material in static_objects:
         entities.append(box(ground, name, center, size, material, collision=True, cast_shadow=True))
+
+    size = (.66, .64, .62)
+    mass = 1.
+    width, length, height = size
+    inertia = [mass * (a*a + b*b) / 12 for a, b in ((length, height), (width, height), (width, length))]
+    for name, center in STAGING_CRATES:
+        crate = box(ground, name, center, size, "YardWood", collision=True, cast_shadow=True)
+        crate["components"].append({
+            "source_id": f"{crate['uuid']}-FEMRigidBodyComponent",
+            "type": "FEMRigidBodyComponent",
+            "data": {"mass": mass, "inertia_diagonal": inertia},
+        })
+        entities.append(crate)
 
 
 def add_link_colliders(entity, ground):
@@ -223,6 +238,11 @@ def prepare_recovery_trial(body, recovery_pose):
 
 def check(package, route, pace, recovery_pose=None):
     from termin.player.headless import HeadlessRuntime
+
+    if route == "yard-crates":
+        generator = next(entity for entity in package["scene"]["entities"] if entity["name"] == "Spider Generator")
+        # Start on the receiving apron with the right front foot in line with a crate.
+        generator["children"][0]["pose"]["position"][:2] = [4.25, -.5]
 
     cache = ROOT / ".termin"
     cache.mkdir(exist_ok=True)
@@ -285,6 +305,42 @@ def check_recovery(runtime, recovery_pose, body, world, controller):
     print(f"recovery {recovery_pose}: {duration:.2f} s, then walked {moved:.2f} m")
 
 
+def check_staging_crates(runtime, world, controller, pace):
+    from termin.physics_fem import FEMRigidBodyComponent
+
+    crates = {}
+    for name, center in STAGING_CRATES:
+        crate = runtime.scene.find_entity_by_name(name)
+        rigid = crate.get_component(FEMRigidBodyComponent)
+        if rigid is None or not rigid.initialized:
+            raise RuntimeError(f"{name}: dynamic body did not initialize")
+        crates[name] = (crate, rigid, center)
+
+    for _ in range(2500):
+        runtime.step(.001)
+    if not world.telemetry.initialized or controller.status != "Parked":
+        raise RuntimeError(f"Staging area did not settle: {controller.status}")
+    for name, (crate, rigid, center) in crates.items():
+        xyz = position(crate)
+        velocity = rigid.velocity_local.lin
+        if np.linalg.norm(xyz - center) > .02 or math.hypot(velocity.x, velocity.y, velocity.z) > .02:
+            raise RuntimeError(f"{name}: did not settle at its staging position; position {xyz.round(3)}")
+
+    name = "Staging crate 2"
+    crate, _, _ = crates[name]
+    initial_y = position(crate)[1]
+    controller.speed = pace
+    for _ in range(12000):
+        runtime.step(.001)
+        if not world.telemetry.initialized or controller.status in ("IK stalled", "Touchdown stalled", "Down"):
+            raise RuntimeError(f"Staging push stopped: {controller.status}")
+        distance = initial_y - position(crate)[1]
+        if controller.status == "Walking" and distance >= .15:
+            print(f"yard-crates: all three crates settled; {name} pushed {distance:.2f} m")
+            return
+    raise RuntimeError(f"Staging crate push moved {distance:.2f} m; expected at least 0.15 m")
+
+
 def check_runtime(runtime, route, pace, recovery_pose):
     from termin.physics_fem import FEMPhysicsWorldComponent
 
@@ -298,6 +354,8 @@ def check_runtime(runtime, route, pace, recovery_pose):
         raise RuntimeError("Cargo controller failed to load")
     if route == "recovery":
         return check_recovery(runtime, recovery_pose, body, world, controller)
+    if route == "yard-crates":
+        return check_staging_crates(runtime, world, controller, pace)
     waypoints = [(0., YARD_DOCK_Y if route == "yard" else DOCK_Y)]
     if route == "bypass":
         waypoints = [(5.7, -4.), (5.7, -15.5)] + waypoints
@@ -337,7 +395,7 @@ def check_runtime(runtime, route, pace, recovery_pose):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--check", choices=("direct", "bypass", "yard", "recovery"))
+    parser.add_argument("--check", choices=("direct", "bypass", "yard", "yard-crates", "recovery"))
     parser.add_argument("--pace", type=float, help="Target speed in m/s for a route check")
     scene_kind = parser.add_mutually_exclusive_group()
     scene_kind.add_argument("--side-trial", action="store_true")
@@ -357,8 +415,8 @@ def main():
     elif args.check == "recovery":
         check(cargo_scene(args.recovery_pose), args.check, 0., args.recovery_pose)
     elif args.check:
-        default_pace = .35 if args.check == "yard" else .20
-        check(cargo_scene(yard=args.check == "yard"), args.check,
+        default_pace = {"yard": .35, "yard-crates": .30}.get(args.check, .20)
+        check(cargo_scene(yard=args.check in ("yard", "yard-crates")), args.check,
               args.pace if args.pace is not None else default_pace)
     else:
         recovery_pose = (args.recovery_pose or "right") if args.side_trial else None
