@@ -16,7 +16,7 @@ sys.path.insert(0, str(ROOT))
 
 from Scripts.SpiderCargo import DOCK_Y, LEG_LABELS, MAX_SPEED, RIDGES, course_height, position, wrap
 
-RECOVERY_TILTS = {"right": 90, "left": -90, "belly": 70}
+RECOVERY_TILTS = {"right": 90, "left": -90, "belly": 70, "back": 180}
 YARD_DOCK_Y = -27.
 YARD_WAYPOINTS = ((.9, -4.5), (0., -9.), (0., -21.5), (-.6, -24.3))
 BRIDGE_HEIGHT = .42
@@ -277,11 +277,21 @@ def check_recovery(runtime, recovery_pose, body, world, controller):
         raise RuntimeError(f"{recovery_pose}: robot did not land on the expected side")
     if recovery_pose == "belly" and pose[2, 2] < .65:
         raise RuntimeError("belly: robot did not land upright")
+    if recovery_pose == "back":
+        from termin.physics_fem import FEMRigidBodyComponent
+
+        velocity = body.get_component(FEMRigidBodyComponent).velocity_local
+        speed = math.hypot(velocity.lin.x, velocity.lin.y, velocity.lin.z)
+        spin = math.hypot(velocity.ang.x, velocity.ang.y, velocity.ang.z)
+        if pose[2, 2] > -.85 or speed > .05 or spin > .10:
+            raise RuntimeError(f"back: robot did not settle on its back (up {pose[2, 2]:.2f}, "
+                               f"speed {speed:.2f} m/s, spin {spin:.2f} rad/s)")
     event = SimpleNamespace(action=Action.PRESS.value, key=Key.R.value, handled=False)
     controller.on_key(event)
     assert event.handled
     time_of_command = controller.elapsed
     feet = [runtime.scene.find_entity_by_name(f"{label} Foot Contact") for label in LEG_LABELS]
+    minimum_supports = len(feet) if recovery_pose == "back" else 5
     steady = 0
     for _ in range(7500):
         runtime.step(.001)
@@ -293,7 +303,7 @@ def check_recovery(runtime, recovery_pose, body, world, controller):
         if standing:
             tips = (position(foot) for foot in feet)
             standing = sum(abs(z - controller._tip_radius - course_height(x, y)) < .035
-                           for x, y, z in tips) >= 5
+                           for x, y, z in tips) >= minimum_supports
         steady = steady + 1 if standing else 0
         if steady >= 500:
             break
@@ -466,7 +476,14 @@ def main():
     else:
         recovery_pose = (args.recovery_pose or "right") if args.side_trial else None
         package = cargo_scene(recovery_pose, yard=args.yard)
-        name = "CargoYard.scene" if args.yard else "CargoSideTrial.scene" if recovery_pose else "CargoRun.scene"
+        if args.yard:
+            name = "CargoYard.scene"
+        elif recovery_pose == "back":
+            name = "CargoBackTrial.scene"
+        elif recovery_pose:
+            name = "CargoSideTrial.scene"
+        else:
+            name = "CargoRun.scene"
         output = args.output or ROOT / "Scenes" / name
         output.write_text(json.dumps(package, indent=2) + "\n")
         print(output)

@@ -34,6 +34,32 @@ ROLL_LEFT = (
 )
 
 
+# Loaded spider on its back. Three measured servo poses shift the support
+# from the cargo box to the limbs before handing off to side recovery.
+# Same row order and axes as the side poses above. Motion durations are
+# aligned to the cargo controller's 8 ms update interval.
+BACK_ROLL = (
+    ((
+        (-62.7431, 73.1067, -73.4212), (45.4605, 79.9447, -21.4776),
+        (31.8025, 18.1411, 0.5097), (26.8543, 54.0868, 54.7789),
+        (37.5998, 80.4973, -18.0926), (-53.1208, 51.1709, 81.8453),
+        (18.3896, -19.876), (-4.7659, 2.2862),
+    ), 0.144, 0.0),
+    ((
+        (65.0, -1.7124, -74.8891), (-58.9542, 33.5897, 67.1286),
+        (-59.9989, -23.1251, 10.1277), (27.7611, 50.8258, 33.8196),
+        (52.1433, -7.9155, -81.6059), (18.4462, 32.2007, 43.7321),
+        (-11.5869, -7.7674), (-38.5511, -85.0),
+    ), 0.44, 0.0),
+    ((
+        (59.1965, -33.9707, -67.2962), (-34.3709, 69.0926, 8.5183),
+        (-2.9123, -84.7997, -64.922), (-33.967, -21.2067, 78.0729),
+        (65.0, -75.3934, -78.8792), (-26.5204, -0.8155, -83.7771),
+        (-34.9082, 45.476), (-24.2016, -15.7867),
+    ), 0.928, 0.21),
+)
+
+
 def servo_targets(pose, mirror):
     legs = np.array(pose[:6]).reshape(3, 2, 3)
     arms = np.array(pose[6:])
@@ -61,6 +87,19 @@ class SpiderRecovery:
         for servo in self._servos:
             servo.set_field("position_control_enabled", True)
             servo.set_field("velocity_gain", 10.)
+        self._rolling_from_back = body[2, 2] < -.85
+        if self._rolling_from_back:
+            mirror = body[2, 0] < -.05
+            self._phases = deque((servo_targets(pose, mirror), duration, hold)
+                                 for pose, duration, hold in BACK_ROLL)
+        else:
+            self._plan_side_roll(body)
+        self._elapsed = 0.
+        self._steady = 0.
+        self._target = None
+        self._rising = False
+
+    def _plan_side_roll(self, body):
         left_down = body[2, 0] > 0.
         brace, roll = (BRACE_LEFT, ROLL_LEFT) if left_down else (BRACE_RIGHT, ROLL_RIGHT)
         self._roll_threshold = .559 if left_down else .515
@@ -70,12 +109,16 @@ class SpiderRecovery:
             timings = ((.956, .129), (.859, .216)) if left_down else ((.982, .196), (.589, .084))
             for pose, (duration, hold) in zip((brace, roll), timings):
                 self._phases.append((servo_targets(pose, left_down), duration, hold))
-        self._elapsed = 0.
-        self._steady = 0.
-        self._target = None
-        self._rising = False
 
     def update(self, dt, body, supported):
+        if (self._rolling_from_back and not self._phases and self._target is not None
+                and self._elapsed + .5 * dt >= self._duration + self._hold):
+            self._rolling_from_back = False
+            if body[2, 2] < -.35:
+                return "failed"
+            self._plan_side_roll(body)
+            self._target = None
+
         if self._rising:
             self._steady = self._steady + dt if supported else 0.
             if self._steady >= .3 and self._elapsed >= self._duration:
@@ -83,7 +126,7 @@ class SpiderRecovery:
             if self._elapsed >= self._duration + 1.8:
                 return "failed"
         else:
-            if body[2, 2] > self._roll_threshold:
+            if not self._rolling_from_back and body[2, 2] > self._roll_threshold:
                 self._phases.clear()
                 self._target = None
             if self._target is None or self._elapsed + .5 * dt >= self._duration + self._hold:
