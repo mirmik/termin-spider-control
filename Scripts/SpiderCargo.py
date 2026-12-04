@@ -8,7 +8,7 @@ import math
 import numpy as np
 
 from termin.base import Action, Key
-from termin.geombase import Ray3, Vec3
+from termin.geombase import Pose3, Ray3, Vec3
 from termin.input import InputComponent
 from termin.inspect import InspectField
 
@@ -24,6 +24,9 @@ JOINT_NAMES = ("Coxa Yaw", "Hip Pitch", "Knee Pitch")
 DOCK_Y = -19.
 MAX_SPEED = 1.15
 SPEED_INCREMENT = .15
+TURN_TAP = math.radians(12.)
+TARGET_TURN_RATE = math.radians(65.)
+GAIT_TURN_RATE = .20  # radians/s
 NORMAL_PACE = .55
 FAST_PACE = .85
 NORMAL_STEP_DURATION = .72
@@ -64,6 +67,7 @@ class SpiderCargoComponent(InputComponent):
         super().__init__()
         self.speed = 0.
         self.heading = 0.
+        self._last_turn_time = 0.
         self.status = "Settling"
         self.elapsed = 0.
         self._clock = 0.
@@ -82,6 +86,7 @@ class SpiderCargoComponent(InputComponent):
         builder = self.entity.get_python_component("SpiderBuilderComponent")
         self._body = lookup("Spider Body")
         self._camera = lookup("Main Camera")
+        self._heading_marker = lookup("Target heading")
         delivery_pad = lookup("Delivery pad")
         self._dock = position(delivery_pad)[:2] if delivery_pad is not None else np.array([0., DOCK_Y])
         terrain = lookup("Walkable Terrain")
@@ -98,6 +103,8 @@ class SpiderCargoComponent(InputComponent):
         self._world = physics.get_component(FEMPhysicsWorldComponent) if physics.valid() else None
         if not self._body.valid() or builder is None:
             raise RuntimeError("The cargo controller requires the generated Spider Body")
+        body = np.asarray(self._body.model_matrix()).reshape(4, 4)
+        self.heading = math.atan2(body[1, 0], body[0, 0])
         self._feet = [lookup(f"{leg} Foot Contact") for leg in LEG_LABELS]
         self._tip_radius = float(builder.contact_tip_radius)
         self._servos = []
@@ -152,9 +159,10 @@ class SpiderCargoComponent(InputComponent):
 
     def on_key(self, event) -> None:
         pace_key = event.key in (Key.W.value, Key.S.value)
+        turn_key = event.key in (Key.A.value, Key.D.value)
         if self.status == "Physics unavailable" or (
                 event.action != Action.PRESS.value
-                and not (pace_key and event.action == Action.REPEAT.value)):
+                and not ((pace_key or turn_key) and event.action == Action.REPEAT.value)):
             return
         if event.key == Key.R.value:
             if self.status == "Down" or self.status in GAIT_STALLED:
@@ -164,10 +172,14 @@ class SpiderCargoComponent(InputComponent):
         elif pace_key:
             increment = SPEED_INCREMENT if event.key == Key.W.value else -SPEED_INCREMENT
             self.speed = min(MAX_SPEED, max(0., round(self.speed + increment, 2)))
-        elif event.key == Key.A.value:
-            self.heading = wrap(self.heading + math.radians(12.))
-        elif event.key == Key.D.value:
-            self.heading = wrap(self.heading - math.radians(12.))
+        elif turn_key:
+            angle = TURN_TAP
+            if event.action == Action.REPEAT.value:
+                # The OS may pause before the first repeat or send several repeats in a frame.
+                interval = min(.1, self.elapsed - self._last_turn_time)
+                angle = TARGET_TURN_RATE * interval
+            self._last_turn_time = self.elapsed
+            self.heading = wrap(self.heading + (angle if event.key == Key.A.value else -angle))
         elif event.key == Key.SPACE.value:
             self.speed = 0.
             self.heading = getattr(self, "_yaw", 0.)
@@ -184,6 +196,8 @@ class SpiderCargoComponent(InputComponent):
         dt, self._clock = self._clock, 0.
         if self._world is None or not self._world.telemetry.initialized:
             self.status = "Physics unavailable"
+            if self._heading_marker is not None:
+                self._heading_marker.set_visible(False)
             log.error("Cargo run stopped: the scene physics world is not running. "
                       "Check the selected physics backend and its SDK libraries.")
             return
@@ -211,6 +225,7 @@ class SpiderCargoComponent(InputComponent):
                 self._advance(dt, body)
             elif self.elapsed >= 1.:
                 self._capture(body)
+        self._show_target(body)
         if self._camera.valid():
             camera = position(self._camera)
             camera[:2] = xy + self._camera_offset
@@ -224,11 +239,24 @@ class SpiderCargoComponent(InputComponent):
         else:
             self._dock_hold = 0.
 
+    def _show_target(self, body: np.ndarray) -> None:
+        marker = self._heading_marker
+        if marker is None:
+            return
+        visible = self.status in ("Settling", "Parked", "Walking")
+        if marker.visible != visible:
+            marker.set_visible(visible)
+        if visible:
+            xy = self._base_goal if self._anchored else body[:2, 3]
+            marker.transform.set_global_position(Vec3(*xy, body[2, 3] + .70))
+            marker.transform.set_global_orientation(Pose3.rotateZ(self.heading).ang)
+
     def _capture(self, body: np.ndarray, recovered: bool = False) -> None:
         self._anchors = np.stack([position(foot) for foot in self._feet])
         self._base_goal = body[:2, 3].copy()
         self._yaw = math.atan2(body[1, 0], body[0, 0])
-        self.heading = self._yaw
+        if recovered:
+            self.heading = self._yaw
         self._home_feet = (self._anchors[:, :2] - self._base_goal) @ body[:2, :2]
         if recovered:
             # Keep the actual contacts as anchors and restore the usual footprint
@@ -300,7 +328,7 @@ class SpiderCargoComponent(InputComponent):
                 log.error("Cargo gait stopped: %s", error)
                 return
         self.status = "Walking"
-        turn = np.clip(wrap(self.heading - self._yaw), -.20*dt, .20*dt)
+        turn = np.clip(wrap(self.heading - self._yaw), -GAIT_TURN_RATE*dt, GAIT_TURN_RATE*dt)
         self._yaw = wrap(self._yaw + turn)
         rotation = rotation_xyz([0., 0., self._yaw])
         # Finish a transfer on the yard at its planned pace when braking.

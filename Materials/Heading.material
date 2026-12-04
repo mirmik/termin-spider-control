@@ -1,0 +1,11 @@
+{
+  "uuid": "spider-heading-material",
+  "shader": "CookTorrancePBR",
+  "uniforms": {
+    "u_color": [0.08, 0.95, 0.85, 1.0],
+    "u_metallic": 0.0,
+    "u_roughness": 0.85,
+    "u_emission_color": [0.04, 0.8, 0.7, 1.0],
+    "u_emission_intensity": 0.65
+  }
+}

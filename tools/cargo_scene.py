@@ -59,6 +59,23 @@ def box(template, name, center, size, material=None, angle=0., collision=False, 
     return entity
 
 
+def heading_marker(ground):
+    # Local -Y is the spider's forward direction. The pivot is the target body centre.
+    marker = box(ground, "Target heading", (0., 0., 0.), (.095, 1.30, .035),
+                 "Heading", cast_shadow=False)
+    component(marker, "MeshComponent")["mesh_offset_position"] = [0., -.70, 0.]
+    marker.update(visible=False, pickable=False, selectable=False)
+    marker["children"] = []
+    for side, sign in (("Left", -1), ("Right", 1)):
+        wing = box(ground, f"Heading arrow {side}", (sign * .14, -1.17, 0.),
+                   (.105, .50, .04), "Heading", cast_shadow=False)
+        angle = -sign * math.radians(35.)
+        wing["pose"]["rotation"] = [0., 0., math.sin(angle/2), math.cos(angle/2)]
+        wing.update(visible=False, pickable=False, selectable=False)
+        marker["children"].append(wing)
+    return marker
+
+
 def ramp(template, name, start, end, low, high, width, material, *, cast_shadow=None):
     angle = math.atan2(low - high, start - end)
     thickness = .24
@@ -106,6 +123,7 @@ def cargo_scene(recovery_pose=None, *, yard=False, course=False):
                 collision=True, cast_shadow=True if yard or course else None)
     body["children"].append(cargo)
     add_link_colliders(body, ground)
+    entities.append(heading_marker(ground))
     if recovery_pose:
         prepare_recovery_trial(body, recovery_pose)
 
@@ -389,6 +407,57 @@ def check_recovery(runtime, recovery_pose, body, world, controller):
     print(f"recovery {recovery_pose}: {duration:.2f} s, then walked {moved:.2f} m")
 
 
+def check_steering(runtime, controller, body):
+    from types import SimpleNamespace
+    from termin.base import Action, Key
+
+    marker = runtime.scene.find_entity_by_name("Target heading")
+
+    def yaw(entity):
+        matrix = np.asarray(entity.model_matrix()).reshape(4, 4)
+        return math.atan2(matrix[1, 0], matrix[0, 0])
+
+    def steer(key, action=Action.PRESS):
+        event = SimpleNamespace(action=action.value, key=key.value, handled=False)
+        controller.on_key(event)
+        if not event.handled:
+            raise RuntimeError(f"Steering key {key} was ignored")
+
+    def step(count):
+        for _ in range(count):
+            runtime.step(.001)
+
+    step(250)
+    start = yaw(body)
+    steer(Key.A)
+    step(850)
+    target = controller.heading
+    if not .19 < wrap(target - start) < .23:
+        raise RuntimeError("The initial left command was lost while settling")
+    for _ in range(3):
+        steer(Key.A)
+    step(50)
+    before_repeat = controller.heading
+    steer(Key.A, Action.REPEAT)
+    step(20)
+    if not marker.visible or abs(wrap(yaw(marker) - controller.heading)) > .001:
+        raise RuntimeError("Heading arrow does not show the commanded orientation")
+    if controller.heading <= before_repeat or abs(wrap(yaw(body) - start)) > math.radians(7.):
+        raise RuntimeError("Expected the target to turn ahead of the physical body")
+
+    before_right = controller.heading
+    steer(Key.D)
+    step(20)
+    if (not math.isclose(wrap(before_right - controller.heading), math.radians(12.))
+            or abs(wrap(yaw(marker) - controller.heading)) > .001):
+        raise RuntimeError("Right steering did not turn the arrow back")
+    step(6000)
+    error = math.degrees(wrap(controller.heading - yaw(body)))
+    if controller.status != "Parked" or abs(error) > 3.:
+        raise RuntimeError(f"Spider did not finish its turn: {controller.status}, error {error:.1f} degrees")
+    print(f"steering: target {math.degrees(controller.heading):.1f} degrees, body {math.degrees(yaw(body)):.1f}")
+
+
 def check_staging_crates(runtime, world, controller, pace):
     from termin.physics_fem import FEMRigidBodyComponent
 
@@ -475,6 +544,8 @@ def check_runtime(runtime, route, pace, recovery_pose):
         raise RuntimeError("Cargo controller failed to load")
     if route == "recovery":
         return check_recovery(runtime, recovery_pose, body, world, controller)
+    if route == "steering":
+        return check_steering(runtime, controller, body)
     if route == "yard-crates":
         return check_staging_crates(runtime, world, controller, pace)
     if route == "yard-step":
@@ -546,7 +617,7 @@ def check_runtime(runtime, route, pace, recovery_pose):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--check", choices=("direct", "bypass", "recovery", "course", *YARD_CHECKS))
+    parser.add_argument("--check", choices=("direct", "bypass", "recovery", "course", "steering", *YARD_CHECKS))
     parser.add_argument("--pace", type=float, help="Target speed in m/s for a route check")
     scene_kind = parser.add_mutually_exclusive_group()
     scene_kind.add_argument("--side-trial", action="store_true")
@@ -568,7 +639,7 @@ def main():
         check(cargo_scene(args.recovery_pose), args.check, 0., args.recovery_pose)
     elif args.check:
         default_pace = {"course": .45, "yard": .35, "yard-crates": .30, "yard-step": .35}.get(args.check, .20)
-        check(cargo_scene(yard=args.check in YARD_CHECKS, course=args.check == "course"), args.check,
+        check(cargo_scene(yard=args.check in YARD_CHECKS, course=args.check in ("course", "steering")), args.check,
               args.pace if args.pace is not None else default_pace)
     else:
         recovery_pose = (args.recovery_pose or "right") if args.side_trial else None
