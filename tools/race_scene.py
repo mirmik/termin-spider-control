@@ -164,13 +164,16 @@ def race_scene():
     return package
 
 
-def check(pace, clear):
+def check(pace, clear, stopped_rollers=False):
     from termin.player.headless import HeadlessRuntime
 
     runtime = HeadlessRuntime(ROOT, SCENE)
     try:
         runtime.initialize()
-        run_race(runtime, pace, clear)
+        if stopped_rollers:
+            check_stopped_rollers(runtime)
+        else:
+            run_race(runtime, pace, clear)
     finally:
         runtime.shutdown()
 
@@ -189,9 +192,8 @@ def robot_colliders(body):
     return parts
 
 
-def run_race(runtime, pace, clear):
+def start_race(runtime):
     from termin.base import Action, Key
-    from termin.collision import CollisionWorld
     from termin.physics_fem import FEMPhysicsWorldComponent
 
     lookup = runtime.scene.find_entity_by_name
@@ -209,6 +211,43 @@ def run_race(runtime, pace, clear):
     if bot.speed or press.handled or race.started:
         raise RuntimeError("Computer consumed player input or started early")
     player.on_key(press)
+    return race, world
+
+
+def check_stopped_rollers(runtime):
+    from termin.base import Action, Key
+    from termin.geombase import Screw3, Vec3
+    from termin.physics_fem import FEMRigidBodyComponent
+
+    race, _ = start_race(runtime)
+    player, bot = race.drivers
+    # Interrupt one launch on the racing line and one on the tray.
+    stop_at = {-48.: 1.1, -60.: 7.98}
+    for step in range(100_000):
+        runtime.step(.001)
+        if race.started and player.speed:
+            player.on_key(SimpleNamespace(action=Action.PRESS.value, key=Key.SPACE.value, handled=False))
+        for y in tuple(stop_at):
+            ball = race.rollers[y]
+            if ROLLERS[y] * ball.transform.global_position.x < stop_at[y]:
+                body = ball.get_component(FEMRigidBodyComponent)
+                if not body.set_velocity_local(Screw3(Vec3(0., 0., 0.), Vec3(0., 0., 0.))):
+                    raise RuntimeError(f"Could not stop roller at {y}")
+                del stop_at[y]
+        if (not stop_at and bot._body.transform.global_position.y < min(ROLLERS) - 4.
+                and GATES[race.gate[1]][1] < min(ROLLERS)):
+            print(f"CPU passed both stopped rollers in {(step + 1)/1000:.2f} s")
+            return
+    raise RuntimeError(f"Stopped-roller run stalled at gate {race.gate[1]}, pending stops {stop_at}")
+
+
+def run_race(runtime, pace, clear):
+    from termin.base import Action, Key
+    from termin.collision import CollisionWorld
+
+    race, world = start_race(runtime)
+    player, bot = race.drivers
+    lookup = runtime.scene.find_entity_by_name
     collisions = CollisionWorld.from_scene(runtime.scene)
     first, second = [robot_colliders(d._body) for d in race.drivers]
     contacts = set()
@@ -283,9 +322,10 @@ if __name__ == "__main__":
     checks = parser.add_mutually_exclusive_group()
     checks.add_argument("--check", action="store_true")
     checks.add_argument("--check-clear", action="store_true", help="Time the computer with the player stopped")
+    checks.add_argument("--check-stopped-rollers", action="store_true", help="Interrupt both launches and verify CPU progress")
     parser.add_argument("--pace", type=float, default=START_PACE)
     args = parser.parse_args()
-    if args.check or args.check_clear:
-        check(args.pace, args.check_clear)
+    if args.check or args.check_clear or args.check_stopped_rollers:
+        check(args.pace, args.check_clear, args.check_stopped_rollers)
     else:
         (ROOT / SCENE).write_text(json.dumps(race_scene(), indent=2) + "\n")

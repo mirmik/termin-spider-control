@@ -24,6 +24,8 @@ LANE = 2.15
 HALF_WIDTH = 5.65
 START_PACE = 1.25
 PASSING_OFFSET = 1.05
+ROLLER_CLEARANCE = 2.8  # Space for the feet and the ball.
+MAX_ROLLER_WAIT = 6.  # Simulation seconds from first yielding.
 
 
 class SpiderRaceComponent(PythonComponent):
@@ -34,11 +36,15 @@ class SpiderRaceComponent(PythonComponent):
     }
 
     def start(self):
+        from termin.physics_fem import FEMRigidBodyComponent
+
         scene = self.entity.scene
         self.drivers = [scene.find_entity_by_name(name).get_python_component("SpiderCargoComponent")
                         for name in ("Spider Generator", "Computer Spider")]
         self._board = scene.find_entity_by_name("Race board").get_tc_component("WorldTextComponent")
         self.rollers = {y: scene.find_entity_by_name(f"Roller {abs(int(y))}") for y in ROLLERS}
+        self._roller_bodies = {y: ball.get_component(FEMRigidBodyComponent) for y, ball in self.rollers.items()}
+        self._yield_until = [{}, {}]
         self.elapsed = 0.
         self.started = False
         self.result = "W  /  START"
@@ -57,11 +63,32 @@ class SpiderRaceComponent(PythonComponent):
             offset = 0.
             pace = min(pace, .95)
         elif kind == "roller":
-            side = ROLLERS[y]
-            # Yield after the leader trips the release, until the ball clears the racing line.
-            if 0. < pos.y - y < RELEASE_DISTANCE - .1 and side * self.rollers[y].transform.global_position.x > -2.8:
-                pace = 0.
+            return self._roller_target(racer, pos, x + offset, y, pace)
         return x + offset, y, pace
+
+    def _roller_target(self, racer, pos, target_x, y, pace):
+        ball = self.rollers[y].transform
+        centre = ball.global_position
+        velocity = ball.global_rotation.rotate(self._roller_bodies[y].velocity_local.lin)
+        if abs(centre.y - y) > ROLLER_CLEARANCE or pos.y < centre.y - ROLLER_CLEARANCE:
+            return target_x, y, pace
+
+        side = ROLLERS[y]
+        # During a normal launch, wait at the painted line for the crossing to clear.
+        if side * velocity.x < -.2:
+            if side * centre.x <= -ROLLER_CLEARANCE or not 0. < pos.y - y < RELEASE_DISTANCE - .1:
+                return target_x, y, pace
+            deadline = self._yield_until[racer].setdefault(y, self.elapsed + MAX_ROLLER_WAIT)
+            if self.elapsed < deadline:
+                return target_x, y, 0.
+
+        if abs(centre.x - target_x) < ROLLER_CLEARANCE:
+            # Use the nearest clear side that leaves room for the legs beside the launch ramp.
+            options = (centre.x - side * ROLLER_CLEARANCE, centre.x + side * ROLLER_CLEARANCE)
+            bypass = min((x for x in options if -HALF_WIDTH < side * x <= 2.),
+                         key=lambda x: abs(x - target_x))
+            return bypass, centre.y + 2., min(.70, pace)
+        return target_x, y, pace
 
     def fixed_update(self, dt):
         self._clock += dt

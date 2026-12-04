@@ -133,10 +133,13 @@ task mujoco:update
 пауком, а второй использует тот же алгоритм, что и в игре. Проверка фиксирует
 контакты деталей одного паука с другим у ворот и время обоих участников.
 Вторая команда измеряет темп компьютера, пока игрок стоит на старте.
+Третья проверяет, что соперник проходит оба жёлоба, когда один шар остановился
+на его траектории, а второй остался в лотке.
 
 ```bash
 ../termin/sdk/bin/termin_python tools/race_scene.py --check
 ../termin/sdk/bin/termin_python tools/race_scene.py --check-clear
+../termin/sdk/bin/termin_python tools/race_scene.py --check-stopped-rollers
 ```
 
 ### Полоса препятствий
