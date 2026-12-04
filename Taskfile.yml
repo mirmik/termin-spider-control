@@ -1,0 +1,14 @@
+version: '3'
+
+tasks:
+  mujoco:update:
+    desc: Rebuild, validate, and install the MuJoCo module against the sibling Termin SDK
+    platforms: [linux/amd64]
+    cmds:
+      - task --dir ../termin package:physics:mujoco -- --fresh
+      - >-
+        LD_LIBRARY_PATH="$PWD/../termin/sdk/lib"
+        ../termin/sdk/bin/termin_module_native_validator
+        ../termin/build/packages/mujoco/lib/libphysics_world_mujoco.so
+        physics_world_mujoco
+      - cmake --install ../termin/build/modules/mujoco --prefix "$PWD/Modules/mujoco"

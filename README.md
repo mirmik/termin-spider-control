@@ -9,17 +9,26 @@
 Пробная игровая сцена использует Termin для ввода, визуализации и управления
 артикуляцией. В `FEMPhysicsWorldComponent` выбран backend `mujoco`.
 
-Рейс использует отдельный нативный модуль MuJoCo для Linux x86-64 и SDK
-Termin 0.1.11. Положите готовый пакет в `Modules/mujoco`. На машине сборки
-его можно получить командой `TERMIN_MUJOCO_ROOT=/path/to/mujoco task package:physics:mujoco`
-из checkout Termin.
+Рейс использует отдельный нативный модуль `physics_world_mujoco` для Linux x86-64.
+Его исходники лежат в `physics/termin-physics-world-mujoco` в соседнем checkout
+Termin. Загрузчик проекта берёт пакет из `Modules/mujoco`.
 
-Из корня проекта установите собранный пакет, если он ещё отсутствует:
+После сборки SDK с изменившимся ABI или при ошибке `native compiler/runtime ABI
+mismatch` закройте запущенный рейс. Выполните эти команды из корня Spider Control.
 
 ```bash
-mkdir -p Modules
-cp -a ../termin/build/packages/mujoco Modules/
+export TERMIN_MUJOCO_ROOT=/absolute/path/to/mujoco
+task mujoco:update
 ```
+
+`TERMIN_MUJOCO_ROOT` указывает на распакованный релиз MuJoCo или каталог `mujoco`
+из установленного Linux-колеса. В нём должны быть `include/mujoco/mujoco.h` и
+версионная `libmujoco.so.*`. Текущая версия в проекте — MuJoCo 3.15.0.
+
+Задача вызывает `package:physics:mujoco` в Termin с чистой конфигурацией CMake,
+проверяет ABI собранного модуля через `../termin/sdk` и устанавливает пакет
+только после успешной проверки. Если SDK собран нестандартным компилятором,
+передайте тот же компилятор, например `CXX=/usr/bin/g++-13 task mujoco:update`.
 
 Из корня проекта:
 
@@ -151,6 +160,9 @@ termin play Scenes/CargoYard.scene
 cd ~/project/termin
 task build
 ```
+
+Если ABI SDK изменился, обновите модуль MuJoCo командой `task mujoco:update`
+из корня Spider Control. [Параметры сборки модуля](#грузовой-рейс)
 
 Затем открыть проект:
 
