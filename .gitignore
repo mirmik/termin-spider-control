@@ -6,8 +6,4 @@ dist/
 build/
 stdlib/
 
-/Scenes/CargoRun.scene
-/Scenes/CargoSideTrial.scene
-/Scenes/CargoBackTrial.scene
-/Scenes/CargoYard.scene
 /Modules/mujoco/
