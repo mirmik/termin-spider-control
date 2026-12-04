@@ -17,6 +17,9 @@ sys.path.insert(0, str(ROOT))
 from Scripts.SpiderCargo import DOCK_Y, LEG_LABELS, MAX_SPEED, RIDGES, course_height, position, wrap
 
 RECOVERY_TILTS = {"right": 90, "left": -90, "belly": 70, "back": 180}
+COURSE_DOCK_Y = -40.
+COURSE_WAYPOINTS = ((2.65, -4.5), (2.65, -6.5), (-2.65, -11.5), (-2.65, -13.5),
+                    (0., -17.), (0., -24.), (0., -34.))
 YARD_DOCK_Y = -27.
 YARD_WAYPOINTS = ((.9, -4.5), (0., -9.), (0., -21.5), (-.6, -24.3))
 BRIDGE_HEIGHT = .42
@@ -65,13 +68,15 @@ def ramp(template, name, start, end, low, high, width, material, *, cast_shadow=
                material, angle, collision=True, cast_shadow=cast_shadow)
 
 
-def cargo_scene(recovery_pose=None, *, yard=False):
+def cargo_scene(recovery_pose=None, *, yard=False, course=False):
     package = json.loads((ROOT / "Scenes/Main.scene").read_text())
     scene = package["scene"]
     scene_id = ("3b28cd33-8578-40e0-aa3e-7dc5ff26e88d" if recovery_pose
                 else "a1629083-7063-4f85-81b7-07f48c6de3cd")
     if yard:
         scene_id = "32a0f958-5f5c-59f9-90dc-ceffd32f438b"
+    if course:
+        scene_id = "41974503-cea0-4519-89f2-f17b2dfc9d2c"
     scene.update(uuid=scene_id, fixed_timestep=.001, time_scale=1.)
     entities = scene["entities"]
     named = {entity["name"]: entity for entity in entities}
@@ -98,14 +103,18 @@ def cargo_scene(recovery_pose=None, *, yard=False):
     rigid["mass"] += 2.
     rigid["inertia_diagonal"] = [a + b for a, b in zip(rigid["inertia_diagonal"], [.64, .60, .32])]
     cargo = box(ground, "Cargo", [0., .14, .47], [.86, 1.06, .24], "Arm",
-                collision=True, cast_shadow=True if yard else None)
+                collision=True, cast_shadow=True if yard or course else None)
     body["children"].append(cargo)
     add_link_colliders(body, ground)
     if recovery_pose:
         prepare_recovery_trial(body, recovery_pose)
 
-    if yard:
-        build_yard(scene, ground, camera, named["Directional Key Light"])
+    if yard or course:
+        configure_yard_view(scene, camera, named["Directional Key Light"])
+        if course:
+            build_obstacle_course(scene, ground)
+        else:
+            build_yard(scene, ground)
         return package
 
     for i, (start, end, low, high) in enumerate(RIDGES):
@@ -117,7 +126,7 @@ def cargo_scene(recovery_pose=None, *, yard=False):
     return package
 
 
-def build_yard(scene, ground, camera, light):
+def configure_yard_view(scene, camera, light):
     from termin.geombase import Quat, Vec3
 
     eye = Vec3(0., 6.5, 8.)
@@ -137,6 +146,9 @@ def build_yard(scene, ground, camera, light):
     render_state["background_color"] = [.036, .049, .065, 1.]
     render_state["skybox"]["color"] = render_state["background_color"]
 
+
+
+def build_yard(scene, ground):
     entities = scene["entities"]
     terrain = {
         "name": "Walkable Terrain",
@@ -192,18 +204,75 @@ def build_yard(scene, ground, camera, light):
     for name, center, size, material in static_objects:
         entities.append(box(ground, name, center, size, material, collision=True, cast_shadow=True))
 
-    size = (.66, .64, .62)
-    mass = 1.
-    width, length, height = size
-    inertia = [mass * (a*a + b*b) / 12 for a, b in ((length, height), (width, height), (width, length))]
     for name, center in STAGING_CRATES:
-        crate = box(ground, name, center, size, "YardWood", collision=True, cast_shadow=True)
-        crate["components"].append({
-            "source_id": f"{crate['uuid']}-FEMRigidBodyComponent",
-            "type": "FEMRigidBodyComponent",
-            "data": {"mass": mass, "inertia_diagonal": inertia},
-        })
-        entities.append(crate)
+        entities.append(cargo_crate(ground, name, center))
+
+
+def cargo_crate(ground, name, center):
+    width, length, height = .66, .64, .62
+    mass = 1.
+    inertia = [mass * (a*a + b*b) / 12 for a, b in ((length, height), (width, height), (width, length))]
+    crate = box(ground, name, center, (width, length, height), "YardWood", collision=True, cast_shadow=True)
+    crate["components"].append({
+        "source_id": f"{crate['uuid']}-FEMRigidBodyComponent",
+        "type": "FEMRigidBodyComponent",
+        "data": {"mass": mass, "inertia_diagonal": inertia},
+    })
+    return crate
+
+
+def build_obstacle_course(scene, ground):
+    entities = scene["entities"]
+    entities.remove(ground)
+    surfaces = []
+
+    def platform(name, center, size, material):
+        surfaces.append(box(ground, name, center, size, material, collision=True, cast_shadow=True))
+
+    platform("Slalom floor", (0., -11., -.3), (12., 32., .6), "YardConcrete")
+    platform("Channel bed", (0., -30., -1.05), (12., 6., .3), "Ground")
+    platform("Finish apron", (0., -39., -.3), (12., 12., .6), "YardConcrete")
+
+    for number, (x, y) in enumerate(((-2.95, -5.), (2.95, -12.)), 1):
+        # Alternating barriers extend from the edge of the floor to its centre.
+        entities.append(box(ground, f"Slalom barrier {number}", (x, y, .43),
+                            (6.1, .52, .86), "YardSteel", collision=True, cast_shadow=True))
+        for stripe in range(-2, 3):
+            entities.append(box(ground, f"Barrier {number} stripe {stripe}", (x + stripe, y, .87),
+                                (.34, .52, .02), "Arm"))
+
+    platform("Timber step", (0., -20., .07), (12., 4., .14), "YardWood")
+    surfaces.append(ramp(ground, "Beam approach", -24., -27., 0., .30, 5., "YardSteel"))
+    for side, x in (("Left", -1.4), ("Right", 1.4)):
+        platform(f"{side} balance beam", (x, -30., .15), (1.8, 6., .30), "YardWood")
+        entities.append(box(ground, f"{side} beam edge", (x * .40, -30., .304),
+                            (.08, 6., .008), "Arm"))
+    surfaces.append(ramp(ground, "Beam descent", -33., -36., .30, 0., 5., "YardSteel"))
+    entities.append({"name": "Walkable Terrain", "uuid": "f92714d7-a28a-4812-92e4-f0c98e890f72",
+                     "pose": {"position": [0., 0., 0.], "rotation": [0., 0., 0., 1.]},
+                     "components": [], "children": surfaces})
+
+    # Paint the driven line up to the channel. The two beams then mark the crossing.
+    points = [(0., 0.), *COURSE_WAYPOINTS[:6]]
+    for section, (start, end) in enumerate(zip(points, points[1:])):
+        delta = np.subtract(end, start)
+        count = math.ceil(np.linalg.norm(delta) / .95)
+        for dash in range(count):
+            x, y = start + delta * ((dash + .5) / count)
+            z = .14 if -22. < y < -18. else 0.
+            marker = box(ground, f"Course line {section}-{dash}", (x, y, z + .009),
+                         (.13, .45, .012), "Arm")
+            yaw = math.atan2(delta[0], -delta[1])
+            marker["pose"]["rotation"] = [0., 0., math.sin(yaw/2), math.cos(yaw/2)]
+            entities.append(marker)
+    entities.append(cargo_crate(ground, "Loose finish crate", (.96, -37.3, .31)))
+    entities.append(box(ground, "Delivery pad", (0., COURSE_DOCK_Y, .008), (4., 3., .016), "Leg"))
+    for row in range(2):
+        for col in range(8):
+            if (row + col) % 2 == 0:
+                entities.append(box(ground, f"Finish stripe {row}-{col}",
+                                    ((col - 3.5) * .5, COURSE_DOCK_Y + 1.24 - row * .5, .020),
+                                    (.5, .5, .008), "Body"))
 
 
 def add_link_colliders(entity, ground):
@@ -419,6 +488,14 @@ def check_runtime(runtime, route, pace, recovery_pose):
         if not np.allclose(heights, (BRIDGE_HEIGHT, -.65), atol=.001):
             raise RuntimeError(f"Incorrect bridge and trench heights: {heights}")
         bridge_crossed = False
+    elif route == "course":
+        waypoints = [*COURSE_WAYPOINTS, (0., COURSE_DOCK_Y)]
+        gates = [(2.65, -5.), (-2.65, -12.), (0., -20.), (0., -30.)]
+        checkpoint = 0
+        feet = [scene.find_entity_by_name(f"{label} Foot Contact") for label in LEG_LABELS]
+        beam_contacts = set()
+        crate = scene.find_entity_by_name("Loose finish crate")
+        crate_start = position(crate)[:2].copy()
     target = np.array(waypoints.pop(0))
     for index in range(180_000):
         pose = np.asarray(body.model_matrix()).reshape(4, 4)
@@ -430,14 +507,34 @@ def check_runtime(runtime, route, pace, recovery_pose):
             heading = math.atan2(offset[0], -offset[1])
             yaw = math.atan2(pose[1, 0], pose[0, 0])
             controller.heading = heading if distance > .6 else controller._yaw
-            approach_pace = min(pace, .35 * distance) if route == "yard" and not waypoints else pace
+            approach_pace = min(pace, .35 * distance) if route in ("yard", "course") and not waypoints else pace
             controller.speed = approach_pace * max(0., math.cos(wrap(heading-yaw)))**2 if distance > .6 else 0.
         runtime.step(.001)
         if not world.telemetry.initialized:
             raise RuntimeError(f"Native physics stopped at step {index+1}")
         if route == "yard" and abs(pose[0, 3]) < 2. and -15.6 < pose[1, 3] < -13. and pose[2, 3] > 1.65:
             bridge_crossed = True
+        if route == "course" and index % 20 == 0:
+            x, y = pose[:2, 3]
+            if checkpoint < len(gates):
+                gx, gy = gates[checkpoint]
+                if abs(x - gx) < 1.2 and abs(y - gy) < .3:
+                    checkpoint += 1
+            if -32. < y < -28.:
+                for leg, foot in enumerate(feet):
+                    fx, fy, fz = position(foot)
+                    if (.5 < abs(fx) < 2.3 and -33. < fy < -27.
+                            and abs(fz - controller._tip_radius - .30) < .02):
+                        beam_contacts.add(leg)
         if controller.status == "Delivered":
+            if route == "course":
+                pushed = np.linalg.norm(position(crate)[:2] - crate_start)
+                if pushed < .15:
+                    raise RuntimeError(f"Finish crate moved only {pushed:.2f} m")
+                print(f"Finish crate pushed {pushed:.2f} m")
+            if route == "course" and (checkpoint != len(gates) or len(beam_contacts) != len(feet)):
+                raise RuntimeError(f"Missed course obstacles: {checkpoint}/4 checkpoints, "
+                                   f"{len(beam_contacts)}/6 feet on beams")
             if route == "yard" and not bridge_crossed:
                 raise RuntimeError("The robot did not cross the bridge")
             print(f"{route}: {controller.elapsed:.2f} s, base {pose[:3, 3].round(2)}")
@@ -449,15 +546,16 @@ def check_runtime(runtime, route, pace, recovery_pose):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--check", choices=("direct", "bypass", "recovery", *YARD_CHECKS))
+    parser.add_argument("--check", choices=("direct", "bypass", "recovery", "course", *YARD_CHECKS))
     parser.add_argument("--pace", type=float, help="Target speed in m/s for a route check")
     scene_kind = parser.add_mutually_exclusive_group()
     scene_kind.add_argument("--side-trial", action="store_true")
     scene_kind.add_argument("--yard", action="store_true")
+    scene_kind.add_argument("--course", action="store_true")
     parser.add_argument("--recovery-pose", choices=RECOVERY_TILTS)
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
-    if args.pace is not None and (args.check not in ("direct", "bypass", "yard", "yard-step") or not 0. < args.pace <= MAX_SPEED):
+    if args.pace is not None and (args.check not in ("direct", "bypass", "course", "yard", "yard-step") or not 0. < args.pace <= MAX_SPEED):
         parser.error(f"--pace requires a route check and a speed greater than zero up to {MAX_SPEED:g} m/s")
     if args.recovery_pose and not (args.side_trial or args.check == "recovery"):
         parser.error("--recovery-pose requires --side-trial or --check recovery")
@@ -469,13 +567,15 @@ def main():
     elif args.check == "recovery":
         check(cargo_scene(args.recovery_pose), args.check, 0., args.recovery_pose)
     elif args.check:
-        default_pace = {"yard": .35, "yard-crates": .30, "yard-step": .35}.get(args.check, .20)
-        check(cargo_scene(yard=args.check in YARD_CHECKS), args.check,
+        default_pace = {"course": .45, "yard": .35, "yard-crates": .30, "yard-step": .35}.get(args.check, .20)
+        check(cargo_scene(yard=args.check in YARD_CHECKS, course=args.check == "course"), args.check,
               args.pace if args.pace is not None else default_pace)
     else:
         recovery_pose = (args.recovery_pose or "right") if args.side_trial else None
-        package = cargo_scene(recovery_pose, yard=args.yard)
-        if args.yard:
+        package = cargo_scene(recovery_pose, yard=args.yard, course=args.course)
+        if args.course:
+            name = "ObstacleCourse.scene"
+        elif args.yard:
             name = "CargoYard.scene"
         elif recovery_pose == "back":
             name = "CargoBackTrial.scene"
