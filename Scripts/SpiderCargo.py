@@ -24,7 +24,8 @@ JOINT_NAMES = ("Coxa Yaw", "Hip Pitch", "Knee Pitch")
 DOCK_Y = -19.
 MAX_SPEED = 1.15
 SPEED_INCREMENT = .15
-TURN_TAP = math.radians(12.)
+TURN_TAP = math.radians(5.)
+MAX_HEADING_LEAD = math.radians(25.)
 TARGET_TURN_RATE = math.radians(65.)
 GAIT_TURN_RATE = .20  # radians/s
 NORMAL_PACE = .55
@@ -104,7 +105,8 @@ class SpiderCargoComponent(InputComponent):
         if not self._body.valid() or builder is None:
             raise RuntimeError("The cargo controller requires the generated Spider Body")
         body = np.asarray(self._body.model_matrix()).reshape(4, 4)
-        self.heading = math.atan2(body[1, 0], body[0, 0])
+        self._forward_heading = math.atan2(-body[0, 1], body[1, 1])
+        self.heading = self._forward_heading
         self._feet = [lookup(f"{leg} Foot Contact") for leg in LEG_LABELS]
         self._tip_radius = float(builder.contact_tip_radius)
         self._servos = []
@@ -157,6 +159,10 @@ class SpiderCargoComponent(InputComponent):
             for servo, target in zip(servos, targets):
                 servo.set_field("target_coordinate", float(target))
 
+    def _limit_heading(self, target: float) -> float:
+        offset = wrap(target - self._forward_heading)
+        return wrap(self._forward_heading + max(-MAX_HEADING_LEAD, min(MAX_HEADING_LEAD, offset)))
+
     def on_key(self, event) -> None:
         pace_key = event.key in (Key.W.value, Key.S.value)
         turn_key = event.key in (Key.A.value, Key.D.value)
@@ -179,10 +185,10 @@ class SpiderCargoComponent(InputComponent):
                 interval = min(.1, self.elapsed - self._last_turn_time)
                 angle = TARGET_TURN_RATE * interval
             self._last_turn_time = self.elapsed
-            self.heading = wrap(self.heading + (angle if event.key == Key.A.value else -angle))
+            self.heading = self._limit_heading(self.heading + (angle if event.key == Key.A.value else -angle))
         elif event.key == Key.SPACE.value:
             self.speed = 0.
-            self.heading = getattr(self, "_yaw", 0.)
+            self.heading = self._limit_heading(getattr(self, "_yaw", self._forward_heading))
         else:
             return
         event.handled = True
@@ -203,6 +209,7 @@ class SpiderCargoComponent(InputComponent):
             return
         self.elapsed += dt
         body = np.asarray(self._body.model_matrix()).reshape(4, 4)
+        self._forward_heading = math.atan2(-body[0, 1], body[1, 1])
         xy, z = body[:2, 3], body[2, 3]
         height = z - self.ground_height(*xy)
         fallen = body[2, 2] < .53 or (self._anchored and height < .8)
@@ -221,6 +228,7 @@ class SpiderCargoComponent(InputComponent):
         if self.status == "Getting up":
             self._update_recovery(dt, body, height)
         elif self.status != "Down" and self.status not in GAIT_STALLED:
+            self.heading = self._limit_heading(self.heading)
             if self._anchored:
                 self._advance(dt, body)
             elif self.elapsed >= 1.:
@@ -256,7 +264,7 @@ class SpiderCargoComponent(InputComponent):
         self._base_goal = body[:2, 3].copy()
         self._yaw = math.atan2(body[1, 0], body[0, 0])
         if recovered:
-            self.heading = self._yaw
+            self.heading = self._forward_heading
         self._home_feet = (self._anchors[:, :2] - self._base_goal) @ body[:2, :2]
         if recovered:
             # Keep the actual contacts as anchors and restore the usual footprint

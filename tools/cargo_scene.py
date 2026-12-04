@@ -329,6 +329,11 @@ def prepare_recovery_trial(body, recovery_pose):
 def check(package, route, pace, recovery_pose=None):
     from termin.player.headless import HeadlessRuntime
 
+    if route == "steering":
+        # Cross the +180/-180 seam while checking the left steering stop.
+        generator = next(e for e in package["scene"]["entities"] if e["name"] == "Spider Generator")
+        half_yaw = math.radians(175.) / 2
+        generator["children"][0]["pose"]["rotation"] = [0., 0., math.sin(half_yaw), math.cos(half_yaw)]
     if route in ("yard-crates", "yard-step"):
         generator = next(entity for entity in package["scene"]["entities"] if entity["name"] == "Spider Generator")
         # Face the obstacle from the receiving apron, using the normal walking controller.
@@ -415,7 +420,7 @@ def check_steering(runtime, controller, body):
 
     def yaw(entity):
         matrix = np.asarray(entity.model_matrix()).reshape(4, 4)
-        return math.atan2(matrix[1, 0], matrix[0, 0])
+        return math.atan2(-matrix[0, 1], matrix[1, 1])
 
     def steer(key, action=Action.PRESS):
         event = SimpleNamespace(action=action.value, key=key.value, handled=False)
@@ -432,25 +437,23 @@ def check_steering(runtime, controller, body):
     steer(Key.A)
     step(850)
     target = controller.heading
-    if not .19 < wrap(target - start) < .23:
-        raise RuntimeError("The initial left command was lost while settling")
-    for _ in range(3):
-        steer(Key.A)
-    step(50)
-    before_repeat = controller.heading
-    steer(Key.A, Action.REPEAT)
-    step(20)
-    if not marker.visible or abs(wrap(yaw(marker) - controller.heading)) > .001:
-        raise RuntimeError("Heading arrow does not show the commanded orientation")
-    if controller.heading <= before_repeat or abs(wrap(yaw(body) - start)) > math.radians(7.):
-        raise RuntimeError("Expected the target to turn ahead of the physical body")
-
-    before_right = controller.heading
-    steer(Key.D)
-    step(20)
-    if (not math.isclose(wrap(before_right - controller.heading), math.radians(12.))
-            or abs(wrap(yaw(marker) - controller.heading)) > .001):
-        raise RuntimeError("Right steering did not turn the arrow back")
+    if abs(math.degrees(wrap(target - start)) - 5.) > .2:
+        raise RuntimeError("The initial five-degree command was lost while settling")
+    for key, sign in ((Key.A, 1), (Key.D, -1)):
+        for _ in range(15):
+            steer(key)
+        step(10)
+        before_hold = yaw(body)
+        for _ in range(30):
+            steer(key, Action.REPEAT)
+            step(40)
+            lead = math.degrees(wrap(yaw(marker) - yaw(body)))
+            if not marker.visible or not 23. < sign * lead < 25.3:
+                raise RuntimeError(f"Heading arrow exceeded or failed to reach the steering stop: {lead:.1f}")
+            if abs(wrap(yaw(marker) - controller.heading)) > .001:
+                raise RuntimeError("Heading arrow diverged from the commanded orientation")
+        if sign * wrap(yaw(body) - before_hold) < math.radians(5.):
+            raise RuntimeError("The body did not keep turning while the arrow was at the stop")
     step(6000)
     error = math.degrees(wrap(controller.heading - yaw(body)))
     if controller.status != "Parked" or abs(error) > 3.:
