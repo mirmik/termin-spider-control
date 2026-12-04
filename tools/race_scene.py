@@ -11,8 +11,9 @@ import uuid
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from cargo_scene import ROOT, box, cargo_scene, component, configure_yard_view, ramp
-from Scripts.SpiderRace import GATES, HALF_WIDTH, LANE
+from cargo_scene import ROOT, box, cargo_crate, cargo_scene, component, configure_yard_view, ramp
+from Scripts.SpiderCargo import GAIT_STALLED, SPRINT_PACE
+from Scripts.SpiderRace import GATES, HALF_WIDTH, LANE, START_PACE
 
 SCENE = "Scenes/SpiderRace.scene"
 
@@ -24,6 +25,11 @@ def new_id(name):
 def group(name, children=()):
     return {"name": name, "uuid": new_id(name), "components": [], "children": list(children),
             "pose": {"position": [0., 0., 0.], "rotation": [0., 0., 0., 1.]}}
+
+
+def track_height(y):
+    # Three-metre ramps on either side of the twenty-centimetre crest.
+    return .2 * max(0., min(1., (-12.-y)/3., (y+20.)/3.))
 
 
 def race_scene():
@@ -52,44 +58,65 @@ def race_scene():
     identify(rival, "")
     component(rival, "SpiderCargoComponent")["computer_controlled"] = True
     for robot, x in ((player, -LANE), (rival, LANE)):
-        component(robot, "SpiderCargoComponent")["delivery_enabled"] = False
+        component(robot, "SpiderCargoComponent").update(delivery_enabled=False, speed_limit=SPRINT_PACE)
         robot["children"][0]["pose"]["position"][0] = x
     shell = next(c for c in rival["children"][0]["children"] if c["name"] == "Cargo")
     component(shell, "MeshRenderer")["material"].update(uuid="spider-heading-material", name="Heading")
     entities.append(rival)
 
-    floor = box(ground, "Starting straight", [0., -16., -.25], [17., 46., .5], "YardConcrete", collision=True)
+    floor = box(ground, "Starting straight", [0., -18., -.25], [17., 50., .5], "YardConcrete", collision=True)
     surfaces = [floor, ramp(ground, "Rise", -12., -15., 0., .20, 15., "YardSteel"),
                 box(ground, "Crest", [0., -16., .10], [15., 2., .20], "YardSteel", collision=True),
                 ramp(ground, "Descent", -17., -20., .20, 0., 15., "YardSteel")]
     entities.append(group("Walkable Terrain", surfaces))
-    # Boundary rails follow the bends and leave the full road open for passing.
-    points = [(0., 4.), (0., 0.), *GATES, (0., -38.)]
+    # Full-width straights reopen after each choke.
+    points = [(0., 4.), (0., 0.), *((cx, y) for cx, y, _ in GATES), (0., -42.)]
     for i, ((ax, ay), (bx, by)) in enumerate(zip(points, points[1:])):
         dx, dy = bx - ax, by - ay
         yaw = math.atan2(dx, -dy)
         for side in (-1, 1):
-            rail = box(ground, f"Race rail {i} {side}", ((ax + bx)/2 + side*(HALF_WIDTH + .22),
-                       (ay + by)/2, .40), (.32, math.hypot(dx, dy), .80), "YardSteel", collision=True)
-            rail["pose"]["rotation"] = [0., 0., math.sin(yaw/2), math.cos(yaw/2)]
+            rail = box(ground, f"Race rail {i} {side}", (side*(HALF_WIDTH + .22),
+                       (ay + by)/2, .40), (.32, abs(dy), .80), "YardSteel", collision=True)
             entities.append(rail)
         for dash in range(math.ceil(abs(dy)/1.8)):
             f = (dash + .5)/math.ceil(abs(dy)/1.8)
             y = ay + dy*f
-            z = .2 * max(0., min(1., (-12.-y)/3., (y+20.)/3.))
+            z = track_height(y)
             line = box(ground, f"Centre stripe {i} {dash}", [ax+dx*f, y, z+.012],
                        [.11, .75, .014], "Arm")
             line["pose"]["rotation"] = [0., 0., math.sin(yaw/2), math.cos(yaw/2)]
             entities.append(line)
 
-    for number, (cx, gy) in enumerate(GATES, 1):
+    for number, (cx, gy, opening) in enumerate(GATES, 1):
         for side in (-1, 1):
-            post_x = cx + side*(HALF_WIDTH + .22)
-            entities.append(box(ground, f"Gate {number} post {side}", [post_x, gy, 1.65],
-                                [.38, .45, 3.3], "Arm", collision=True, cast_shadow=True))
+            tip = cx + side * opening
+            outer = side * (HALF_WIDTH + .22)
+            if number < len(GATES):
+                # Sloping wings close each side all the way to the road boundary.
+                # A loose pair of crates forms the nose. Legs can shove them into the race.
+                crate_ground = track_height(gy)
+                for level in range(2):
+                    entities.append(cargo_crate(ground, f"Chicane {number} crate {side} {level}",
+                                                [tip - .58*side, gy, crate_ground + .31 + .62*level]))
+                dx, dy = tip - outer, -3.2
+                angle = math.atan2(dx, -dy)
+                wing = box(ground, f"Chicane {number} wing {side}", [(outer+tip)/2, gy-dy/2, .63],
+                           [.44, math.hypot(dx, dy), 1.26], "YardSteel", collision=True, cast_shadow=True)
+                wing["pose"]["rotation"] = [0., 0., math.sin(angle/2), math.cos(angle/2)]
+                entities.append(wing)
+                for stripe in range(3):
+                    f = (stripe + .5)/3
+                    cap = box(ground, f"Chicane {number} stripe {side} {stripe}",
+                              [outer+dx*f, gy-dy*(1-f), 1.27], [.45, .35, .02], "Arm")
+                    cap["pose"]["rotation"] = wing["pose"]["rotation"]
+                    entities.append(cap)
+            post_x = tip + side * .19
+            height = 3.4 if number == len(GATES) else 2.1
+            entities.append(box(ground, f"Gate {number} post {side}", [post_x, gy, height/2],
+                                [.38, .45, height], "Arm", collision=True, cast_shadow=True))
         if number == len(GATES):
             entities.append(box(ground, "Finish gantry", [cx, gy, 3.4],
-                                [2*HALF_WIDTH + .8, .45, .35], "Arm", cast_shadow=True))
+                                [2*opening + .8, .45, .35], "Arm", cast_shadow=True))
     for label, y in (("Grid", .1), ("Finish", GATES[-1][1])):
         for i in range(22):
             for row in (0, 1):
@@ -108,19 +135,34 @@ def race_scene():
     return package
 
 
-def check(pace):
+def check(pace, clear):
     from termin.player.headless import HeadlessRuntime
 
     runtime = HeadlessRuntime(ROOT, SCENE)
     try:
         runtime.initialize()
-        run_race(runtime, pace)
+        run_race(runtime, pace, clear)
     finally:
         runtime.shutdown()
 
 
-def run_race(runtime, pace):
+def robot_colliders(body):
+    from termin.colliders.collider_component import ColliderComponent
+
+    parts = {}
+    pending = [body]
+    while pending:
+        entity = pending.pop()
+        collider = entity.get_component(ColliderComponent)
+        if collider is not None:
+            parts[collider.attached_collider] = entity.name
+        pending.extend(entity.children())
+    return parts
+
+
+def run_race(runtime, pace, clear):
     from termin.base import Action, Key
+    from termin.collision import CollisionWorld
     from termin.physics_fem import FEMPhysicsWorldComponent
 
     lookup = runtime.scene.find_entity_by_name
@@ -138,16 +180,51 @@ def run_race(runtime, pace):
     if bot.speed or press.handled or race.started:
         raise RuntimeError("Computer consumed player input or started early")
     player.on_key(press)
+    collisions = CollisionWorld.from_scene(runtime.scene)
+    first, second = [robot_colliders(d._body) for d in race.drivers]
+    contacts = set()
+    choke_contacts = set()
+    last_y = bot._body.transform.global_position.y
+    peak_speed = 0.
     start = time.perf_counter()
     for step in range(90_000):
-        if race.started and race.finish[0] is None:
+        if clear and race.started and player.speed:
+            player.on_key(SimpleNamespace(action=Action.PRESS.value, key=Key.SPACE.value, handled=False))
+        elif not clear and race.started and race.finish[0] is None:
             # Supply the test player's steering. The opponent always uses the game AI.
-            cx, gy = GATES[race.gate[0]]
+            cx, gy, _ = GATES[race.gate[0]]
             pos = player._body.transform.global_position
-            player.heading = math.atan2(cx - LANE - pos.x, max(1.5, pos.y - gy))
-            player.speed = pace
+            offset = LANE if race.gate[0] == len(GATES)-1 else .45
+            player.heading = math.atan2(cx - offset - pos.x, max(1.5, pos.y - gy))
+            if player.status in (*GAIT_STALLED, "Down"):
+                player.on_key(SimpleNamespace(action=Action.PRESS.value, key=Key.R.value, handled=False))
+            elif player.status != "Getting up":
+                player.speed = pace
         runtime.step(.001)
+        if (step+1) % 1000 == 0:
+            y = bot._body.transform.global_position.y
+            peak_speed = max(peak_speed, last_y - y)
+            last_y = y
+        if clear and race.finish[1] is not None:
+            if race.finish[1] > 36. or peak_speed < 1.3:
+                raise RuntimeError(f"Slow clear run: {race.finish[1]:.2f} s, peak {peak_speed:.2f} m/s")
+            print(f"Clear run: CPU {race.finish[1]:.2f} s, peak over 1 s {peak_speed:.2f} m/s")
+            return
+        if not clear and step % 40 == 0:
+            for patch in collisions.detect_contacts():
+                a, b = patch.collider_a, patch.collider_b
+                if b in first:
+                    a, b = b, a
+                if a in first and b in second:
+                    contacts.add((first[a], second[b]))
+                    y = patch.points[0].point_on_a_world.y
+                    for gate, (_, gate_y, _) in enumerate(GATES[:-1], 1):
+                        if abs(y - gate_y) < 3.5:
+                            choke_contacts.add(gate)
         if all(t is not None for t in race.finish):
+            if pace == START_PACE and len(choke_contacts) < 2:
+                raise RuntimeError(f"Expected robot contacts in multiple chicanes, saw {choke_contacts}")
+            print(f"Robot contacts: {len(contacts)} distinct part pairs, chicanes {sorted(choke_contacts)}")
             real = time.perf_counter() - start
             print(f"{race.result}; finish times {race.finish[0]:.2f}, {race.finish[1]:.2f} s; "
                   f"{(step+1)/1000:.2f} simulated s in {real:.2f} wall s ({(step+1)/1000/real:.2f}x)")
@@ -160,10 +237,12 @@ def run_race(runtime, pace):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--check", action="store_true")
-    parser.add_argument("--pace", type=float, default=.78)
+    checks = parser.add_mutually_exclusive_group()
+    checks.add_argument("--check", action="store_true")
+    checks.add_argument("--check-clear", action="store_true", help="Time the computer with the player stopped")
+    parser.add_argument("--pace", type=float, default=START_PACE)
     args = parser.parse_args()
-    if args.check:
-        check(args.pace)
+    if args.check or args.check_clear:
+        check(args.pace, args.check_clear)
     else:
         (ROOT / SCENE).write_text(json.dumps(race_scene(), indent=2) + "\n")

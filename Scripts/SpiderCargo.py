@@ -23,6 +23,7 @@ TRIPODS = np.array([0, 1, 1, 0, 0, 1])
 JOINT_NAMES = ("Coxa Yaw", "Hip Pitch", "Knee Pitch")
 DOCK_Y = -19.
 MAX_SPEED = 1.15
+SPRINT_PACE = 1.65
 SPEED_INCREMENT = .15
 TURN_TAP = math.radians(5.)
 MAX_HEADING_LEAD = math.radians(25.)
@@ -62,6 +63,8 @@ class SpiderCargoComponent(InputComponent):
     component_category = "Spider"
     inspect_fields = {
         "computer_controlled": InspectField(path="computer_controlled", label="Computer Controlled", kind="bool"),
+        "speed_limit": InspectField(path="speed_limit", label="Maximum pace (m/s)", kind="float",
+                                    min=0., max=SPRINT_PACE, step=.05),
         "delivery_enabled": InspectField(path="delivery_enabled", label="Delivery objective", kind="bool"),
         "status": InspectField(path="status", label="Run Status", kind="string",
                                read_only=True, is_serializable=False),
@@ -69,6 +72,7 @@ class SpiderCargoComponent(InputComponent):
 
     def __init__(self) -> None:
         super().__init__()
+        self.speed_limit = MAX_SPEED
         self.computer_controlled = False
         self.delivery_enabled = True
         self.race_finished = False
@@ -219,7 +223,7 @@ class SpiderCargoComponent(InputComponent):
             return
         elif pace_key:
             increment = SPEED_INCREMENT if event.key == Key.W.value else -SPEED_INCREMENT
-            self.speed = min(MAX_SPEED, max(0., round(self.speed + increment, 2)))
+            self.speed = min(self.speed_limit, max(0., round(self.speed + increment, 2)))
         elif turn_key:
             angle = TURN_TAP
             if event.action == Action.REPEAT.value:
@@ -367,8 +371,8 @@ class SpiderCargoComponent(InputComponent):
             self._swing_start = self._anchors.copy()
             self._step_speed = self.speed
             # Keep the cadence fixed during each transfer, even if the command changes.
-            self._step_duration = np.interp(self.speed, (NORMAL_PACE, FAST_PACE),
-                                            (NORMAL_STEP_DURATION, FAST_STEP_DURATION))
+            self._step_duration = np.interp(self.speed, (NORMAL_PACE, FAST_PACE, MAX_SPEED, SPRINT_PACE),
+                                            (NORMAL_STEP_DURATION, FAST_STEP_DURATION, FAST_STEP_DURATION, .32))
             try:
                 self._ledge_steps = self._plan_ledge_steps(body) if self._terrain_world is not None else {}
             except NoReachableLanding as error:

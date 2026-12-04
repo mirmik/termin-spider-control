@@ -250,7 +250,8 @@
             "data": {
               "enabled": true,
               "fixed_update_priority": -10.0,
-              "delivery_enabled": false
+              "delivery_enabled": false,
+              "speed_limit": 1.65
             }
           }
         ],
@@ -267,7 +268,7 @@
             "flags": 0.0,
             "pose": {
               "position": [
-                -2.45,
+                -2.15,
                 0.0,
                 1.3965035054457322
               ],
@@ -8968,7 +8969,8 @@
               "enabled": true,
               "fixed_update_priority": -10.0,
               "computer_controlled": true,
-              "delivery_enabled": false
+              "delivery_enabled": false,
+              "speed_limit": 1.65
             }
           }
         ],
@@ -8985,7 +8987,7 @@
             "flags": 0.0,
             "pose": {
               "position": [
-                2.45,
+                2.15,
                 0.0,
                 1.3965035054457322
               ],
@@ -17396,7 +17398,7 @@
             "pose": {
               "position": [
                 0.0,
-                -16.0,
+                -18.0,
                 -0.25
               ],
               "rotation": [
@@ -17440,7 +17442,7 @@
                   ],
                   "mesh_offset_scale": [
                     17.0,
-                    46.0,
+                    50.0,
                     0.5
                   ]
                 }
@@ -17476,7 +17478,7 @@
                   "convex_hull_mesh_source": "Field",
                   "box_size": [
                     17.0,
-                    46.0,
+                    50.0,
                     0.5
                   ],
                   "convex_hull_mesh": {
@@ -18343,15 +18345,15 @@
         "flags": 0.0,
         "pose": {
           "position": [
-            -5.2700000000000005,
-            -4.5,
+            -5.87,
+            -4.0,
             0.4
           ],
           "rotation": [
             0.0,
             0.0,
-            0.06622725767146535,
-            0.9978045652036862
+            0.0,
+            1.0
           ]
         },
         "scale": [
@@ -18388,7 +18390,7 @@
               ],
               "mesh_offset_scale": [
                 0.32,
-                9.079647570252934,
+                8.0,
                 0.8
               ]
             }
@@ -18424,7 +18426,7 @@
               "convex_hull_mesh_source": "Field",
               "box_size": [
                 0.32,
-                9.079647570252934,
+                8.0,
                 0.8
               ],
               "convex_hull_mesh": {
@@ -18457,15 +18459,15 @@
         "flags": 0.0,
         "pose": {
           "position": [
-            6.47,
-            -4.5,
+            5.87,
+            -4.0,
             0.4
           ],
           "rotation": [
             0.0,
             0.0,
-            0.06622725767146535,
-            0.9978045652036862
+            0.0,
+            1.0
           ]
         },
         "scale": [
@@ -18502,7 +18504,7 @@
               ],
               "mesh_offset_scale": [
                 0.32,
-                9.079647570252934,
+                8.0,
                 0.8
               ]
             }
@@ -18538,7 +18540,7 @@
               "convex_hull_mesh_source": "Field",
               "box_size": [
                 0.32,
-                9.079647570252934,
+                8.0,
                 0.8
               ],
               "convex_hull_mesh": {
@@ -18571,15 +18573,15 @@
         "flags": 0.0,
         "pose": {
           "position": [
-            0.12,
-            -0.9,
+            -0.09000000000000001,
+            -0.8,
             0.012
           ],
           "rotation": [
             0.0,
             0.0,
-            0.06622725767146535,
-            0.9978045652036862
+            -0.0559851937622716,
+            0.9984315990990074
           ]
         },
         "scale": [
@@ -18654,15 +18656,15 @@
         "flags": 0.0,
         "pose": {
           "position": [
-            0.36,
-            -2.6999999999999997,
+            -0.27,
+            -2.4,
             0.012
           ],
           "rotation": [
             0.0,
             0.0,
-            0.06622725767146535,
-            0.9978045652036862
+            -0.0559851937622716,
+            0.9984315990990074
           ]
         },
         "scale": [
@@ -18737,15 +18739,15 @@
         "flags": 0.0,
         "pose": {
           "position": [
-            0.6,
-            -4.5,
+            -0.45,
+            -4.0,
             0.012
           ],
           "rotation": [
             0.0,
             0.0,
-            0.06622725767146535,
-            0.9978045652036862
+            -0.0559851937622716,
+            0.9984315990990074
           ]
         },
         "scale": [
@@ -18820,15 +18822,15 @@
         "flags": 0.0,
         "pose": {
           "position": [
-            0.84,
-            -6.3,
+            -0.63,
+            -5.6,
             0.012
           ],
           "rotation": [
             0.0,
             0.0,
-            0.06622725767146535,
-            0.9978045652036862
+            -0.0559851937622716,
+            0.9984315990990074
           ]
         },
         "scale": [
@@ -18903,15 +18905,15 @@
         "flags": 0.0,
         "pose": {
           "position": [
-            1.08,
-            -8.1,
+            -0.81,
+            -7.2,
             0.012
           ],
           "rotation": [
             0.0,
             0.0,
-            0.06622725767146535,
-            0.9978045652036862
+            -0.0559851937622716,
+            0.9984315990990074
           ]
         },
         "scale": [
@@ -18987,14 +18989,14 @@
         "pose": {
           "position": [
             -5.87,
-            -15.0,
+            -13.5,
             0.4
           ],
           "rotation": [
             0.0,
             0.0,
-            -0.09853761796664216,
-            0.9951333266680702
+            0.0,
+            1.0
           ]
         },
         "scale": [
@@ -19031,7 +19033,7 @@
               ],
               "mesh_offset_scale": [
                 0.32,
-                12.237646832622683,
+                11.0,
                 0.8
               ]
             }
@@ -19067,7 +19069,7 @@
               "convex_hull_mesh_source": "Field",
               "box_size": [
                 0.32,
-                12.237646832622683,
+                11.0,
                 0.8
               ],
               "convex_hull_mesh": {
@@ -19101,14 +19103,14 @@
         "pose": {
           "position": [
             5.87,
-            -15.0,
+            -13.5,
             0.4
           ],
           "rotation": [
             0.0,
             0.0,
-            -0.09853761796664216,
-            0.9951333266680702
+            0.0,
+            1.0
           ]
         },
         "scale": [
@@ -19145,7 +19147,7 @@
               ],
               "mesh_offset_scale": [
                 0.32,
-                12.237646832622683,
+                11.0,
                 0.8
               ]
             }
@@ -19181,7 +19183,7 @@
               "convex_hull_mesh_source": "Field",
               "box_size": [
                 0.32,
-                12.237646832622683,
+                11.0,
                 0.8
               ],
               "convex_hull_mesh": {
@@ -19214,15 +19216,15 @@
         "flags": 0.0,
         "pose": {
           "position": [
-            1.0285714285714285,
-            -9.857142857142858,
+            -0.725,
+            -8.785714285714286,
             0.012
           ],
           "rotation": [
             0.0,
             0.0,
-            -0.09853761796664216,
-            0.9951333266680702
+            0.10935594795606968,
+            0.9940026542452638
           ]
         },
         "scale": [
@@ -19297,15 +19299,15 @@
         "flags": 0.0,
         "pose": {
           "position": [
-            0.6857142857142857,
-            -11.571428571428571,
+            -0.375,
+            -10.357142857142858,
             0.012
           ],
           "rotation": [
             0.0,
             0.0,
-            -0.09853761796664216,
-            0.9951333266680702
+            0.10935594795606968,
+            0.9940026542452638
           ]
         },
         "scale": [
@@ -19380,15 +19382,15 @@
         "flags": 0.0,
         "pose": {
           "position": [
-            0.34285714285714286,
-            -13.285714285714285,
-            0.09771428571428564
+            -0.02499999999999991,
+            -11.928571428571429,
+            0.012
           ],
           "rotation": [
             0.0,
             0.0,
-            -0.09853761796664216,
-            0.9951333266680702
+            0.10935594795606968,
+            0.9940026542452638
           ]
         },
         "scale": [
@@ -19463,15 +19465,15 @@
         "flags": 0.0,
         "pose": {
           "position": [
-            0.0,
-            -15.0,
-            0.21200000000000002
+            0.32500000000000007,
+            -13.5,
+            0.112
           ],
           "rotation": [
             0.0,
             0.0,
-            -0.09853761796664216,
-            0.9951333266680702
+            0.10935594795606968,
+            0.9940026542452638
           ]
         },
         "scale": [
@@ -19546,15 +19548,15 @@
         "flags": 0.0,
         "pose": {
           "position": [
-            -0.34285714285714297,
-            -16.714285714285715,
+            0.6750000000000002,
+            -15.071428571428573,
             0.21200000000000002
           ],
           "rotation": [
             0.0,
             0.0,
-            -0.09853761796664216,
-            0.9951333266680702
+            0.10935594795606968,
+            0.9940026542452638
           ]
         },
         "scale": [
@@ -19629,15 +19631,15 @@
         "flags": 0.0,
         "pose": {
           "position": [
-            -0.6857142857142857,
-            -18.42857142857143,
-            0.11676190476190464
+            1.025,
+            -16.642857142857142,
+            0.21200000000000002
           ],
           "rotation": [
             0.0,
             0.0,
-            -0.09853761796664216,
-            0.9951333266680702
+            0.10935594795606968,
+            0.9940026542452638
           ]
         },
         "scale": [
@@ -19712,15 +19714,15 @@
         "flags": 0.0,
         "pose": {
           "position": [
-            -1.0285714285714287,
-            -20.142857142857142,
-            0.012
+            1.3750000000000004,
+            -18.214285714285715,
+            0.131047619047619
           ],
           "rotation": [
             0.0,
             0.0,
-            -0.09853761796664216,
-            0.9951333266680702
+            0.10935594795606968,
+            0.9940026542452638
           ]
         },
         "scale": [
@@ -19795,15 +19797,15 @@
         "flags": 0.0,
         "pose": {
           "position": [
-            -6.47,
-            -27.0,
+            -5.87,
+            -23.5,
             0.4
           ],
           "rotation": [
             0.0,
             0.0,
-            0.04981370188015976,
-            0.998758526924799
+            0.0,
+            1.0
           ]
         },
         "scale": [
@@ -19840,7 +19842,7 @@
               ],
               "mesh_offset_scale": [
                 0.32,
-                12.059850745345068,
+                9.0,
                 0.8
               ]
             }
@@ -19876,7 +19878,7 @@
               "convex_hull_mesh_source": "Field",
               "box_size": [
                 0.32,
-                12.059850745345068,
+                9.0,
                 0.8
               ],
               "convex_hull_mesh": {
@@ -19909,15 +19911,15 @@
         "flags": 0.0,
         "pose": {
           "position": [
-            5.2700000000000005,
-            -27.0,
+            5.87,
+            -23.5,
             0.4
           ],
           "rotation": [
             0.0,
             0.0,
-            0.04981370188015976,
-            0.998758526924799
+            0.0,
+            1.0
           ]
         },
         "scale": [
@@ -19954,7 +19956,7 @@
               ],
               "mesh_offset_scale": [
                 0.32,
-                12.059850745345068,
+                9.0,
                 0.8
               ]
             }
@@ -19990,7 +19992,7 @@
               "convex_hull_mesh_source": "Field",
               "box_size": [
                 0.32,
-                12.059850745345068,
+                9.0,
                 0.8
               ],
               "convex_hull_mesh": {
@@ -20023,15 +20025,15 @@
         "flags": 0.0,
         "pose": {
           "position": [
-            -1.1142857142857143,
-            -21.857142857142858,
-            0.012
+            1.26,
+            -19.9,
+            0.018666666666666762
           ],
           "rotation": [
             0.0,
             0.0,
-            0.04981370188015976,
-            0.998758526924799
+            -0.15522847061539463,
+            0.9878785967467894
           ]
         },
         "scale": [
@@ -20106,15 +20108,15 @@
         "flags": 0.0,
         "pose": {
           "position": [
-            -0.9428571428571428,
-            -23.57142857142857,
+            0.6799999999999999,
+            -21.7,
             0.012
           ],
           "rotation": [
             0.0,
             0.0,
-            0.04981370188015976,
-            0.998758526924799
+            -0.15522847061539463,
+            0.9878785967467894
           ]
         },
         "scale": [
@@ -20189,15 +20191,15 @@
         "flags": 0.0,
         "pose": {
           "position": [
-            -0.7714285714285714,
-            -25.285714285714285,
+            0.09999999999999987,
+            -23.5,
             0.012
           ],
           "rotation": [
             0.0,
             0.0,
-            0.04981370188015976,
-            0.998758526924799
+            -0.15522847061539463,
+            0.9878785967467894
           ]
         },
         "scale": [
@@ -20272,15 +20274,15 @@
         "flags": 0.0,
         "pose": {
           "position": [
-            -0.6,
-            -27.0,
+            -0.4800000000000002,
+            -25.3,
             0.012
           ],
           "rotation": [
             0.0,
             0.0,
-            0.04981370188015976,
-            0.998758526924799
+            -0.15522847061539463,
+            0.9878785967467894
           ]
         },
         "scale": [
@@ -20355,15 +20357,15 @@
         "flags": 0.0,
         "pose": {
           "position": [
-            -0.4285714285714285,
-            -28.714285714285715,
+            -1.0600000000000003,
+            -27.1,
             0.012
           ],
           "rotation": [
             0.0,
             0.0,
-            0.04981370188015976,
-            0.998758526924799
+            -0.15522847061539463,
+            0.9878785967467894
           ]
         },
         "scale": [
@@ -20427,172 +20429,6 @@
         ]
       },
       {
-        "uuid": "863455b3-ee84-5d5c-be58-0d0763ba2a00",
-        "name": "Centre stripe 3 5",
-        "priority": 0.0,
-        "visible": true,
-        "enabled": true,
-        "pickable": true,
-        "selectable": true,
-        "layer": 0.0,
-        "flags": 0.0,
-        "pose": {
-          "position": [
-            -0.2571428571428571,
-            -30.42857142857143,
-            0.012
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.04981370188015976,
-            0.998758526924799
-          ]
-        },
-        "scale": [
-          1.0,
-          1.0,
-          1.0
-        ],
-        "components": [
-          {
-            "source_id": "863455b3-ee84-5d5c-be58-0d0763ba2a00-MeshComponent",
-            "type": "MeshComponent",
-            "data": {
-              "enabled": true,
-              "update_priority": 0.0,
-              "fixed_update_priority": 0.0,
-              "late_update_priority": 0.0,
-              "mesh_generated": false,
-              "mesh": {
-                "uuid": "00000000-0000-0000-0003-000000000001",
-                "name": "Cube",
-                "type": "uuid",
-                "kind": "tc_mesh"
-              },
-              "mesh_offset_enabled": true,
-              "mesh_offset_position": [
-                0.0,
-                0.0,
-                0.0
-              ],
-              "mesh_offset_euler": [
-                0.0,
-                0.0,
-                0.0
-              ],
-              "mesh_offset_scale": [
-                0.11,
-                0.75,
-                0.014
-              ]
-            }
-          },
-          {
-            "source_id": "863455b3-ee84-5d5c-be58-0d0763ba2a00-MeshRenderer",
-            "type": "MeshRenderer",
-            "data": {
-              "enabled": true,
-              "update_priority": 0.0,
-              "fixed_update_priority": 0.0,
-              "late_update_priority": 0.0,
-              "material": {
-                "uuid": "spider-arm-material",
-                "name": "Arm",
-                "type": "uuid",
-                "kind": "tc_material"
-              },
-              "cast_shadow": false,
-              "_override_material": false,
-              "materials": []
-            }
-          }
-        ]
-      },
-      {
-        "uuid": "e5542eec-5137-5c7a-819b-7e70b5fed163",
-        "name": "Centre stripe 3 6",
-        "priority": 0.0,
-        "visible": true,
-        "enabled": true,
-        "pickable": true,
-        "selectable": true,
-        "layer": 0.0,
-        "flags": 0.0,
-        "pose": {
-          "position": [
-            -0.08571428571428563,
-            -32.14285714285714,
-            0.012
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.04981370188015976,
-            0.998758526924799
-          ]
-        },
-        "scale": [
-          1.0,
-          1.0,
-          1.0
-        ],
-        "components": [
-          {
-            "source_id": "e5542eec-5137-5c7a-819b-7e70b5fed163-MeshComponent",
-            "type": "MeshComponent",
-            "data": {
-              "enabled": true,
-              "update_priority": 0.0,
-              "fixed_update_priority": 0.0,
-              "late_update_priority": 0.0,
-              "mesh_generated": false,
-              "mesh": {
-                "uuid": "00000000-0000-0000-0003-000000000001",
-                "name": "Cube",
-                "type": "uuid",
-                "kind": "tc_mesh"
-              },
-              "mesh_offset_enabled": true,
-              "mesh_offset_position": [
-                0.0,
-                0.0,
-                0.0
-              ],
-              "mesh_offset_euler": [
-                0.0,
-                0.0,
-                0.0
-              ],
-              "mesh_offset_scale": [
-                0.11,
-                0.75,
-                0.014
-              ]
-            }
-          },
-          {
-            "source_id": "e5542eec-5137-5c7a-819b-7e70b5fed163-MeshRenderer",
-            "type": "MeshRenderer",
-            "data": {
-              "enabled": true,
-              "update_priority": 0.0,
-              "fixed_update_priority": 0.0,
-              "late_update_priority": 0.0,
-              "material": {
-                "uuid": "spider-arm-material",
-                "name": "Arm",
-                "type": "uuid",
-                "kind": "tc_material"
-              },
-              "cast_shadow": false,
-              "_override_material": false,
-              "materials": []
-            }
-          }
-        ]
-      },
-      {
         "uuid": "d73d3de0-956a-5fde-8f13-c7ac778cbf4f",
         "name": "Race rail 4 -1",
         "priority": 0.0,
@@ -20605,7 +20441,7 @@
         "pose": {
           "position": [
             -5.87,
-            -35.5,
+            -32.0,
             0.4
           ],
           "rotation": [
@@ -20649,7 +20485,7 @@
               ],
               "mesh_offset_scale": [
                 0.32,
-                5.0,
+                8.0,
                 0.8
               ]
             }
@@ -20685,7 +20521,7 @@
               "convex_hull_mesh_source": "Field",
               "box_size": [
                 0.32,
-                5.0,
+                8.0,
                 0.8
               ],
               "convex_hull_mesh": {
@@ -20719,7 +20555,7 @@
         "pose": {
           "position": [
             5.87,
-            -35.5,
+            -32.0,
             0.4
           ],
           "rotation": [
@@ -20763,7 +20599,7 @@
               ],
               "mesh_offset_scale": [
                 0.32,
-                5.0,
+                8.0,
                 0.8
               ]
             }
@@ -20799,7 +20635,7 @@
               "convex_hull_mesh_source": "Field",
               "box_size": [
                 0.32,
-                5.0,
+                8.0,
                 0.8
               ],
               "convex_hull_mesh": {
@@ -20832,15 +20668,15 @@
         "flags": 0.0,
         "pose": {
           "position": [
-            0.0,
-            -33.833333333333336,
+            -1.215,
+            -28.8,
             0.012
           ],
           "rotation": [
             0.0,
             0.0,
-            0.0,
-            1.0
+            0.08349020667982106,
+            0.9965085977494428
           ]
         },
         "scale": [
@@ -20915,15 +20751,15 @@
         "flags": 0.0,
         "pose": {
           "position": [
-            0.0,
-            -35.5,
+            -0.9450000000000001,
+            -30.4,
             0.012
           ],
           "rotation": [
             0.0,
             0.0,
-            0.0,
-            1.0
+            0.08349020667982106,
+            0.9965085977494428
           ]
         },
         "scale": [
@@ -20998,15 +20834,15 @@
         "flags": 0.0,
         "pose": {
           "position": [
-            0.0,
-            -37.166666666666664,
+            -0.675,
+            -32.0,
             0.012
           ],
           "rotation": [
             0.0,
             0.0,
-            0.0,
-            1.0
+            0.08349020667982106,
+            0.9965085977494428
           ]
         },
         "scale": [
@@ -21070,6 +20906,1347 @@
         ]
       },
       {
+        "uuid": "ad1383c8-8caf-5c62-8b7d-a7177becb249",
+        "name": "Centre stripe 4 3",
+        "priority": 0.0,
+        "visible": true,
+        "enabled": true,
+        "pickable": true,
+        "selectable": true,
+        "layer": 0.0,
+        "flags": 0.0,
+        "pose": {
+          "position": [
+            -0.40500000000000014,
+            -33.6,
+            0.012
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.08349020667982106,
+            0.9965085977494428
+          ]
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "source_id": "ad1383c8-8caf-5c62-8b7d-a7177becb249-MeshComponent",
+            "type": "MeshComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "mesh_generated": false,
+              "mesh": {
+                "uuid": "00000000-0000-0000-0003-000000000001",
+                "name": "Cube",
+                "type": "uuid",
+                "kind": "tc_mesh"
+              },
+              "mesh_offset_enabled": true,
+              "mesh_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_scale": [
+                0.11,
+                0.75,
+                0.014
+              ]
+            }
+          },
+          {
+            "source_id": "ad1383c8-8caf-5c62-8b7d-a7177becb249-MeshRenderer",
+            "type": "MeshRenderer",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "material": {
+                "uuid": "spider-arm-material",
+                "name": "Arm",
+                "type": "uuid",
+                "kind": "tc_material"
+              },
+              "cast_shadow": false,
+              "_override_material": false,
+              "materials": []
+            }
+          }
+        ]
+      },
+      {
+        "uuid": "067e863f-6385-5d9f-9d4c-74f8a615f1a7",
+        "name": "Centre stripe 4 4",
+        "priority": 0.0,
+        "visible": true,
+        "enabled": true,
+        "pickable": true,
+        "selectable": true,
+        "layer": 0.0,
+        "flags": 0.0,
+        "pose": {
+          "position": [
+            -0.135,
+            -35.2,
+            0.012
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.08349020667982106,
+            0.9965085977494428
+          ]
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "source_id": "067e863f-6385-5d9f-9d4c-74f8a615f1a7-MeshComponent",
+            "type": "MeshComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "mesh_generated": false,
+              "mesh": {
+                "uuid": "00000000-0000-0000-0003-000000000001",
+                "name": "Cube",
+                "type": "uuid",
+                "kind": "tc_mesh"
+              },
+              "mesh_offset_enabled": true,
+              "mesh_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_scale": [
+                0.11,
+                0.75,
+                0.014
+              ]
+            }
+          },
+          {
+            "source_id": "067e863f-6385-5d9f-9d4c-74f8a615f1a7-MeshRenderer",
+            "type": "MeshRenderer",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "material": {
+                "uuid": "spider-arm-material",
+                "name": "Arm",
+                "type": "uuid",
+                "kind": "tc_material"
+              },
+              "cast_shadow": false,
+              "_override_material": false,
+              "materials": []
+            }
+          }
+        ]
+      },
+      {
+        "uuid": "97c09164-7d7b-5f52-a272-4eb0d277f837",
+        "name": "Race rail 5 -1",
+        "priority": 0.0,
+        "visible": true,
+        "enabled": true,
+        "pickable": true,
+        "selectable": true,
+        "layer": 0.0,
+        "flags": 0.0,
+        "pose": {
+          "position": [
+            -5.87,
+            -39.0,
+            0.4
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "source_id": "97c09164-7d7b-5f52-a272-4eb0d277f837-MeshComponent",
+            "type": "MeshComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "mesh_generated": false,
+              "mesh": {
+                "uuid": "00000000-0000-0000-0003-000000000001",
+                "name": "Cube",
+                "type": "uuid",
+                "kind": "tc_mesh"
+              },
+              "mesh_offset_enabled": true,
+              "mesh_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_scale": [
+                0.32,
+                6.0,
+                0.8
+              ]
+            }
+          },
+          {
+            "source_id": "97c09164-7d7b-5f52-a272-4eb0d277f837-MeshRenderer",
+            "type": "MeshRenderer",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "material": {
+                "uuid": "spider-yardsteel-material",
+                "name": "YardSteel",
+                "type": "uuid",
+                "kind": "tc_material"
+              },
+              "cast_shadow": false,
+              "_override_material": false,
+              "materials": []
+            }
+          },
+          {
+            "source_id": "97c09164-7d7b-5f52-a272-4eb0d277f837-ColliderComponent",
+            "type": "ColliderComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "collider_type": "Box",
+              "convex_hull_mesh_source": "Field",
+              "box_size": [
+                0.32,
+                6.0,
+                0.8
+              ],
+              "convex_hull_mesh": {
+                "type": "none"
+              },
+              "collider_offset_enabled": false,
+              "collider_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "collider_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "uuid": "6f990aca-f4b0-5c03-87dd-b1db5de617bf",
+        "name": "Race rail 5 1",
+        "priority": 0.0,
+        "visible": true,
+        "enabled": true,
+        "pickable": true,
+        "selectable": true,
+        "layer": 0.0,
+        "flags": 0.0,
+        "pose": {
+          "position": [
+            5.87,
+            -39.0,
+            0.4
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "source_id": "6f990aca-f4b0-5c03-87dd-b1db5de617bf-MeshComponent",
+            "type": "MeshComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "mesh_generated": false,
+              "mesh": {
+                "uuid": "00000000-0000-0000-0003-000000000001",
+                "name": "Cube",
+                "type": "uuid",
+                "kind": "tc_mesh"
+              },
+              "mesh_offset_enabled": true,
+              "mesh_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_scale": [
+                0.32,
+                6.0,
+                0.8
+              ]
+            }
+          },
+          {
+            "source_id": "6f990aca-f4b0-5c03-87dd-b1db5de617bf-MeshRenderer",
+            "type": "MeshRenderer",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "material": {
+                "uuid": "spider-yardsteel-material",
+                "name": "YardSteel",
+                "type": "uuid",
+                "kind": "tc_material"
+              },
+              "cast_shadow": false,
+              "_override_material": false,
+              "materials": []
+            }
+          },
+          {
+            "source_id": "6f990aca-f4b0-5c03-87dd-b1db5de617bf-ColliderComponent",
+            "type": "ColliderComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "collider_type": "Box",
+              "convex_hull_mesh_source": "Field",
+              "box_size": [
+                0.32,
+                6.0,
+                0.8
+              ],
+              "convex_hull_mesh": {
+                "type": "none"
+              },
+              "collider_offset_enabled": false,
+              "collider_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "collider_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "uuid": "37068552-dc2e-57cc-aa62-26ea3b657594",
+        "name": "Centre stripe 5 0",
+        "priority": 0.0,
+        "visible": true,
+        "enabled": true,
+        "pickable": true,
+        "selectable": true,
+        "layer": 0.0,
+        "flags": 0.0,
+        "pose": {
+          "position": [
+            0.0,
+            -36.75,
+            0.012
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "source_id": "37068552-dc2e-57cc-aa62-26ea3b657594-MeshComponent",
+            "type": "MeshComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "mesh_generated": false,
+              "mesh": {
+                "uuid": "00000000-0000-0000-0003-000000000001",
+                "name": "Cube",
+                "type": "uuid",
+                "kind": "tc_mesh"
+              },
+              "mesh_offset_enabled": true,
+              "mesh_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_scale": [
+                0.11,
+                0.75,
+                0.014
+              ]
+            }
+          },
+          {
+            "source_id": "37068552-dc2e-57cc-aa62-26ea3b657594-MeshRenderer",
+            "type": "MeshRenderer",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "material": {
+                "uuid": "spider-arm-material",
+                "name": "Arm",
+                "type": "uuid",
+                "kind": "tc_material"
+              },
+              "cast_shadow": false,
+              "_override_material": false,
+              "materials": []
+            }
+          }
+        ]
+      },
+      {
+        "uuid": "6c2121b8-6da4-5856-a27d-480a303843ac",
+        "name": "Centre stripe 5 1",
+        "priority": 0.0,
+        "visible": true,
+        "enabled": true,
+        "pickable": true,
+        "selectable": true,
+        "layer": 0.0,
+        "flags": 0.0,
+        "pose": {
+          "position": [
+            0.0,
+            -38.25,
+            0.012
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "source_id": "6c2121b8-6da4-5856-a27d-480a303843ac-MeshComponent",
+            "type": "MeshComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "mesh_generated": false,
+              "mesh": {
+                "uuid": "00000000-0000-0000-0003-000000000001",
+                "name": "Cube",
+                "type": "uuid",
+                "kind": "tc_mesh"
+              },
+              "mesh_offset_enabled": true,
+              "mesh_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_scale": [
+                0.11,
+                0.75,
+                0.014
+              ]
+            }
+          },
+          {
+            "source_id": "6c2121b8-6da4-5856-a27d-480a303843ac-MeshRenderer",
+            "type": "MeshRenderer",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "material": {
+                "uuid": "spider-arm-material",
+                "name": "Arm",
+                "type": "uuid",
+                "kind": "tc_material"
+              },
+              "cast_shadow": false,
+              "_override_material": false,
+              "materials": []
+            }
+          }
+        ]
+      },
+      {
+        "uuid": "a693fab3-5c5b-5c52-93dc-a6af0afe4e91",
+        "name": "Centre stripe 5 2",
+        "priority": 0.0,
+        "visible": true,
+        "enabled": true,
+        "pickable": true,
+        "selectable": true,
+        "layer": 0.0,
+        "flags": 0.0,
+        "pose": {
+          "position": [
+            0.0,
+            -39.75,
+            0.012
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "source_id": "a693fab3-5c5b-5c52-93dc-a6af0afe4e91-MeshComponent",
+            "type": "MeshComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "mesh_generated": false,
+              "mesh": {
+                "uuid": "00000000-0000-0000-0003-000000000001",
+                "name": "Cube",
+                "type": "uuid",
+                "kind": "tc_mesh"
+              },
+              "mesh_offset_enabled": true,
+              "mesh_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_scale": [
+                0.11,
+                0.75,
+                0.014
+              ]
+            }
+          },
+          {
+            "source_id": "a693fab3-5c5b-5c52-93dc-a6af0afe4e91-MeshRenderer",
+            "type": "MeshRenderer",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "material": {
+                "uuid": "spider-arm-material",
+                "name": "Arm",
+                "type": "uuid",
+                "kind": "tc_material"
+              },
+              "cast_shadow": false,
+              "_override_material": false,
+              "materials": []
+            }
+          }
+        ]
+      },
+      {
+        "uuid": "0fb29dfc-e756-531b-aa3e-918c5e3956e6",
+        "name": "Centre stripe 5 3",
+        "priority": 0.0,
+        "visible": true,
+        "enabled": true,
+        "pickable": true,
+        "selectable": true,
+        "layer": 0.0,
+        "flags": 0.0,
+        "pose": {
+          "position": [
+            0.0,
+            -41.25,
+            0.012
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "source_id": "0fb29dfc-e756-531b-aa3e-918c5e3956e6-MeshComponent",
+            "type": "MeshComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "mesh_generated": false,
+              "mesh": {
+                "uuid": "00000000-0000-0000-0003-000000000001",
+                "name": "Cube",
+                "type": "uuid",
+                "kind": "tc_mesh"
+              },
+              "mesh_offset_enabled": true,
+              "mesh_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_scale": [
+                0.11,
+                0.75,
+                0.014
+              ]
+            }
+          },
+          {
+            "source_id": "0fb29dfc-e756-531b-aa3e-918c5e3956e6-MeshRenderer",
+            "type": "MeshRenderer",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "material": {
+                "uuid": "spider-arm-material",
+                "name": "Arm",
+                "type": "uuid",
+                "kind": "tc_material"
+              },
+              "cast_shadow": false,
+              "_override_material": false,
+              "materials": []
+            }
+          }
+        ]
+      },
+      {
+        "uuid": "5add9443-29f1-5c83-a5f7-1fe8f292c7e6",
+        "name": "Chicane 1 crate -1 0",
+        "priority": 0.0,
+        "visible": true,
+        "enabled": true,
+        "pickable": true,
+        "selectable": true,
+        "layer": 0.0,
+        "flags": 0.0,
+        "pose": {
+          "position": [
+            -3.67,
+            -8.0,
+            0.31
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "source_id": "5add9443-29f1-5c83-a5f7-1fe8f292c7e6-MeshComponent",
+            "type": "MeshComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "mesh_generated": false,
+              "mesh": {
+                "uuid": "00000000-0000-0000-0003-000000000001",
+                "name": "Cube",
+                "type": "uuid",
+                "kind": "tc_mesh"
+              },
+              "mesh_offset_enabled": true,
+              "mesh_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_scale": [
+                0.66,
+                0.64,
+                0.62
+              ]
+            }
+          },
+          {
+            "source_id": "5add9443-29f1-5c83-a5f7-1fe8f292c7e6-MeshRenderer",
+            "type": "MeshRenderer",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "material": {
+                "uuid": "spider-yardwood-material",
+                "name": "YardWood",
+                "type": "uuid",
+                "kind": "tc_material"
+              },
+              "cast_shadow": true,
+              "_override_material": false,
+              "materials": []
+            }
+          },
+          {
+            "source_id": "5add9443-29f1-5c83-a5f7-1fe8f292c7e6-ColliderComponent",
+            "type": "ColliderComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "collider_type": "Box",
+              "convex_hull_mesh_source": "Field",
+              "box_size": [
+                0.66,
+                0.64,
+                0.62
+              ],
+              "convex_hull_mesh": {
+                "type": "none"
+              },
+              "collider_offset_enabled": false,
+              "collider_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "collider_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "source_id": "5add9443-29f1-5c83-a5f7-1fe8f292c7e6-FEMRigidBodyComponent",
+            "type": "FEMRigidBodyComponent",
+            "data": {
+              "mass": 1.0,
+              "inertia_diagonal": [
+                0.06616666666666667,
+                0.06833333333333334,
+                0.07043333333333333
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "uuid": "8225d652-4375-50e4-9f0d-9db0fed5d07d",
+        "name": "Chicane 1 crate -1 1",
+        "priority": 0.0,
+        "visible": true,
+        "enabled": true,
+        "pickable": true,
+        "selectable": true,
+        "layer": 0.0,
+        "flags": 0.0,
+        "pose": {
+          "position": [
+            -3.67,
+            -8.0,
+            0.9299999999999999
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "source_id": "8225d652-4375-50e4-9f0d-9db0fed5d07d-MeshComponent",
+            "type": "MeshComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "mesh_generated": false,
+              "mesh": {
+                "uuid": "00000000-0000-0000-0003-000000000001",
+                "name": "Cube",
+                "type": "uuid",
+                "kind": "tc_mesh"
+              },
+              "mesh_offset_enabled": true,
+              "mesh_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_scale": [
+                0.66,
+                0.64,
+                0.62
+              ]
+            }
+          },
+          {
+            "source_id": "8225d652-4375-50e4-9f0d-9db0fed5d07d-MeshRenderer",
+            "type": "MeshRenderer",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "material": {
+                "uuid": "spider-yardwood-material",
+                "name": "YardWood",
+                "type": "uuid",
+                "kind": "tc_material"
+              },
+              "cast_shadow": true,
+              "_override_material": false,
+              "materials": []
+            }
+          },
+          {
+            "source_id": "8225d652-4375-50e4-9f0d-9db0fed5d07d-ColliderComponent",
+            "type": "ColliderComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "collider_type": "Box",
+              "convex_hull_mesh_source": "Field",
+              "box_size": [
+                0.66,
+                0.64,
+                0.62
+              ],
+              "convex_hull_mesh": {
+                "type": "none"
+              },
+              "collider_offset_enabled": false,
+              "collider_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "collider_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "source_id": "8225d652-4375-50e4-9f0d-9db0fed5d07d-FEMRigidBodyComponent",
+            "type": "FEMRigidBodyComponent",
+            "data": {
+              "mass": 1.0,
+              "inertia_diagonal": [
+                0.06616666666666667,
+                0.06833333333333334,
+                0.07043333333333333
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "uuid": "ccf3b7cc-6849-54c1-a4e6-a321861e61b8",
+        "name": "Chicane 1 wing -1",
+        "priority": 0.0,
+        "visible": true,
+        "enabled": true,
+        "pickable": true,
+        "selectable": true,
+        "layer": 0.0,
+        "flags": 0.0,
+        "pose": {
+          "position": [
+            -5.0600000000000005,
+            -6.4,
+            0.63
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.23217923835481935,
+            0.9726730186845813
+          ]
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "source_id": "ccf3b7cc-6849-54c1-a4e6-a321861e61b8-MeshComponent",
+            "type": "MeshComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "mesh_generated": false,
+              "mesh": {
+                "uuid": "00000000-0000-0000-0003-000000000001",
+                "name": "Cube",
+                "type": "uuid",
+                "kind": "tc_mesh"
+              },
+              "mesh_offset_enabled": true,
+              "mesh_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_scale": [
+                0.44,
+                3.5866976454672064,
+                1.26
+              ]
+            }
+          },
+          {
+            "source_id": "ccf3b7cc-6849-54c1-a4e6-a321861e61b8-MeshRenderer",
+            "type": "MeshRenderer",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "material": {
+                "uuid": "spider-yardsteel-material",
+                "name": "YardSteel",
+                "type": "uuid",
+                "kind": "tc_material"
+              },
+              "cast_shadow": true,
+              "_override_material": false,
+              "materials": []
+            }
+          },
+          {
+            "source_id": "ccf3b7cc-6849-54c1-a4e6-a321861e61b8-ColliderComponent",
+            "type": "ColliderComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "collider_type": "Box",
+              "convex_hull_mesh_source": "Field",
+              "box_size": [
+                0.44,
+                3.5866976454672064,
+                1.26
+              ],
+              "convex_hull_mesh": {
+                "type": "none"
+              },
+              "collider_offset_enabled": false,
+              "collider_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "collider_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "uuid": "d0f7eb2f-19ea-5387-a708-aecb3af2345e",
+        "name": "Chicane 1 stripe -1 0",
+        "priority": 0.0,
+        "visible": true,
+        "enabled": true,
+        "pickable": true,
+        "selectable": true,
+        "layer": 0.0,
+        "flags": 0.0,
+        "pose": {
+          "position": [
+            -5.6,
+            -5.333333333333333,
+            1.27
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.23217923835481935,
+            0.9726730186845813
+          ]
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "source_id": "d0f7eb2f-19ea-5387-a708-aecb3af2345e-MeshComponent",
+            "type": "MeshComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "mesh_generated": false,
+              "mesh": {
+                "uuid": "00000000-0000-0000-0003-000000000001",
+                "name": "Cube",
+                "type": "uuid",
+                "kind": "tc_mesh"
+              },
+              "mesh_offset_enabled": true,
+              "mesh_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_scale": [
+                0.45,
+                0.35,
+                0.02
+              ]
+            }
+          },
+          {
+            "source_id": "d0f7eb2f-19ea-5387-a708-aecb3af2345e-MeshRenderer",
+            "type": "MeshRenderer",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "material": {
+                "uuid": "spider-arm-material",
+                "name": "Arm",
+                "type": "uuid",
+                "kind": "tc_material"
+              },
+              "cast_shadow": false,
+              "_override_material": false,
+              "materials": []
+            }
+          }
+        ]
+      },
+      {
+        "uuid": "e35095cd-ff88-5dcd-930f-5861cc3cf787",
+        "name": "Chicane 1 stripe -1 1",
+        "priority": 0.0,
+        "visible": true,
+        "enabled": true,
+        "pickable": true,
+        "selectable": true,
+        "layer": 0.0,
+        "flags": 0.0,
+        "pose": {
+          "position": [
+            -5.0600000000000005,
+            -6.4,
+            1.27
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.23217923835481935,
+            0.9726730186845813
+          ]
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "source_id": "e35095cd-ff88-5dcd-930f-5861cc3cf787-MeshComponent",
+            "type": "MeshComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "mesh_generated": false,
+              "mesh": {
+                "uuid": "00000000-0000-0000-0003-000000000001",
+                "name": "Cube",
+                "type": "uuid",
+                "kind": "tc_mesh"
+              },
+              "mesh_offset_enabled": true,
+              "mesh_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_scale": [
+                0.45,
+                0.35,
+                0.02
+              ]
+            }
+          },
+          {
+            "source_id": "e35095cd-ff88-5dcd-930f-5861cc3cf787-MeshRenderer",
+            "type": "MeshRenderer",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "material": {
+                "uuid": "spider-arm-material",
+                "name": "Arm",
+                "type": "uuid",
+                "kind": "tc_material"
+              },
+              "cast_shadow": false,
+              "_override_material": false,
+              "materials": []
+            }
+          }
+        ]
+      },
+      {
+        "uuid": "30d3f31a-6c89-5bc4-a3e0-6ca1a344f7e1",
+        "name": "Chicane 1 stripe -1 2",
+        "priority": 0.0,
+        "visible": true,
+        "enabled": true,
+        "pickable": true,
+        "selectable": true,
+        "layer": 0.0,
+        "flags": 0.0,
+        "pose": {
+          "position": [
+            -4.52,
+            -7.466666666666667,
+            1.27
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.23217923835481935,
+            0.9726730186845813
+          ]
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "source_id": "30d3f31a-6c89-5bc4-a3e0-6ca1a344f7e1-MeshComponent",
+            "type": "MeshComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "mesh_generated": false,
+              "mesh": {
+                "uuid": "00000000-0000-0000-0003-000000000001",
+                "name": "Cube",
+                "type": "uuid",
+                "kind": "tc_mesh"
+              },
+              "mesh_offset_enabled": true,
+              "mesh_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_scale": [
+                0.45,
+                0.35,
+                0.02
+              ]
+            }
+          },
+          {
+            "source_id": "30d3f31a-6c89-5bc4-a3e0-6ca1a344f7e1-MeshRenderer",
+            "type": "MeshRenderer",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "material": {
+                "uuid": "spider-arm-material",
+                "name": "Arm",
+                "type": "uuid",
+                "kind": "tc_material"
+              },
+              "cast_shadow": false,
+              "_override_material": false,
+              "materials": []
+            }
+          }
+        ]
+      },
+      {
         "uuid": "26e7a0f4-f272-54b9-92bd-09f1112967eb",
         "name": "Gate 1 post -1",
         "priority": 0.0,
@@ -21081,9 +22258,9 @@
         "flags": 0.0,
         "pose": {
           "position": [
-            -4.67,
-            -9.0,
-            1.65
+            -4.44,
+            -8.0,
+            1.05
           ],
           "rotation": [
             0.0,
@@ -21127,7 +22304,7 @@
               "mesh_offset_scale": [
                 0.38,
                 0.45,
-                3.3
+                2.1
               ]
             }
           },
@@ -21163,7 +22340,7 @@
               "box_size": [
                 0.38,
                 0.45,
-                3.3
+                2.1
               ],
               "convex_hull_mesh": {
                 "type": "none"
@@ -21184,6 +22361,621 @@
         ]
       },
       {
+        "uuid": "70653dc5-7320-56c2-9c3c-780d2cf60f5a",
+        "name": "Chicane 1 crate 1 0",
+        "priority": 0.0,
+        "visible": true,
+        "enabled": true,
+        "pickable": true,
+        "selectable": true,
+        "layer": 0.0,
+        "flags": 0.0,
+        "pose": {
+          "position": [
+            1.87,
+            -8.0,
+            0.31
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "source_id": "70653dc5-7320-56c2-9c3c-780d2cf60f5a-MeshComponent",
+            "type": "MeshComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "mesh_generated": false,
+              "mesh": {
+                "uuid": "00000000-0000-0000-0003-000000000001",
+                "name": "Cube",
+                "type": "uuid",
+                "kind": "tc_mesh"
+              },
+              "mesh_offset_enabled": true,
+              "mesh_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_scale": [
+                0.66,
+                0.64,
+                0.62
+              ]
+            }
+          },
+          {
+            "source_id": "70653dc5-7320-56c2-9c3c-780d2cf60f5a-MeshRenderer",
+            "type": "MeshRenderer",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "material": {
+                "uuid": "spider-yardwood-material",
+                "name": "YardWood",
+                "type": "uuid",
+                "kind": "tc_material"
+              },
+              "cast_shadow": true,
+              "_override_material": false,
+              "materials": []
+            }
+          },
+          {
+            "source_id": "70653dc5-7320-56c2-9c3c-780d2cf60f5a-ColliderComponent",
+            "type": "ColliderComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "collider_type": "Box",
+              "convex_hull_mesh_source": "Field",
+              "box_size": [
+                0.66,
+                0.64,
+                0.62
+              ],
+              "convex_hull_mesh": {
+                "type": "none"
+              },
+              "collider_offset_enabled": false,
+              "collider_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "collider_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "source_id": "70653dc5-7320-56c2-9c3c-780d2cf60f5a-FEMRigidBodyComponent",
+            "type": "FEMRigidBodyComponent",
+            "data": {
+              "mass": 1.0,
+              "inertia_diagonal": [
+                0.06616666666666667,
+                0.06833333333333334,
+                0.07043333333333333
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "uuid": "b66a3e4c-d609-5645-b1e7-ab471391ac01",
+        "name": "Chicane 1 crate 1 1",
+        "priority": 0.0,
+        "visible": true,
+        "enabled": true,
+        "pickable": true,
+        "selectable": true,
+        "layer": 0.0,
+        "flags": 0.0,
+        "pose": {
+          "position": [
+            1.87,
+            -8.0,
+            0.9299999999999999
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "source_id": "b66a3e4c-d609-5645-b1e7-ab471391ac01-MeshComponent",
+            "type": "MeshComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "mesh_generated": false,
+              "mesh": {
+                "uuid": "00000000-0000-0000-0003-000000000001",
+                "name": "Cube",
+                "type": "uuid",
+                "kind": "tc_mesh"
+              },
+              "mesh_offset_enabled": true,
+              "mesh_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_scale": [
+                0.66,
+                0.64,
+                0.62
+              ]
+            }
+          },
+          {
+            "source_id": "b66a3e4c-d609-5645-b1e7-ab471391ac01-MeshRenderer",
+            "type": "MeshRenderer",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "material": {
+                "uuid": "spider-yardwood-material",
+                "name": "YardWood",
+                "type": "uuid",
+                "kind": "tc_material"
+              },
+              "cast_shadow": true,
+              "_override_material": false,
+              "materials": []
+            }
+          },
+          {
+            "source_id": "b66a3e4c-d609-5645-b1e7-ab471391ac01-ColliderComponent",
+            "type": "ColliderComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "collider_type": "Box",
+              "convex_hull_mesh_source": "Field",
+              "box_size": [
+                0.66,
+                0.64,
+                0.62
+              ],
+              "convex_hull_mesh": {
+                "type": "none"
+              },
+              "collider_offset_enabled": false,
+              "collider_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "collider_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "source_id": "b66a3e4c-d609-5645-b1e7-ab471391ac01-FEMRigidBodyComponent",
+            "type": "FEMRigidBodyComponent",
+            "data": {
+              "mass": 1.0,
+              "inertia_diagonal": [
+                0.06616666666666667,
+                0.06833333333333334,
+                0.07043333333333333
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "uuid": "ded93dd1-fba5-52d1-bb4e-8fba71e16bf0",
+        "name": "Chicane 1 wing 1",
+        "priority": 0.0,
+        "visible": true,
+        "enabled": true,
+        "pickable": true,
+        "selectable": true,
+        "layer": 0.0,
+        "flags": 0.0,
+        "pose": {
+          "position": [
+            4.16,
+            -6.4,
+            0.63
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            -0.397975761901673,
+            0.9173959303042405
+          ]
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "source_id": "ded93dd1-fba5-52d1-bb4e-8fba71e16bf0-MeshComponent",
+            "type": "MeshComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "mesh_generated": false,
+              "mesh": {
+                "uuid": "00000000-0000-0000-0003-000000000001",
+                "name": "Cube",
+                "type": "uuid",
+                "kind": "tc_mesh"
+              },
+              "mesh_offset_enabled": true,
+              "mesh_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_scale": [
+                0.44,
+                4.6836310700139485,
+                1.26
+              ]
+            }
+          },
+          {
+            "source_id": "ded93dd1-fba5-52d1-bb4e-8fba71e16bf0-MeshRenderer",
+            "type": "MeshRenderer",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "material": {
+                "uuid": "spider-yardsteel-material",
+                "name": "YardSteel",
+                "type": "uuid",
+                "kind": "tc_material"
+              },
+              "cast_shadow": true,
+              "_override_material": false,
+              "materials": []
+            }
+          },
+          {
+            "source_id": "ded93dd1-fba5-52d1-bb4e-8fba71e16bf0-ColliderComponent",
+            "type": "ColliderComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "collider_type": "Box",
+              "convex_hull_mesh_source": "Field",
+              "box_size": [
+                0.44,
+                4.6836310700139485,
+                1.26
+              ],
+              "convex_hull_mesh": {
+                "type": "none"
+              },
+              "collider_offset_enabled": false,
+              "collider_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "collider_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "uuid": "e743daf1-ec72-5120-89ba-9704c5b12b1b",
+        "name": "Chicane 1 stripe 1 0",
+        "priority": 0.0,
+        "visible": true,
+        "enabled": true,
+        "pickable": true,
+        "selectable": true,
+        "layer": 0.0,
+        "flags": 0.0,
+        "pose": {
+          "position": [
+            5.3,
+            -5.333333333333333,
+            1.27
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            -0.397975761901673,
+            0.9173959303042405
+          ]
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "source_id": "e743daf1-ec72-5120-89ba-9704c5b12b1b-MeshComponent",
+            "type": "MeshComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "mesh_generated": false,
+              "mesh": {
+                "uuid": "00000000-0000-0000-0003-000000000001",
+                "name": "Cube",
+                "type": "uuid",
+                "kind": "tc_mesh"
+              },
+              "mesh_offset_enabled": true,
+              "mesh_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_scale": [
+                0.45,
+                0.35,
+                0.02
+              ]
+            }
+          },
+          {
+            "source_id": "e743daf1-ec72-5120-89ba-9704c5b12b1b-MeshRenderer",
+            "type": "MeshRenderer",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "material": {
+                "uuid": "spider-arm-material",
+                "name": "Arm",
+                "type": "uuid",
+                "kind": "tc_material"
+              },
+              "cast_shadow": false,
+              "_override_material": false,
+              "materials": []
+            }
+          }
+        ]
+      },
+      {
+        "uuid": "3af276d9-81b3-53f3-b78f-12d94f9b81e5",
+        "name": "Chicane 1 stripe 1 1",
+        "priority": 0.0,
+        "visible": true,
+        "enabled": true,
+        "pickable": true,
+        "selectable": true,
+        "layer": 0.0,
+        "flags": 0.0,
+        "pose": {
+          "position": [
+            4.16,
+            -6.4,
+            1.27
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            -0.397975761901673,
+            0.9173959303042405
+          ]
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "source_id": "3af276d9-81b3-53f3-b78f-12d94f9b81e5-MeshComponent",
+            "type": "MeshComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "mesh_generated": false,
+              "mesh": {
+                "uuid": "00000000-0000-0000-0003-000000000001",
+                "name": "Cube",
+                "type": "uuid",
+                "kind": "tc_mesh"
+              },
+              "mesh_offset_enabled": true,
+              "mesh_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_scale": [
+                0.45,
+                0.35,
+                0.02
+              ]
+            }
+          },
+          {
+            "source_id": "3af276d9-81b3-53f3-b78f-12d94f9b81e5-MeshRenderer",
+            "type": "MeshRenderer",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "material": {
+                "uuid": "spider-arm-material",
+                "name": "Arm",
+                "type": "uuid",
+                "kind": "tc_material"
+              },
+              "cast_shadow": false,
+              "_override_material": false,
+              "materials": []
+            }
+          }
+        ]
+      },
+      {
+        "uuid": "697bf6f5-3a4e-5df2-95ea-5b76bcd28141",
+        "name": "Chicane 1 stripe 1 2",
+        "priority": 0.0,
+        "visible": true,
+        "enabled": true,
+        "pickable": true,
+        "selectable": true,
+        "layer": 0.0,
+        "flags": 0.0,
+        "pose": {
+          "position": [
+            3.02,
+            -7.466666666666667,
+            1.27
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            -0.397975761901673,
+            0.9173959303042405
+          ]
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "source_id": "697bf6f5-3a4e-5df2-95ea-5b76bcd28141-MeshComponent",
+            "type": "MeshComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "mesh_generated": false,
+              "mesh": {
+                "uuid": "00000000-0000-0000-0003-000000000001",
+                "name": "Cube",
+                "type": "uuid",
+                "kind": "tc_mesh"
+              },
+              "mesh_offset_enabled": true,
+              "mesh_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_scale": [
+                0.45,
+                0.35,
+                0.02
+              ]
+            }
+          },
+          {
+            "source_id": "697bf6f5-3a4e-5df2-95ea-5b76bcd28141-MeshRenderer",
+            "type": "MeshRenderer",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "material": {
+                "uuid": "spider-arm-material",
+                "name": "Arm",
+                "type": "uuid",
+                "kind": "tc_material"
+              },
+              "cast_shadow": false,
+              "_override_material": false,
+              "materials": []
+            }
+          }
+        ]
+      },
+      {
         "uuid": "2a80133d-5e7e-51df-97b0-02be65c4c741",
         "name": "Gate 1 post 1",
         "priority": 0.0,
@@ -21195,9 +22987,9 @@
         "flags": 0.0,
         "pose": {
           "position": [
-            7.07,
-            -9.0,
-            1.65
+            2.64,
+            -8.0,
+            1.05
           ],
           "rotation": [
             0.0,
@@ -21241,7 +23033,7 @@
               "mesh_offset_scale": [
                 0.38,
                 0.45,
-                3.3
+                2.1
               ]
             }
           },
@@ -21277,7 +23069,7 @@
               "box_size": [
                 0.38,
                 0.45,
-                3.3
+                2.1
               ],
               "convex_hull_mesh": {
                 "type": "none"
@@ -21298,6 +23090,621 @@
         ]
       },
       {
+        "uuid": "38dd6016-ebf7-5894-a666-17f0ac4dbdf9",
+        "name": "Chicane 2 crate -1 0",
+        "priority": 0.0,
+        "visible": true,
+        "enabled": true,
+        "pickable": true,
+        "selectable": true,
+        "layer": 0.0,
+        "flags": 0.0,
+        "pose": {
+          "position": [
+            -1.27,
+            -19.0,
+            0.37666666666666665
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "source_id": "38dd6016-ebf7-5894-a666-17f0ac4dbdf9-MeshComponent",
+            "type": "MeshComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "mesh_generated": false,
+              "mesh": {
+                "uuid": "00000000-0000-0000-0003-000000000001",
+                "name": "Cube",
+                "type": "uuid",
+                "kind": "tc_mesh"
+              },
+              "mesh_offset_enabled": true,
+              "mesh_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_scale": [
+                0.66,
+                0.64,
+                0.62
+              ]
+            }
+          },
+          {
+            "source_id": "38dd6016-ebf7-5894-a666-17f0ac4dbdf9-MeshRenderer",
+            "type": "MeshRenderer",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "material": {
+                "uuid": "spider-yardwood-material",
+                "name": "YardWood",
+                "type": "uuid",
+                "kind": "tc_material"
+              },
+              "cast_shadow": true,
+              "_override_material": false,
+              "materials": []
+            }
+          },
+          {
+            "source_id": "38dd6016-ebf7-5894-a666-17f0ac4dbdf9-ColliderComponent",
+            "type": "ColliderComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "collider_type": "Box",
+              "convex_hull_mesh_source": "Field",
+              "box_size": [
+                0.66,
+                0.64,
+                0.62
+              ],
+              "convex_hull_mesh": {
+                "type": "none"
+              },
+              "collider_offset_enabled": false,
+              "collider_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "collider_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "source_id": "38dd6016-ebf7-5894-a666-17f0ac4dbdf9-FEMRigidBodyComponent",
+            "type": "FEMRigidBodyComponent",
+            "data": {
+              "mass": 1.0,
+              "inertia_diagonal": [
+                0.06616666666666667,
+                0.06833333333333334,
+                0.07043333333333333
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "uuid": "116d1ddd-d329-5b28-b88e-02a510cb8c55",
+        "name": "Chicane 2 crate -1 1",
+        "priority": 0.0,
+        "visible": true,
+        "enabled": true,
+        "pickable": true,
+        "selectable": true,
+        "layer": 0.0,
+        "flags": 0.0,
+        "pose": {
+          "position": [
+            -1.27,
+            -19.0,
+            0.9966666666666666
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "source_id": "116d1ddd-d329-5b28-b88e-02a510cb8c55-MeshComponent",
+            "type": "MeshComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "mesh_generated": false,
+              "mesh": {
+                "uuid": "00000000-0000-0000-0003-000000000001",
+                "name": "Cube",
+                "type": "uuid",
+                "kind": "tc_mesh"
+              },
+              "mesh_offset_enabled": true,
+              "mesh_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_scale": [
+                0.66,
+                0.64,
+                0.62
+              ]
+            }
+          },
+          {
+            "source_id": "116d1ddd-d329-5b28-b88e-02a510cb8c55-MeshRenderer",
+            "type": "MeshRenderer",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "material": {
+                "uuid": "spider-yardwood-material",
+                "name": "YardWood",
+                "type": "uuid",
+                "kind": "tc_material"
+              },
+              "cast_shadow": true,
+              "_override_material": false,
+              "materials": []
+            }
+          },
+          {
+            "source_id": "116d1ddd-d329-5b28-b88e-02a510cb8c55-ColliderComponent",
+            "type": "ColliderComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "collider_type": "Box",
+              "convex_hull_mesh_source": "Field",
+              "box_size": [
+                0.66,
+                0.64,
+                0.62
+              ],
+              "convex_hull_mesh": {
+                "type": "none"
+              },
+              "collider_offset_enabled": false,
+              "collider_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "collider_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "source_id": "116d1ddd-d329-5b28-b88e-02a510cb8c55-FEMRigidBodyComponent",
+            "type": "FEMRigidBodyComponent",
+            "data": {
+              "mass": 1.0,
+              "inertia_diagonal": [
+                0.06616666666666667,
+                0.06833333333333334,
+                0.07043333333333333
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "uuid": "138ee39e-a3db-5ac2-8848-674f38887730",
+        "name": "Chicane 2 wing -1",
+        "priority": 0.0,
+        "visible": true,
+        "enabled": true,
+        "pickable": true,
+        "selectable": true,
+        "layer": 0.0,
+        "flags": 0.0,
+        "pose": {
+          "position": [
+            -3.86,
+            -17.4,
+            0.63
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.4342842173004828,
+            0.9007758981032447
+          ]
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "source_id": "138ee39e-a3db-5ac2-8848-674f38887730-MeshComponent",
+            "type": "MeshComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "mesh_generated": false,
+              "mesh": {
+                "uuid": "00000000-0000-0000-0003-000000000001",
+                "name": "Cube",
+                "type": "uuid",
+                "kind": "tc_mesh"
+              },
+              "mesh_offset_enabled": true,
+              "mesh_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_scale": [
+                0.44,
+                5.138131956265818,
+                1.26
+              ]
+            }
+          },
+          {
+            "source_id": "138ee39e-a3db-5ac2-8848-674f38887730-MeshRenderer",
+            "type": "MeshRenderer",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "material": {
+                "uuid": "spider-yardsteel-material",
+                "name": "YardSteel",
+                "type": "uuid",
+                "kind": "tc_material"
+              },
+              "cast_shadow": true,
+              "_override_material": false,
+              "materials": []
+            }
+          },
+          {
+            "source_id": "138ee39e-a3db-5ac2-8848-674f38887730-ColliderComponent",
+            "type": "ColliderComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "collider_type": "Box",
+              "convex_hull_mesh_source": "Field",
+              "box_size": [
+                0.44,
+                5.138131956265818,
+                1.26
+              ],
+              "convex_hull_mesh": {
+                "type": "none"
+              },
+              "collider_offset_enabled": false,
+              "collider_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "collider_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "uuid": "930b7d02-976d-5dc3-b6ee-3087443026ad",
+        "name": "Chicane 2 stripe -1 0",
+        "priority": 0.0,
+        "visible": true,
+        "enabled": true,
+        "pickable": true,
+        "selectable": true,
+        "layer": 0.0,
+        "flags": 0.0,
+        "pose": {
+          "position": [
+            -5.2,
+            -16.333333333333332,
+            1.27
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.4342842173004828,
+            0.9007758981032447
+          ]
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "source_id": "930b7d02-976d-5dc3-b6ee-3087443026ad-MeshComponent",
+            "type": "MeshComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "mesh_generated": false,
+              "mesh": {
+                "uuid": "00000000-0000-0000-0003-000000000001",
+                "name": "Cube",
+                "type": "uuid",
+                "kind": "tc_mesh"
+              },
+              "mesh_offset_enabled": true,
+              "mesh_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_scale": [
+                0.45,
+                0.35,
+                0.02
+              ]
+            }
+          },
+          {
+            "source_id": "930b7d02-976d-5dc3-b6ee-3087443026ad-MeshRenderer",
+            "type": "MeshRenderer",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "material": {
+                "uuid": "spider-arm-material",
+                "name": "Arm",
+                "type": "uuid",
+                "kind": "tc_material"
+              },
+              "cast_shadow": false,
+              "_override_material": false,
+              "materials": []
+            }
+          }
+        ]
+      },
+      {
+        "uuid": "f9190108-308c-523d-a265-148ff27769e6",
+        "name": "Chicane 2 stripe -1 1",
+        "priority": 0.0,
+        "visible": true,
+        "enabled": true,
+        "pickable": true,
+        "selectable": true,
+        "layer": 0.0,
+        "flags": 0.0,
+        "pose": {
+          "position": [
+            -3.86,
+            -17.4,
+            1.27
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.4342842173004828,
+            0.9007758981032447
+          ]
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "source_id": "f9190108-308c-523d-a265-148ff27769e6-MeshComponent",
+            "type": "MeshComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "mesh_generated": false,
+              "mesh": {
+                "uuid": "00000000-0000-0000-0003-000000000001",
+                "name": "Cube",
+                "type": "uuid",
+                "kind": "tc_mesh"
+              },
+              "mesh_offset_enabled": true,
+              "mesh_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_scale": [
+                0.45,
+                0.35,
+                0.02
+              ]
+            }
+          },
+          {
+            "source_id": "f9190108-308c-523d-a265-148ff27769e6-MeshRenderer",
+            "type": "MeshRenderer",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "material": {
+                "uuid": "spider-arm-material",
+                "name": "Arm",
+                "type": "uuid",
+                "kind": "tc_material"
+              },
+              "cast_shadow": false,
+              "_override_material": false,
+              "materials": []
+            }
+          }
+        ]
+      },
+      {
+        "uuid": "d943001f-dae6-59ff-861d-247f67b1a22f",
+        "name": "Chicane 2 stripe -1 2",
+        "priority": 0.0,
+        "visible": true,
+        "enabled": true,
+        "pickable": true,
+        "selectable": true,
+        "layer": 0.0,
+        "flags": 0.0,
+        "pose": {
+          "position": [
+            -2.5199999999999996,
+            -18.46666666666667,
+            1.27
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.4342842173004828,
+            0.9007758981032447
+          ]
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "source_id": "d943001f-dae6-59ff-861d-247f67b1a22f-MeshComponent",
+            "type": "MeshComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "mesh_generated": false,
+              "mesh": {
+                "uuid": "00000000-0000-0000-0003-000000000001",
+                "name": "Cube",
+                "type": "uuid",
+                "kind": "tc_mesh"
+              },
+              "mesh_offset_enabled": true,
+              "mesh_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_scale": [
+                0.45,
+                0.35,
+                0.02
+              ]
+            }
+          },
+          {
+            "source_id": "d943001f-dae6-59ff-861d-247f67b1a22f-MeshRenderer",
+            "type": "MeshRenderer",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "material": {
+                "uuid": "spider-arm-material",
+                "name": "Arm",
+                "type": "uuid",
+                "kind": "tc_material"
+              },
+              "cast_shadow": false,
+              "_override_material": false,
+              "materials": []
+            }
+          }
+        ]
+      },
+      {
         "uuid": "0e33eee7-f99b-5519-988c-f3149dc32c73",
         "name": "Gate 2 post -1",
         "priority": 0.0,
@@ -21309,9 +23716,9 @@
         "flags": 0.0,
         "pose": {
           "position": [
-            -7.07,
-            -21.0,
-            1.65
+            -2.04,
+            -19.0,
+            1.05
           ],
           "rotation": [
             0.0,
@@ -21355,7 +23762,7 @@
               "mesh_offset_scale": [
                 0.38,
                 0.45,
-                3.3
+                2.1
               ]
             }
           },
@@ -21391,7 +23798,7 @@
               "box_size": [
                 0.38,
                 0.45,
-                3.3
+                2.1
               ],
               "convex_hull_mesh": {
                 "type": "none"
@@ -21412,6 +23819,621 @@
         ]
       },
       {
+        "uuid": "1de716ef-a921-5fd4-a12a-b90e20031461",
+        "name": "Chicane 2 crate 1 0",
+        "priority": 0.0,
+        "visible": true,
+        "enabled": true,
+        "pickable": true,
+        "selectable": true,
+        "layer": 0.0,
+        "flags": 0.0,
+        "pose": {
+          "position": [
+            4.37,
+            -19.0,
+            0.37666666666666665
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "source_id": "1de716ef-a921-5fd4-a12a-b90e20031461-MeshComponent",
+            "type": "MeshComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "mesh_generated": false,
+              "mesh": {
+                "uuid": "00000000-0000-0000-0003-000000000001",
+                "name": "Cube",
+                "type": "uuid",
+                "kind": "tc_mesh"
+              },
+              "mesh_offset_enabled": true,
+              "mesh_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_scale": [
+                0.66,
+                0.64,
+                0.62
+              ]
+            }
+          },
+          {
+            "source_id": "1de716ef-a921-5fd4-a12a-b90e20031461-MeshRenderer",
+            "type": "MeshRenderer",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "material": {
+                "uuid": "spider-yardwood-material",
+                "name": "YardWood",
+                "type": "uuid",
+                "kind": "tc_material"
+              },
+              "cast_shadow": true,
+              "_override_material": false,
+              "materials": []
+            }
+          },
+          {
+            "source_id": "1de716ef-a921-5fd4-a12a-b90e20031461-ColliderComponent",
+            "type": "ColliderComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "collider_type": "Box",
+              "convex_hull_mesh_source": "Field",
+              "box_size": [
+                0.66,
+                0.64,
+                0.62
+              ],
+              "convex_hull_mesh": {
+                "type": "none"
+              },
+              "collider_offset_enabled": false,
+              "collider_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "collider_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "source_id": "1de716ef-a921-5fd4-a12a-b90e20031461-FEMRigidBodyComponent",
+            "type": "FEMRigidBodyComponent",
+            "data": {
+              "mass": 1.0,
+              "inertia_diagonal": [
+                0.06616666666666667,
+                0.06833333333333334,
+                0.07043333333333333
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "uuid": "58ca0765-5244-5237-8060-8a53ef3f1674",
+        "name": "Chicane 2 crate 1 1",
+        "priority": 0.0,
+        "visible": true,
+        "enabled": true,
+        "pickable": true,
+        "selectable": true,
+        "layer": 0.0,
+        "flags": 0.0,
+        "pose": {
+          "position": [
+            4.37,
+            -19.0,
+            0.9966666666666666
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "source_id": "58ca0765-5244-5237-8060-8a53ef3f1674-MeshComponent",
+            "type": "MeshComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "mesh_generated": false,
+              "mesh": {
+                "uuid": "00000000-0000-0000-0003-000000000001",
+                "name": "Cube",
+                "type": "uuid",
+                "kind": "tc_mesh"
+              },
+              "mesh_offset_enabled": true,
+              "mesh_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_scale": [
+                0.66,
+                0.64,
+                0.62
+              ]
+            }
+          },
+          {
+            "source_id": "58ca0765-5244-5237-8060-8a53ef3f1674-MeshRenderer",
+            "type": "MeshRenderer",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "material": {
+                "uuid": "spider-yardwood-material",
+                "name": "YardWood",
+                "type": "uuid",
+                "kind": "tc_material"
+              },
+              "cast_shadow": true,
+              "_override_material": false,
+              "materials": []
+            }
+          },
+          {
+            "source_id": "58ca0765-5244-5237-8060-8a53ef3f1674-ColliderComponent",
+            "type": "ColliderComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "collider_type": "Box",
+              "convex_hull_mesh_source": "Field",
+              "box_size": [
+                0.66,
+                0.64,
+                0.62
+              ],
+              "convex_hull_mesh": {
+                "type": "none"
+              },
+              "collider_offset_enabled": false,
+              "collider_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "collider_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "source_id": "58ca0765-5244-5237-8060-8a53ef3f1674-FEMRigidBodyComponent",
+            "type": "FEMRigidBodyComponent",
+            "data": {
+              "mass": 1.0,
+              "inertia_diagonal": [
+                0.06616666666666667,
+                0.06833333333333334,
+                0.07043333333333333
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "uuid": "43de98c0-acf9-51d8-88b4-53a9642f005f",
+        "name": "Chicane 2 wing 1",
+        "priority": 0.0,
+        "visible": true,
+        "enabled": true,
+        "pickable": true,
+        "selectable": true,
+        "layer": 0.0,
+        "flags": 0.0,
+        "pose": {
+          "position": [
+            5.41,
+            -17.4,
+            0.63
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            -0.13951827133052594,
+            0.9902194968616512
+          ]
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "source_id": "43de98c0-acf9-51d8-88b4-53a9642f005f-MeshComponent",
+            "type": "MeshComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "mesh_generated": false,
+              "mesh": {
+                "uuid": "00000000-0000-0000-0003-000000000001",
+                "name": "Cube",
+                "type": "uuid",
+                "kind": "tc_mesh"
+              },
+              "mesh_offset_enabled": true,
+              "mesh_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_scale": [
+                0.44,
+                3.3296246034650814,
+                1.26
+              ]
+            }
+          },
+          {
+            "source_id": "43de98c0-acf9-51d8-88b4-53a9642f005f-MeshRenderer",
+            "type": "MeshRenderer",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "material": {
+                "uuid": "spider-yardsteel-material",
+                "name": "YardSteel",
+                "type": "uuid",
+                "kind": "tc_material"
+              },
+              "cast_shadow": true,
+              "_override_material": false,
+              "materials": []
+            }
+          },
+          {
+            "source_id": "43de98c0-acf9-51d8-88b4-53a9642f005f-ColliderComponent",
+            "type": "ColliderComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "collider_type": "Box",
+              "convex_hull_mesh_source": "Field",
+              "box_size": [
+                0.44,
+                3.3296246034650814,
+                1.26
+              ],
+              "convex_hull_mesh": {
+                "type": "none"
+              },
+              "collider_offset_enabled": false,
+              "collider_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "collider_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "uuid": "166cf664-93a9-513f-823a-eaaebcf68beb",
+        "name": "Chicane 2 stripe 1 0",
+        "priority": 0.0,
+        "visible": true,
+        "enabled": true,
+        "pickable": true,
+        "selectable": true,
+        "layer": 0.0,
+        "flags": 0.0,
+        "pose": {
+          "position": [
+            5.716666666666667,
+            -16.333333333333332,
+            1.27
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            -0.13951827133052594,
+            0.9902194968616512
+          ]
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "source_id": "166cf664-93a9-513f-823a-eaaebcf68beb-MeshComponent",
+            "type": "MeshComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "mesh_generated": false,
+              "mesh": {
+                "uuid": "00000000-0000-0000-0003-000000000001",
+                "name": "Cube",
+                "type": "uuid",
+                "kind": "tc_mesh"
+              },
+              "mesh_offset_enabled": true,
+              "mesh_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_scale": [
+                0.45,
+                0.35,
+                0.02
+              ]
+            }
+          },
+          {
+            "source_id": "166cf664-93a9-513f-823a-eaaebcf68beb-MeshRenderer",
+            "type": "MeshRenderer",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "material": {
+                "uuid": "spider-arm-material",
+                "name": "Arm",
+                "type": "uuid",
+                "kind": "tc_material"
+              },
+              "cast_shadow": false,
+              "_override_material": false,
+              "materials": []
+            }
+          }
+        ]
+      },
+      {
+        "uuid": "cb8cf259-8bb1-5bfd-bfb3-54915cbb1510",
+        "name": "Chicane 2 stripe 1 1",
+        "priority": 0.0,
+        "visible": true,
+        "enabled": true,
+        "pickable": true,
+        "selectable": true,
+        "layer": 0.0,
+        "flags": 0.0,
+        "pose": {
+          "position": [
+            5.41,
+            -17.4,
+            1.27
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            -0.13951827133052594,
+            0.9902194968616512
+          ]
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "source_id": "cb8cf259-8bb1-5bfd-bfb3-54915cbb1510-MeshComponent",
+            "type": "MeshComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "mesh_generated": false,
+              "mesh": {
+                "uuid": "00000000-0000-0000-0003-000000000001",
+                "name": "Cube",
+                "type": "uuid",
+                "kind": "tc_mesh"
+              },
+              "mesh_offset_enabled": true,
+              "mesh_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_scale": [
+                0.45,
+                0.35,
+                0.02
+              ]
+            }
+          },
+          {
+            "source_id": "cb8cf259-8bb1-5bfd-bfb3-54915cbb1510-MeshRenderer",
+            "type": "MeshRenderer",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "material": {
+                "uuid": "spider-arm-material",
+                "name": "Arm",
+                "type": "uuid",
+                "kind": "tc_material"
+              },
+              "cast_shadow": false,
+              "_override_material": false,
+              "materials": []
+            }
+          }
+        ]
+      },
+      {
+        "uuid": "f385bebb-8458-5d5c-8ef7-344271527ffa",
+        "name": "Chicane 2 stripe 1 2",
+        "priority": 0.0,
+        "visible": true,
+        "enabled": true,
+        "pickable": true,
+        "selectable": true,
+        "layer": 0.0,
+        "flags": 0.0,
+        "pose": {
+          "position": [
+            5.1033333333333335,
+            -18.46666666666667,
+            1.27
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            -0.13951827133052594,
+            0.9902194968616512
+          ]
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "source_id": "f385bebb-8458-5d5c-8ef7-344271527ffa-MeshComponent",
+            "type": "MeshComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "mesh_generated": false,
+              "mesh": {
+                "uuid": "00000000-0000-0000-0003-000000000001",
+                "name": "Cube",
+                "type": "uuid",
+                "kind": "tc_mesh"
+              },
+              "mesh_offset_enabled": true,
+              "mesh_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_scale": [
+                0.45,
+                0.35,
+                0.02
+              ]
+            }
+          },
+          {
+            "source_id": "f385bebb-8458-5d5c-8ef7-344271527ffa-MeshRenderer",
+            "type": "MeshRenderer",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "material": {
+                "uuid": "spider-arm-material",
+                "name": "Arm",
+                "type": "uuid",
+                "kind": "tc_material"
+              },
+              "cast_shadow": false,
+              "_override_material": false,
+              "materials": []
+            }
+          }
+        ]
+      },
+      {
         "uuid": "0487f1f3-1438-57a2-976a-25885367fa74",
         "name": "Gate 2 post 1",
         "priority": 0.0,
@@ -21423,9 +24445,9 @@
         "flags": 0.0,
         "pose": {
           "position": [
-            4.67,
-            -21.0,
-            1.65
+            5.140000000000001,
+            -19.0,
+            1.05
           ],
           "rotation": [
             0.0,
@@ -21469,7 +24491,7 @@
               "mesh_offset_scale": [
                 0.38,
                 0.45,
-                3.3
+                2.1
               ]
             }
           },
@@ -21505,7 +24527,7 @@
               "box_size": [
                 0.38,
                 0.45,
-                3.3
+                2.1
               ],
               "convex_hull_mesh": {
                 "type": "none"
@@ -21526,6 +24548,621 @@
         ]
       },
       {
+        "uuid": "ec7c0a9d-0308-5e05-8788-3c076c0b39e7",
+        "name": "Chicane 3 crate -1 0",
+        "priority": 0.0,
+        "visible": true,
+        "enabled": true,
+        "pickable": true,
+        "selectable": true,
+        "layer": 0.0,
+        "flags": 0.0,
+        "pose": {
+          "position": [
+            -4.12,
+            -28.0,
+            0.31
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "source_id": "ec7c0a9d-0308-5e05-8788-3c076c0b39e7-MeshComponent",
+            "type": "MeshComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "mesh_generated": false,
+              "mesh": {
+                "uuid": "00000000-0000-0000-0003-000000000001",
+                "name": "Cube",
+                "type": "uuid",
+                "kind": "tc_mesh"
+              },
+              "mesh_offset_enabled": true,
+              "mesh_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_scale": [
+                0.66,
+                0.64,
+                0.62
+              ]
+            }
+          },
+          {
+            "source_id": "ec7c0a9d-0308-5e05-8788-3c076c0b39e7-MeshRenderer",
+            "type": "MeshRenderer",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "material": {
+                "uuid": "spider-yardwood-material",
+                "name": "YardWood",
+                "type": "uuid",
+                "kind": "tc_material"
+              },
+              "cast_shadow": true,
+              "_override_material": false,
+              "materials": []
+            }
+          },
+          {
+            "source_id": "ec7c0a9d-0308-5e05-8788-3c076c0b39e7-ColliderComponent",
+            "type": "ColliderComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "collider_type": "Box",
+              "convex_hull_mesh_source": "Field",
+              "box_size": [
+                0.66,
+                0.64,
+                0.62
+              ],
+              "convex_hull_mesh": {
+                "type": "none"
+              },
+              "collider_offset_enabled": false,
+              "collider_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "collider_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "source_id": "ec7c0a9d-0308-5e05-8788-3c076c0b39e7-FEMRigidBodyComponent",
+            "type": "FEMRigidBodyComponent",
+            "data": {
+              "mass": 1.0,
+              "inertia_diagonal": [
+                0.06616666666666667,
+                0.06833333333333334,
+                0.07043333333333333
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "uuid": "7d1b20a0-ad23-53a5-93e5-6a525f9fafa1",
+        "name": "Chicane 3 crate -1 1",
+        "priority": 0.0,
+        "visible": true,
+        "enabled": true,
+        "pickable": true,
+        "selectable": true,
+        "layer": 0.0,
+        "flags": 0.0,
+        "pose": {
+          "position": [
+            -4.12,
+            -28.0,
+            0.9299999999999999
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "source_id": "7d1b20a0-ad23-53a5-93e5-6a525f9fafa1-MeshComponent",
+            "type": "MeshComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "mesh_generated": false,
+              "mesh": {
+                "uuid": "00000000-0000-0000-0003-000000000001",
+                "name": "Cube",
+                "type": "uuid",
+                "kind": "tc_mesh"
+              },
+              "mesh_offset_enabled": true,
+              "mesh_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_scale": [
+                0.66,
+                0.64,
+                0.62
+              ]
+            }
+          },
+          {
+            "source_id": "7d1b20a0-ad23-53a5-93e5-6a525f9fafa1-MeshRenderer",
+            "type": "MeshRenderer",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "material": {
+                "uuid": "spider-yardwood-material",
+                "name": "YardWood",
+                "type": "uuid",
+                "kind": "tc_material"
+              },
+              "cast_shadow": true,
+              "_override_material": false,
+              "materials": []
+            }
+          },
+          {
+            "source_id": "7d1b20a0-ad23-53a5-93e5-6a525f9fafa1-ColliderComponent",
+            "type": "ColliderComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "collider_type": "Box",
+              "convex_hull_mesh_source": "Field",
+              "box_size": [
+                0.66,
+                0.64,
+                0.62
+              ],
+              "convex_hull_mesh": {
+                "type": "none"
+              },
+              "collider_offset_enabled": false,
+              "collider_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "collider_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "source_id": "7d1b20a0-ad23-53a5-93e5-6a525f9fafa1-FEMRigidBodyComponent",
+            "type": "FEMRigidBodyComponent",
+            "data": {
+              "mass": 1.0,
+              "inertia_diagonal": [
+                0.06616666666666667,
+                0.06833333333333334,
+                0.07043333333333333
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "uuid": "8f7843d1-ba5d-5520-a3fb-9e7443a85623",
+        "name": "Chicane 3 wing -1",
+        "priority": 0.0,
+        "visible": true,
+        "enabled": true,
+        "pickable": true,
+        "selectable": true,
+        "layer": 0.0,
+        "flags": 0.0,
+        "pose": {
+          "position": [
+            -5.285,
+            -26.4,
+            0.63
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.17436724638867546,
+            0.9846806910805304
+          ]
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "source_id": "8f7843d1-ba5d-5520-a3fb-9e7443a85623-MeshComponent",
+            "type": "MeshComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "mesh_generated": false,
+              "mesh": {
+                "uuid": "00000000-0000-0000-0003-000000000001",
+                "name": "Cube",
+                "type": "uuid",
+                "kind": "tc_mesh"
+              },
+              "mesh_offset_enabled": true,
+              "mesh_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_scale": [
+                0.44,
+                3.407183587657114,
+                1.26
+              ]
+            }
+          },
+          {
+            "source_id": "8f7843d1-ba5d-5520-a3fb-9e7443a85623-MeshRenderer",
+            "type": "MeshRenderer",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "material": {
+                "uuid": "spider-yardsteel-material",
+                "name": "YardSteel",
+                "type": "uuid",
+                "kind": "tc_material"
+              },
+              "cast_shadow": true,
+              "_override_material": false,
+              "materials": []
+            }
+          },
+          {
+            "source_id": "8f7843d1-ba5d-5520-a3fb-9e7443a85623-ColliderComponent",
+            "type": "ColliderComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "collider_type": "Box",
+              "convex_hull_mesh_source": "Field",
+              "box_size": [
+                0.44,
+                3.407183587657114,
+                1.26
+              ],
+              "convex_hull_mesh": {
+                "type": "none"
+              },
+              "collider_offset_enabled": false,
+              "collider_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "collider_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "uuid": "08a147a4-d0e2-5a25-8040-9b8c2bc0a2c2",
+        "name": "Chicane 3 stripe -1 0",
+        "priority": 0.0,
+        "visible": true,
+        "enabled": true,
+        "pickable": true,
+        "selectable": true,
+        "layer": 0.0,
+        "flags": 0.0,
+        "pose": {
+          "position": [
+            -5.675,
+            -25.333333333333332,
+            1.27
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.17436724638867546,
+            0.9846806910805304
+          ]
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "source_id": "08a147a4-d0e2-5a25-8040-9b8c2bc0a2c2-MeshComponent",
+            "type": "MeshComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "mesh_generated": false,
+              "mesh": {
+                "uuid": "00000000-0000-0000-0003-000000000001",
+                "name": "Cube",
+                "type": "uuid",
+                "kind": "tc_mesh"
+              },
+              "mesh_offset_enabled": true,
+              "mesh_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_scale": [
+                0.45,
+                0.35,
+                0.02
+              ]
+            }
+          },
+          {
+            "source_id": "08a147a4-d0e2-5a25-8040-9b8c2bc0a2c2-MeshRenderer",
+            "type": "MeshRenderer",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "material": {
+                "uuid": "spider-arm-material",
+                "name": "Arm",
+                "type": "uuid",
+                "kind": "tc_material"
+              },
+              "cast_shadow": false,
+              "_override_material": false,
+              "materials": []
+            }
+          }
+        ]
+      },
+      {
+        "uuid": "af5ede9c-ddba-5762-8274-e3e25d40bf46",
+        "name": "Chicane 3 stripe -1 1",
+        "priority": 0.0,
+        "visible": true,
+        "enabled": true,
+        "pickable": true,
+        "selectable": true,
+        "layer": 0.0,
+        "flags": 0.0,
+        "pose": {
+          "position": [
+            -5.285,
+            -26.4,
+            1.27
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.17436724638867546,
+            0.9846806910805304
+          ]
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "source_id": "af5ede9c-ddba-5762-8274-e3e25d40bf46-MeshComponent",
+            "type": "MeshComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "mesh_generated": false,
+              "mesh": {
+                "uuid": "00000000-0000-0000-0003-000000000001",
+                "name": "Cube",
+                "type": "uuid",
+                "kind": "tc_mesh"
+              },
+              "mesh_offset_enabled": true,
+              "mesh_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_scale": [
+                0.45,
+                0.35,
+                0.02
+              ]
+            }
+          },
+          {
+            "source_id": "af5ede9c-ddba-5762-8274-e3e25d40bf46-MeshRenderer",
+            "type": "MeshRenderer",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "material": {
+                "uuid": "spider-arm-material",
+                "name": "Arm",
+                "type": "uuid",
+                "kind": "tc_material"
+              },
+              "cast_shadow": false,
+              "_override_material": false,
+              "materials": []
+            }
+          }
+        ]
+      },
+      {
+        "uuid": "9d1b0f96-df90-5c9b-ac3e-aa3450d57a8a",
+        "name": "Chicane 3 stripe -1 2",
+        "priority": 0.0,
+        "visible": true,
+        "enabled": true,
+        "pickable": true,
+        "selectable": true,
+        "layer": 0.0,
+        "flags": 0.0,
+        "pose": {
+          "position": [
+            -4.8950000000000005,
+            -27.46666666666667,
+            1.27
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.17436724638867546,
+            0.9846806910805304
+          ]
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "source_id": "9d1b0f96-df90-5c9b-ac3e-aa3450d57a8a-MeshComponent",
+            "type": "MeshComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "mesh_generated": false,
+              "mesh": {
+                "uuid": "00000000-0000-0000-0003-000000000001",
+                "name": "Cube",
+                "type": "uuid",
+                "kind": "tc_mesh"
+              },
+              "mesh_offset_enabled": true,
+              "mesh_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_scale": [
+                0.45,
+                0.35,
+                0.02
+              ]
+            }
+          },
+          {
+            "source_id": "9d1b0f96-df90-5c9b-ac3e-aa3450d57a8a-MeshRenderer",
+            "type": "MeshRenderer",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "material": {
+                "uuid": "spider-arm-material",
+                "name": "Arm",
+                "type": "uuid",
+                "kind": "tc_material"
+              },
+              "cast_shadow": false,
+              "_override_material": false,
+              "materials": []
+            }
+          }
+        ]
+      },
+      {
         "uuid": "4f57b4ab-4faa-5684-8f7d-604708e381be",
         "name": "Gate 3 post -1",
         "priority": 0.0,
@@ -21537,9 +25174,9 @@
         "flags": 0.0,
         "pose": {
           "position": [
-            -5.87,
-            -33.0,
-            1.65
+            -4.890000000000001,
+            -28.0,
+            1.05
           ],
           "rotation": [
             0.0,
@@ -21583,7 +25220,7 @@
               "mesh_offset_scale": [
                 0.38,
                 0.45,
-                3.3
+                2.1
               ]
             }
           },
@@ -21619,7 +25256,7 @@
               "box_size": [
                 0.38,
                 0.45,
-                3.3
+                2.1
               ],
               "convex_hull_mesh": {
                 "type": "none"
@@ -21640,6 +25277,621 @@
         ]
       },
       {
+        "uuid": "f022a41e-a873-51e3-a407-43af46f0d6a6",
+        "name": "Chicane 3 crate 1 0",
+        "priority": 0.0,
+        "visible": true,
+        "enabled": true,
+        "pickable": true,
+        "selectable": true,
+        "layer": 0.0,
+        "flags": 0.0,
+        "pose": {
+          "position": [
+            1.42,
+            -28.0,
+            0.31
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "source_id": "f022a41e-a873-51e3-a407-43af46f0d6a6-MeshComponent",
+            "type": "MeshComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "mesh_generated": false,
+              "mesh": {
+                "uuid": "00000000-0000-0000-0003-000000000001",
+                "name": "Cube",
+                "type": "uuid",
+                "kind": "tc_mesh"
+              },
+              "mesh_offset_enabled": true,
+              "mesh_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_scale": [
+                0.66,
+                0.64,
+                0.62
+              ]
+            }
+          },
+          {
+            "source_id": "f022a41e-a873-51e3-a407-43af46f0d6a6-MeshRenderer",
+            "type": "MeshRenderer",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "material": {
+                "uuid": "spider-yardwood-material",
+                "name": "YardWood",
+                "type": "uuid",
+                "kind": "tc_material"
+              },
+              "cast_shadow": true,
+              "_override_material": false,
+              "materials": []
+            }
+          },
+          {
+            "source_id": "f022a41e-a873-51e3-a407-43af46f0d6a6-ColliderComponent",
+            "type": "ColliderComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "collider_type": "Box",
+              "convex_hull_mesh_source": "Field",
+              "box_size": [
+                0.66,
+                0.64,
+                0.62
+              ],
+              "convex_hull_mesh": {
+                "type": "none"
+              },
+              "collider_offset_enabled": false,
+              "collider_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "collider_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "source_id": "f022a41e-a873-51e3-a407-43af46f0d6a6-FEMRigidBodyComponent",
+            "type": "FEMRigidBodyComponent",
+            "data": {
+              "mass": 1.0,
+              "inertia_diagonal": [
+                0.06616666666666667,
+                0.06833333333333334,
+                0.07043333333333333
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "uuid": "8a3ebe9d-d81e-5be0-9405-a1c860dce6b2",
+        "name": "Chicane 3 crate 1 1",
+        "priority": 0.0,
+        "visible": true,
+        "enabled": true,
+        "pickable": true,
+        "selectable": true,
+        "layer": 0.0,
+        "flags": 0.0,
+        "pose": {
+          "position": [
+            1.42,
+            -28.0,
+            0.9299999999999999
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "source_id": "8a3ebe9d-d81e-5be0-9405-a1c860dce6b2-MeshComponent",
+            "type": "MeshComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "mesh_generated": false,
+              "mesh": {
+                "uuid": "00000000-0000-0000-0003-000000000001",
+                "name": "Cube",
+                "type": "uuid",
+                "kind": "tc_mesh"
+              },
+              "mesh_offset_enabled": true,
+              "mesh_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_scale": [
+                0.66,
+                0.64,
+                0.62
+              ]
+            }
+          },
+          {
+            "source_id": "8a3ebe9d-d81e-5be0-9405-a1c860dce6b2-MeshRenderer",
+            "type": "MeshRenderer",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "material": {
+                "uuid": "spider-yardwood-material",
+                "name": "YardWood",
+                "type": "uuid",
+                "kind": "tc_material"
+              },
+              "cast_shadow": true,
+              "_override_material": false,
+              "materials": []
+            }
+          },
+          {
+            "source_id": "8a3ebe9d-d81e-5be0-9405-a1c860dce6b2-ColliderComponent",
+            "type": "ColliderComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "collider_type": "Box",
+              "convex_hull_mesh_source": "Field",
+              "box_size": [
+                0.66,
+                0.64,
+                0.62
+              ],
+              "convex_hull_mesh": {
+                "type": "none"
+              },
+              "collider_offset_enabled": false,
+              "collider_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "collider_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "source_id": "8a3ebe9d-d81e-5be0-9405-a1c860dce6b2-FEMRigidBodyComponent",
+            "type": "FEMRigidBodyComponent",
+            "data": {
+              "mass": 1.0,
+              "inertia_diagonal": [
+                0.06616666666666667,
+                0.06833333333333334,
+                0.07043333333333333
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "uuid": "429005e6-a3f3-5df6-9c4f-8dcaca73a412",
+        "name": "Chicane 3 wing 1",
+        "priority": 0.0,
+        "visible": true,
+        "enabled": true,
+        "pickable": true,
+        "selectable": true,
+        "layer": 0.0,
+        "flags": 0.0,
+        "pose": {
+          "position": [
+            3.935,
+            -26.4,
+            0.63
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            -0.4258863604974663,
+            0.9047766619128845
+          ]
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "source_id": "429005e6-a3f3-5df6-9c4f-8dcaca73a412-MeshComponent",
+            "type": "MeshComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "mesh_generated": false,
+              "mesh": {
+                "uuid": "00000000-0000-0000-0003-000000000001",
+                "name": "Cube",
+                "type": "uuid",
+                "kind": "tc_mesh"
+              },
+              "mesh_offset_enabled": true,
+              "mesh_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_scale": [
+                0.44,
+                5.021643157373889,
+                1.26
+              ]
+            }
+          },
+          {
+            "source_id": "429005e6-a3f3-5df6-9c4f-8dcaca73a412-MeshRenderer",
+            "type": "MeshRenderer",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "material": {
+                "uuid": "spider-yardsteel-material",
+                "name": "YardSteel",
+                "type": "uuid",
+                "kind": "tc_material"
+              },
+              "cast_shadow": true,
+              "_override_material": false,
+              "materials": []
+            }
+          },
+          {
+            "source_id": "429005e6-a3f3-5df6-9c4f-8dcaca73a412-ColliderComponent",
+            "type": "ColliderComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "collider_type": "Box",
+              "convex_hull_mesh_source": "Field",
+              "box_size": [
+                0.44,
+                5.021643157373889,
+                1.26
+              ],
+              "convex_hull_mesh": {
+                "type": "none"
+              },
+              "collider_offset_enabled": false,
+              "collider_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "collider_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "uuid": "3b40ebb6-db30-5101-9e00-facd8e9b367a",
+        "name": "Chicane 3 stripe 1 0",
+        "priority": 0.0,
+        "visible": true,
+        "enabled": true,
+        "pickable": true,
+        "selectable": true,
+        "layer": 0.0,
+        "flags": 0.0,
+        "pose": {
+          "position": [
+            5.225,
+            -25.333333333333332,
+            1.27
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            -0.4258863604974663,
+            0.9047766619128845
+          ]
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "source_id": "3b40ebb6-db30-5101-9e00-facd8e9b367a-MeshComponent",
+            "type": "MeshComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "mesh_generated": false,
+              "mesh": {
+                "uuid": "00000000-0000-0000-0003-000000000001",
+                "name": "Cube",
+                "type": "uuid",
+                "kind": "tc_mesh"
+              },
+              "mesh_offset_enabled": true,
+              "mesh_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_scale": [
+                0.45,
+                0.35,
+                0.02
+              ]
+            }
+          },
+          {
+            "source_id": "3b40ebb6-db30-5101-9e00-facd8e9b367a-MeshRenderer",
+            "type": "MeshRenderer",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "material": {
+                "uuid": "spider-arm-material",
+                "name": "Arm",
+                "type": "uuid",
+                "kind": "tc_material"
+              },
+              "cast_shadow": false,
+              "_override_material": false,
+              "materials": []
+            }
+          }
+        ]
+      },
+      {
+        "uuid": "851ccfe6-c7b1-54e4-890e-2a5192a5b9b9",
+        "name": "Chicane 3 stripe 1 1",
+        "priority": 0.0,
+        "visible": true,
+        "enabled": true,
+        "pickable": true,
+        "selectable": true,
+        "layer": 0.0,
+        "flags": 0.0,
+        "pose": {
+          "position": [
+            3.935,
+            -26.4,
+            1.27
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            -0.4258863604974663,
+            0.9047766619128845
+          ]
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "source_id": "851ccfe6-c7b1-54e4-890e-2a5192a5b9b9-MeshComponent",
+            "type": "MeshComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "mesh_generated": false,
+              "mesh": {
+                "uuid": "00000000-0000-0000-0003-000000000001",
+                "name": "Cube",
+                "type": "uuid",
+                "kind": "tc_mesh"
+              },
+              "mesh_offset_enabled": true,
+              "mesh_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_scale": [
+                0.45,
+                0.35,
+                0.02
+              ]
+            }
+          },
+          {
+            "source_id": "851ccfe6-c7b1-54e4-890e-2a5192a5b9b9-MeshRenderer",
+            "type": "MeshRenderer",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "material": {
+                "uuid": "spider-arm-material",
+                "name": "Arm",
+                "type": "uuid",
+                "kind": "tc_material"
+              },
+              "cast_shadow": false,
+              "_override_material": false,
+              "materials": []
+            }
+          }
+        ]
+      },
+      {
+        "uuid": "34b2b0b3-df06-591d-840c-2e39ee4f60d2",
+        "name": "Chicane 3 stripe 1 2",
+        "priority": 0.0,
+        "visible": true,
+        "enabled": true,
+        "pickable": true,
+        "selectable": true,
+        "layer": 0.0,
+        "flags": 0.0,
+        "pose": {
+          "position": [
+            2.645,
+            -27.46666666666667,
+            1.27
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            -0.4258863604974663,
+            0.9047766619128845
+          ]
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "source_id": "34b2b0b3-df06-591d-840c-2e39ee4f60d2-MeshComponent",
+            "type": "MeshComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "mesh_generated": false,
+              "mesh": {
+                "uuid": "00000000-0000-0000-0003-000000000001",
+                "name": "Cube",
+                "type": "uuid",
+                "kind": "tc_mesh"
+              },
+              "mesh_offset_enabled": true,
+              "mesh_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_scale": [
+                0.45,
+                0.35,
+                0.02
+              ]
+            }
+          },
+          {
+            "source_id": "34b2b0b3-df06-591d-840c-2e39ee4f60d2-MeshRenderer",
+            "type": "MeshRenderer",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "material": {
+                "uuid": "spider-arm-material",
+                "name": "Arm",
+                "type": "uuid",
+                "kind": "tc_material"
+              },
+              "cast_shadow": false,
+              "_override_material": false,
+              "materials": []
+            }
+          }
+        ]
+      },
+      {
         "uuid": "e1de093f-71ac-5b4e-a7c9-f239074c0364",
         "name": "Gate 3 post 1",
         "priority": 0.0,
@@ -21651,9 +25903,9 @@
         "flags": 0.0,
         "pose": {
           "position": [
-            5.87,
-            -33.0,
-            1.65
+            2.19,
+            -28.0,
+            1.05
           ],
           "rotation": [
             0.0,
@@ -21697,7 +25949,7 @@
               "mesh_offset_scale": [
                 0.38,
                 0.45,
-                3.3
+                2.1
               ]
             }
           },
@@ -21733,7 +25985,235 @@
               "box_size": [
                 0.38,
                 0.45,
-                3.3
+                2.1
+              ],
+              "convex_hull_mesh": {
+                "type": "none"
+              },
+              "collider_offset_enabled": false,
+              "collider_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "collider_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "uuid": "1d10dc49-1cc3-5808-832e-1b2dee538dc0",
+        "name": "Gate 4 post -1",
+        "priority": 0.0,
+        "visible": true,
+        "enabled": true,
+        "pickable": true,
+        "selectable": true,
+        "layer": 0.0,
+        "flags": 0.0,
+        "pose": {
+          "position": [
+            -5.840000000000001,
+            -36.0,
+            1.7
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "source_id": "1d10dc49-1cc3-5808-832e-1b2dee538dc0-MeshComponent",
+            "type": "MeshComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "mesh_generated": false,
+              "mesh": {
+                "uuid": "00000000-0000-0000-0003-000000000001",
+                "name": "Cube",
+                "type": "uuid",
+                "kind": "tc_mesh"
+              },
+              "mesh_offset_enabled": true,
+              "mesh_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_scale": [
+                0.38,
+                0.45,
+                3.4
+              ]
+            }
+          },
+          {
+            "source_id": "1d10dc49-1cc3-5808-832e-1b2dee538dc0-MeshRenderer",
+            "type": "MeshRenderer",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "material": {
+                "uuid": "spider-arm-material",
+                "name": "Arm",
+                "type": "uuid",
+                "kind": "tc_material"
+              },
+              "cast_shadow": true,
+              "_override_material": false,
+              "materials": []
+            }
+          },
+          {
+            "source_id": "1d10dc49-1cc3-5808-832e-1b2dee538dc0-ColliderComponent",
+            "type": "ColliderComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "collider_type": "Box",
+              "convex_hull_mesh_source": "Field",
+              "box_size": [
+                0.38,
+                0.45,
+                3.4
+              ],
+              "convex_hull_mesh": {
+                "type": "none"
+              },
+              "collider_offset_enabled": false,
+              "collider_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "collider_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "uuid": "732365f1-8fae-57cb-b40c-74ea2dcb13c0",
+        "name": "Gate 4 post 1",
+        "priority": 0.0,
+        "visible": true,
+        "enabled": true,
+        "pickable": true,
+        "selectable": true,
+        "layer": 0.0,
+        "flags": 0.0,
+        "pose": {
+          "position": [
+            5.840000000000001,
+            -36.0,
+            1.7
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "source_id": "732365f1-8fae-57cb-b40c-74ea2dcb13c0-MeshComponent",
+            "type": "MeshComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "mesh_generated": false,
+              "mesh": {
+                "uuid": "00000000-0000-0000-0003-000000000001",
+                "name": "Cube",
+                "type": "uuid",
+                "kind": "tc_mesh"
+              },
+              "mesh_offset_enabled": true,
+              "mesh_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_scale": [
+                0.38,
+                0.45,
+                3.4
+              ]
+            }
+          },
+          {
+            "source_id": "732365f1-8fae-57cb-b40c-74ea2dcb13c0-MeshRenderer",
+            "type": "MeshRenderer",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "material": {
+                "uuid": "spider-arm-material",
+                "name": "Arm",
+                "type": "uuid",
+                "kind": "tc_material"
+              },
+              "cast_shadow": true,
+              "_override_material": false,
+              "materials": []
+            }
+          },
+          {
+            "source_id": "732365f1-8fae-57cb-b40c-74ea2dcb13c0-ColliderComponent",
+            "type": "ColliderComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "collider_type": "Box",
+              "convex_hull_mesh_source": "Field",
+              "box_size": [
+                0.38,
+                0.45,
+                3.4
               ],
               "convex_hull_mesh": {
                 "type": "none"
@@ -21766,7 +26246,7 @@
         "pose": {
           "position": [
             0.0,
-            -33.0,
+            -36.0,
             3.4
           ],
           "rotation": [
@@ -25501,7 +29981,7 @@
         "pose": {
           "position": [
             -5.355,
-            -33.0,
+            -36.0,
             0.012
           ],
           "rotation": [
@@ -25584,7 +30064,7 @@
         "pose": {
           "position": [
             -5.355,
-            -32.64,
+            -35.64,
             0.012
           ],
           "rotation": [
@@ -25667,7 +30147,7 @@
         "pose": {
           "position": [
             -4.845,
-            -33.0,
+            -36.0,
             0.012
           ],
           "rotation": [
@@ -25750,7 +30230,7 @@
         "pose": {
           "position": [
             -4.845,
-            -32.64,
+            -35.64,
             0.012
           ],
           "rotation": [
@@ -25833,7 +30313,7 @@
         "pose": {
           "position": [
             -4.335,
-            -33.0,
+            -36.0,
             0.012
           ],
           "rotation": [
@@ -25916,7 +30396,7 @@
         "pose": {
           "position": [
             -4.335,
-            -32.64,
+            -35.64,
             0.012
           ],
           "rotation": [
@@ -25999,7 +30479,7 @@
         "pose": {
           "position": [
             -3.825,
-            -33.0,
+            -36.0,
             0.012
           ],
           "rotation": [
@@ -26082,7 +30562,7 @@
         "pose": {
           "position": [
             -3.825,
-            -32.64,
+            -35.64,
             0.012
           ],
           "rotation": [
@@ -26165,7 +30645,7 @@
         "pose": {
           "position": [
             -3.315,
-            -33.0,
+            -36.0,
             0.012
           ],
           "rotation": [
@@ -26248,7 +30728,7 @@
         "pose": {
           "position": [
             -3.315,
-            -32.64,
+            -35.64,
             0.012
           ],
           "rotation": [
@@ -26331,7 +30811,7 @@
         "pose": {
           "position": [
             -2.805,
-            -33.0,
+            -36.0,
             0.012
           ],
           "rotation": [
@@ -26414,7 +30894,7 @@
         "pose": {
           "position": [
             -2.805,
-            -32.64,
+            -35.64,
             0.012
           ],
           "rotation": [
@@ -26497,7 +30977,7 @@
         "pose": {
           "position": [
             -2.295,
-            -33.0,
+            -36.0,
             0.012
           ],
           "rotation": [
@@ -26580,7 +31060,7 @@
         "pose": {
           "position": [
             -2.295,
-            -32.64,
+            -35.64,
             0.012
           ],
           "rotation": [
@@ -26663,7 +31143,7 @@
         "pose": {
           "position": [
             -1.7850000000000001,
-            -33.0,
+            -36.0,
             0.012
           ],
           "rotation": [
@@ -26746,7 +31226,7 @@
         "pose": {
           "position": [
             -1.7850000000000001,
-            -32.64,
+            -35.64,
             0.012
           ],
           "rotation": [
@@ -26829,7 +31309,7 @@
         "pose": {
           "position": [
             -1.275,
-            -33.0,
+            -36.0,
             0.012
           ],
           "rotation": [
@@ -26912,7 +31392,7 @@
         "pose": {
           "position": [
             -1.275,
-            -32.64,
+            -35.64,
             0.012
           ],
           "rotation": [
@@ -26995,7 +31475,7 @@
         "pose": {
           "position": [
             -0.765,
-            -33.0,
+            -36.0,
             0.012
           ],
           "rotation": [
@@ -27078,7 +31558,7 @@
         "pose": {
           "position": [
             -0.765,
-            -32.64,
+            -35.64,
             0.012
           ],
           "rotation": [
@@ -27161,7 +31641,7 @@
         "pose": {
           "position": [
             -0.255,
-            -33.0,
+            -36.0,
             0.012
           ],
           "rotation": [
@@ -27244,7 +31724,7 @@
         "pose": {
           "position": [
             -0.255,
-            -32.64,
+            -35.64,
             0.012
           ],
           "rotation": [
@@ -27327,7 +31807,7 @@
         "pose": {
           "position": [
             0.255,
-            -33.0,
+            -36.0,
             0.012
           ],
           "rotation": [
@@ -27410,7 +31890,7 @@
         "pose": {
           "position": [
             0.255,
-            -32.64,
+            -35.64,
             0.012
           ],
           "rotation": [
@@ -27493,7 +31973,7 @@
         "pose": {
           "position": [
             0.765,
-            -33.0,
+            -36.0,
             0.012
           ],
           "rotation": [
@@ -27576,7 +32056,7 @@
         "pose": {
           "position": [
             0.765,
-            -32.64,
+            -35.64,
             0.012
           ],
           "rotation": [
@@ -27659,7 +32139,7 @@
         "pose": {
           "position": [
             1.275,
-            -33.0,
+            -36.0,
             0.012
           ],
           "rotation": [
@@ -27742,7 +32222,7 @@
         "pose": {
           "position": [
             1.275,
-            -32.64,
+            -35.64,
             0.012
           ],
           "rotation": [
@@ -27825,7 +32305,7 @@
         "pose": {
           "position": [
             1.7850000000000001,
-            -33.0,
+            -36.0,
             0.012
           ],
           "rotation": [
@@ -27908,7 +32388,7 @@
         "pose": {
           "position": [
             1.7850000000000001,
-            -32.64,
+            -35.64,
             0.012
           ],
           "rotation": [
@@ -27991,7 +32471,7 @@
         "pose": {
           "position": [
             2.295,
-            -33.0,
+            -36.0,
             0.012
           ],
           "rotation": [
@@ -28074,7 +32554,7 @@
         "pose": {
           "position": [
             2.295,
-            -32.64,
+            -35.64,
             0.012
           ],
           "rotation": [
@@ -28157,7 +32637,7 @@
         "pose": {
           "position": [
             2.805,
-            -33.0,
+            -36.0,
             0.012
           ],
           "rotation": [
@@ -28240,7 +32720,7 @@
         "pose": {
           "position": [
             2.805,
-            -32.64,
+            -35.64,
             0.012
           ],
           "rotation": [
@@ -28323,7 +32803,7 @@
         "pose": {
           "position": [
             3.315,
-            -33.0,
+            -36.0,
             0.012
           ],
           "rotation": [
@@ -28406,7 +32886,7 @@
         "pose": {
           "position": [
             3.315,
-            -32.64,
+            -35.64,
             0.012
           ],
           "rotation": [
@@ -28489,7 +32969,7 @@
         "pose": {
           "position": [
             3.825,
-            -33.0,
+            -36.0,
             0.012
           ],
           "rotation": [
@@ -28572,7 +33052,7 @@
         "pose": {
           "position": [
             3.825,
-            -32.64,
+            -35.64,
             0.012
           ],
           "rotation": [
@@ -28655,7 +33135,7 @@
         "pose": {
           "position": [
             4.335,
-            -33.0,
+            -36.0,
             0.012
           ],
           "rotation": [
@@ -28738,7 +33218,7 @@
         "pose": {
           "position": [
             4.335,
-            -32.64,
+            -35.64,
             0.012
           ],
           "rotation": [
@@ -28821,7 +33301,7 @@
         "pose": {
           "position": [
             4.845,
-            -33.0,
+            -36.0,
             0.012
           ],
           "rotation": [
@@ -28904,7 +33384,7 @@
         "pose": {
           "position": [
             4.845,
-            -32.64,
+            -35.64,
             0.012
           ],
           "rotation": [
@@ -28987,7 +33467,7 @@
         "pose": {
           "position": [
             5.355,
-            -33.0,
+            -36.0,
             0.012
           ],
           "rotation": [
@@ -29070,7 +33550,7 @@
         "pose": {
           "position": [
             5.355,
-            -32.64,
+            -35.64,
             0.012
           ],
           "rotation": [
