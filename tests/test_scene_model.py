@@ -160,20 +160,25 @@ class SpiderSceneModelTest(unittest.TestCase):
             hip_coordinates.append(abs(rotator["data"]["coordinate"][0]))
         self.assertEqual(hip_coordinates, [55.0] * 6)
 
-    def test_body_uses_two_level_visual_shell(self) -> None:
-        body = next(entity for entity in self.entities if entity["name"] == "Spider Body")
-        meshes = [
-            component
-            for component in body["components"]
-            if component["type"] == "MeshComponent"
-        ]
-        self.assertEqual(len(meshes), 2)
-        offsets = [mesh["data"]["mesh_offset_position"][2] for mesh in meshes]
-        self.assertLess(offsets[0], 0.0)
-        self.assertGreater(offsets[1], 0.0)
-        for mesh in meshes:
-            scale = mesh["data"]["mesh_offset_scale"]
-            self.assertGreater(scale[1], scale[0])
+    def test_saved_spiders_reference_the_articulated_meshes(self) -> None:
+        asset_ids = {
+            path.name.removesuffix(".obj.meta"): json.loads(path.read_text())["uuid"]
+            for path in (ROOT / "Models/Spider").glob("*.obj.meta")
+            if path.with_suffix("").is_file()
+        }
+        for path in (ROOT / "Scenes").glob("*.scene"):
+            entities = json.loads(path.read_text())["scene"]["entities"]
+            for body in (e for e in walk_entities(entities) if e["name"] == "Spider Body"):
+                used = set()
+                for part in walk_entities([body]):
+                    if part["name"] == "Cargo" or part["name"].endswith("Foot Contact"):
+                        continue
+                    with self.subTest(scene=path.name, part=part["name"]):
+                        mesh, = [c["data"]["mesh"] for c in part["components"]
+                                 if c["type"] == "MeshComponent"]
+                        self.assertEqual(mesh["uuid"], asset_ids[mesh["name"]])
+                        used.add(mesh["name"])
+                self.assertEqual(used, set(asset_ids), path.name)
 
     def test_front_and_rear_coxa_define_longitudinal_layout(self) -> None:
         coxa = {

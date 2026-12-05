@@ -159,22 +159,15 @@ class SpiderBuilderComponent(PythonComponent):
 
         body = self.entity.create_child(name=ROBOT_ENTITY_NAME)
         body.transform.set_local_position(Vec3(0.0, 0.0, body_z))
-        self._add_visual(
-            body,
-            "Cube",
-            [self.body_width, self.body_length, self.body_height * 0.48],
-            "Body",
-            offset=[0.0, 0.0, -self.body_height * 0.16],
-            key="body-lower",
-        )
-        self._add_visual(
-            body,
-            "Cube",
-            [self.body_width * 0.83, self.body_length * 0.84, self.body_height * 0.52],
-            "Body",
-            offset=[0.0, self.body_length * 0.02, self.body_height * 0.32],
-            key="body-upper",
-        )
+        shell_scale = [self.body_width, self.body_length, self.body_height]
+        self._add_visual(body, "SpiderKeel", shell_scale, "Joint", key="body-lower")
+        for label, mesh, material, key in (
+            ("Dorsal Plates", "SpiderCarapace", "Carapace", "body-upper"),
+            ("Sensor Bezels and Guards", "SpiderAmberTrim", "Amber", "body-trim"),
+            ("Optical Array", "SpiderOptics", "OpticalGlass", "body-optics"),
+        ):
+            panel = body.create_child(name=label)
+            self._add_visual(panel, mesh, shell_scale, material, key=key)
         self._add_component(
             body,
             "FEMArticulationComponent",
@@ -253,7 +246,7 @@ class SpiderBuilderComponent(PythonComponent):
         coxa_link.transform.set_local_position(Vec3(side * self.coxa_length * 0.5, 0.0, 0.0))
         self._add_visual(
             coxa_link,
-            "Cube",
+            "SpiderCoupling",
             [self.coxa_length, self.leg_thickness, self.leg_thickness],
             "Leg",
             key=f"{key}-coxa-link",
@@ -279,7 +272,7 @@ class SpiderBuilderComponent(PythonComponent):
         femur.transform.set_local_position(Vec3(0.0, 0.0, -self.femur_length * 0.5))
         self._add_visual(
             femur,
-            "Cube",
+            "SpiderThigh",
             [self.leg_thickness * 1.12, self.leg_thickness * 1.12, self.femur_length],
             "Leg",
             key=f"{key}-femur",
@@ -305,7 +298,7 @@ class SpiderBuilderComponent(PythonComponent):
         tibia.transform.set_local_position(Vec3(0.0, 0.0, -self.tibia_length * 0.5))
         self._add_visual(
             tibia,
-            "Cube",
+            "SpiderShank",
             [self.leg_thickness, self.leg_thickness, self.tibia_length],
             "Leg",
             key=f"{key}-tibia",
@@ -322,9 +315,9 @@ class SpiderBuilderComponent(PythonComponent):
         diameter = self.foot_radius * 2.0
         self._add_visual(
             foot,
-            "Sphere",
+            "SpiderSole",
             [diameter, diameter, diameter],
-            "Leg",
+            "Joint",
             key=f"{key}-foot",
         )
 
@@ -373,7 +366,7 @@ class SpiderBuilderComponent(PythonComponent):
         upper.transform.set_local_position(Vec3(0.0, 0.0, -self.arm_length * 0.5))
         self._add_visual(
             upper,
-            "Cube",
+            "SpiderManipulator",
             [self.leg_thickness, self.leg_thickness, self.arm_length],
             "Arm",
             key=f"{key}-upper",
@@ -398,7 +391,7 @@ class SpiderBuilderComponent(PythonComponent):
         forearm.transform.set_local_position(Vec3(0.0, 0.0, -self.arm_length * 0.5))
         self._add_visual(
             forearm,
-            "Cube",
+            "SpiderManipulator",
             [self.leg_thickness * 0.88, self.leg_thickness * 0.88, self.arm_length],
             "Arm",
             key=f"{key}-forearm",
@@ -413,7 +406,7 @@ class SpiderBuilderComponent(PythonComponent):
         hand.transform.set_local_position(Vec3(0.0, 0.0, -self.arm_length * 0.5))
         self._add_visual(
             hand,
-            "Sphere",
+            "SpiderPincer",
             [0.20, 0.20, 0.20],
             "Arm",
             key=f"{key}-hand",
@@ -432,7 +425,10 @@ class SpiderBuilderComponent(PythonComponent):
     ):
         joint = parent.create_child(name=name)
         joint.transform.set_local_position(Vec3(*origin))
-        self._add_visual(joint, "Sphere", [0.16, 0.16, 0.16], "Joint", key=key)
+        # The bearing is modeled along local Z. Align its axle with the rotator.
+        bearing_euler = [-90.0 * axis[1], 90.0 * axis[0], 0.0]
+        self._add_visual(joint, "SpiderBearing", [0.16] * 3, "Joint", key=key,
+                         euler=bearing_euler)
         self._add_component(
             joint,
             "RotatorComponent",
@@ -486,14 +482,14 @@ class SpiderBuilderComponent(PythonComponent):
         material_name: str,
         *,
         key: str,
-        offset: list[float] | None = None,
+        euler: list[float] | None = None,
     ) -> None:
         mesh = entity.add_component_by_name("MeshComponent")
         mesh.source_id = f"spider-{key}-mesh"
         mesh.set_field("mesh", TcMesh.from_name(mesh_name))
         mesh.set_field("mesh_offset_enabled", True)
-        mesh.set_field("mesh_offset_position", offset or [0.0, 0.0, 0.0])
-        mesh.set_field("mesh_offset_euler", [0.0, 0.0, 0.0])
+        mesh.set_field("mesh_offset_position", [0.0, 0.0, 0.0])
+        mesh.set_field("mesh_offset_euler", euler or [0.0, 0.0, 0.0])
         mesh.set_field("mesh_offset_scale", scale)
 
         renderer = entity.add_component_by_name("MeshRenderer")

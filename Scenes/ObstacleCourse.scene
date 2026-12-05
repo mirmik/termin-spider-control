@@ -261,8 +261,8 @@
                   "late_update_priority": 0.0,
                   "mesh_generated": false,
                   "mesh": {
-                    "uuid": "00000000-0000-0000-0003-000000000001",
-                    "name": "Cube",
+                    "uuid": "2faf97fa-ea23-5175-bfbf-4186cea3593c",
+                    "name": "SpiderKeel",
                     "type": "uuid",
                     "kind": "tc_mesh"
                   },
@@ -270,7 +270,7 @@
                   "mesh_offset_position": [
                     0.0,
                     0.0,
-                    -0.0992
+                    0.0
                   ],
                   "mesh_offset_euler": [
                     0.0,
@@ -280,7 +280,7 @@
                   "mesh_offset_scale": [
                     1.28,
                     1.9,
-                    0.2976
+                    0.62
                   ]
                 }
               },
@@ -293,60 +293,8 @@
                   "fixed_update_priority": 0.0,
                   "late_update_priority": 0.0,
                   "material": {
-                    "uuid": "spider-body-material",
-                    "name": "Body",
-                    "type": "uuid",
-                    "kind": "tc_material"
-                  },
-                  "cast_shadow": true,
-                  "_override_material": false,
-                  "materials": []
-                }
-              },
-              {
-                "source_id": "spider-body-upper-mesh",
-                "type": "MeshComponent",
-                "data": {
-                  "enabled": true,
-                  "update_priority": 0.0,
-                  "fixed_update_priority": 0.0,
-                  "late_update_priority": 0.0,
-                  "mesh_generated": false,
-                  "mesh": {
-                    "uuid": "00000000-0000-0000-0003-000000000001",
-                    "name": "Cube",
-                    "type": "uuid",
-                    "kind": "tc_mesh"
-                  },
-                  "mesh_offset_enabled": true,
-                  "mesh_offset_position": [
-                    0.0,
-                    0.038,
-                    0.1984
-                  ],
-                  "mesh_offset_euler": [
-                    0.0,
-                    0.0,
-                    0.0
-                  ],
-                  "mesh_offset_scale": [
-                    1.0624,
-                    1.5959999999999999,
-                    0.3224
-                  ]
-                }
-              },
-              {
-                "source_id": "spider-body-upper-renderer",
-                "type": "MeshRenderer",
-                "data": {
-                  "enabled": true,
-                  "update_priority": 0.0,
-                  "fixed_update_priority": 0.0,
-                  "late_update_priority": 0.0,
-                  "material": {
-                    "uuid": "spider-body-material",
-                    "name": "Body",
+                    "uuid": "spider-joint-material",
+                    "name": "Joint",
                     "type": "uuid",
                     "kind": "tc_material"
                   },
@@ -418,6 +366,258 @@
             ],
             "children": [
               {
+                "uuid": "8cc9d364-0423-5072-863c-6a79f0fab985",
+                "name": "Dorsal Plates",
+                "priority": 0.0,
+                "visible": true,
+                "enabled": true,
+                "pickable": true,
+                "selectable": true,
+                "layer": 0.0,
+                "flags": "0x0000000000000000",
+                "pose": {
+                  "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "rotation": [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                  ]
+                },
+                "scale": [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "components": [
+                  {
+                    "source_id": "spider-body-upper-mesh",
+                    "type": "MeshComponent",
+                    "data": {
+                      "enabled": true,
+                      "update_priority": 0.0,
+                      "fixed_update_priority": 0.0,
+                      "late_update_priority": 0.0,
+                      "mesh_generated": false,
+                      "mesh": {
+                        "uuid": "dd5c2060-2778-5832-837d-74007748b2ae",
+                        "name": "SpiderCarapace",
+                        "type": "uuid",
+                        "kind": "tc_mesh"
+                      },
+                      "mesh_offset_enabled": true,
+                      "mesh_offset_position": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "mesh_offset_euler": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "mesh_offset_scale": [
+                        1.28,
+                        1.9,
+                        0.62
+                      ]
+                    }
+                  },
+                  {
+                    "source_id": "spider-body-upper-renderer",
+                    "type": "MeshRenderer",
+                    "data": {
+                      "enabled": true,
+                      "update_priority": 0.0,
+                      "fixed_update_priority": 0.0,
+                      "late_update_priority": 0.0,
+                      "material": {
+                        "uuid": "spider-carapace-material",
+                        "name": "Carapace",
+                        "type": "uuid",
+                        "kind": "tc_material"
+                      },
+                      "cast_shadow": true,
+                      "static_batching": false,
+                      "_override_material": false,
+                      "materials": []
+                    }
+                  }
+                ]
+              },
+              {
+                "uuid": "5bd70944-ce0d-5ec3-8956-cf8909ce5e79",
+                "name": "Sensor Bezels and Guards",
+                "priority": 0.0,
+                "visible": true,
+                "enabled": true,
+                "pickable": true,
+                "selectable": true,
+                "layer": 0.0,
+                "flags": "0x0000000000000000",
+                "pose": {
+                  "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "rotation": [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                  ]
+                },
+                "scale": [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "components": [
+                  {
+                    "source_id": "spider-body-trim-mesh",
+                    "type": "MeshComponent",
+                    "data": {
+                      "enabled": true,
+                      "update_priority": 0.0,
+                      "fixed_update_priority": 0.0,
+                      "late_update_priority": 0.0,
+                      "mesh_generated": false,
+                      "mesh": {
+                        "uuid": "a7db2afa-3376-5033-9925-bfb1600da8e2",
+                        "name": "SpiderAmberTrim",
+                        "type": "uuid",
+                        "kind": "tc_mesh"
+                      },
+                      "mesh_offset_enabled": true,
+                      "mesh_offset_position": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "mesh_offset_euler": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "mesh_offset_scale": [
+                        1.28,
+                        1.9,
+                        0.62
+                      ]
+                    }
+                  },
+                  {
+                    "source_id": "spider-body-trim-renderer",
+                    "type": "MeshRenderer",
+                    "data": {
+                      "enabled": true,
+                      "update_priority": 0.0,
+                      "fixed_update_priority": 0.0,
+                      "late_update_priority": 0.0,
+                      "material": {
+                        "uuid": "spider-amber-material",
+                        "name": "Amber",
+                        "type": "uuid",
+                        "kind": "tc_material"
+                      },
+                      "cast_shadow": true,
+                      "static_batching": false,
+                      "_override_material": false,
+                      "materials": []
+                    }
+                  }
+                ]
+              },
+              {
+                "uuid": "c2a76849-4709-58b5-b93c-b662b615ddbf",
+                "name": "Optical Array",
+                "priority": 0.0,
+                "visible": true,
+                "enabled": true,
+                "pickable": true,
+                "selectable": true,
+                "layer": 0.0,
+                "flags": "0x0000000000000000",
+                "pose": {
+                  "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "rotation": [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                  ]
+                },
+                "scale": [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "components": [
+                  {
+                    "source_id": "spider-body-optics-mesh",
+                    "type": "MeshComponent",
+                    "data": {
+                      "enabled": true,
+                      "update_priority": 0.0,
+                      "fixed_update_priority": 0.0,
+                      "late_update_priority": 0.0,
+                      "mesh_generated": false,
+                      "mesh": {
+                        "uuid": "ea972dda-b7cc-5ac3-8248-2db48acf0b75",
+                        "name": "SpiderOptics",
+                        "type": "uuid",
+                        "kind": "tc_mesh"
+                      },
+                      "mesh_offset_enabled": true,
+                      "mesh_offset_position": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "mesh_offset_euler": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "mesh_offset_scale": [
+                        1.28,
+                        1.9,
+                        0.62
+                      ]
+                    }
+                  },
+                  {
+                    "source_id": "spider-body-optics-renderer",
+                    "type": "MeshRenderer",
+                    "data": {
+                      "enabled": true,
+                      "update_priority": 0.0,
+                      "fixed_update_priority": 0.0,
+                      "late_update_priority": 0.0,
+                      "material": {
+                        "uuid": "spider-opticalglass-material",
+                        "name": "OpticalGlass",
+                        "type": "uuid",
+                        "kind": "tc_material"
+                      },
+                      "cast_shadow": true,
+                      "static_batching": false,
+                      "_override_material": false,
+                      "materials": []
+                    }
+                  }
+                ]
+              },
+              {
                 "uuid": "e917ef61-a8ff-494e-95b6-36bcc50daf82",
                 "name": "Front Left Coxa Yaw",
                 "priority": 0.0,
@@ -456,8 +656,8 @@
                       "late_update_priority": 0.0,
                       "mesh_generated": false,
                       "mesh": {
-                        "uuid": "00000000-0000-0000-0003-000000000002",
-                        "name": "Sphere",
+                        "uuid": "68639ab4-7bd6-503d-b9a2-83c103db01aa",
+                        "name": "SpiderBearing",
                         "type": "uuid",
                         "kind": "tc_mesh"
                       },
@@ -468,7 +668,7 @@
                         0.0
                       ],
                       "mesh_offset_euler": [
-                        0.0,
+                        -0.0,
                         0.0,
                         0.0
                       ],
@@ -626,8 +826,8 @@
                           "late_update_priority": 0.0,
                           "mesh_generated": false,
                           "mesh": {
-                            "uuid": "00000000-0000-0000-0003-000000000001",
-                            "name": "Cube",
+                            "uuid": "8fe5025f-aa6d-5136-a455-e5128a7e5b80",
+                            "name": "SpiderCoupling",
                             "type": "uuid",
                             "kind": "tc_mesh"
                           },
@@ -758,8 +958,8 @@
                               "late_update_priority": 0.0,
                               "mesh_generated": false,
                               "mesh": {
-                                "uuid": "00000000-0000-0000-0003-000000000002",
-                                "name": "Sphere",
+                                "uuid": "68639ab4-7bd6-503d-b9a2-83c103db01aa",
+                                "name": "SpiderBearing",
                                 "type": "uuid",
                                 "kind": "tc_mesh"
                               },
@@ -770,7 +970,7 @@
                                 0.0
                               ],
                               "mesh_offset_euler": [
-                                0.0,
+                                -90.0,
                                 0.0,
                                 0.0
                               ],
@@ -928,8 +1128,8 @@
                                   "late_update_priority": 0.0,
                                   "mesh_generated": false,
                                   "mesh": {
-                                    "uuid": "00000000-0000-0000-0003-000000000001",
-                                    "name": "Cube",
+                                    "uuid": "a003d390-f388-55fa-9174-be5b1bcd9371",
+                                    "name": "SpiderThigh",
                                     "type": "uuid",
                                     "kind": "tc_mesh"
                                   },
@@ -1060,8 +1260,8 @@
                                       "late_update_priority": 0.0,
                                       "mesh_generated": false,
                                       "mesh": {
-                                        "uuid": "00000000-0000-0000-0003-000000000002",
-                                        "name": "Sphere",
+                                        "uuid": "68639ab4-7bd6-503d-b9a2-83c103db01aa",
+                                        "name": "SpiderBearing",
                                         "type": "uuid",
                                         "kind": "tc_mesh"
                                       },
@@ -1072,7 +1272,7 @@
                                         0.0
                                       ],
                                       "mesh_offset_euler": [
-                                        0.0,
+                                        -90.0,
                                         0.0,
                                         0.0
                                       ],
@@ -1230,8 +1430,8 @@
                                           "late_update_priority": 0.0,
                                           "mesh_generated": false,
                                           "mesh": {
-                                            "uuid": "00000000-0000-0000-0003-000000000001",
-                                            "name": "Cube",
+                                            "uuid": "a909fa4d-0b19-5c80-be5f-f362c77992e8",
+                                            "name": "SpiderShank",
                                             "type": "uuid",
                                             "kind": "tc_mesh"
                                           },
@@ -1362,8 +1562,8 @@
                                               "late_update_priority": 0.0,
                                               "mesh_generated": false,
                                               "mesh": {
-                                                "uuid": "00000000-0000-0000-0003-000000000002",
-                                                "name": "Sphere",
+                                                "uuid": "e94608d6-a545-5072-8f9d-6e7f2724226e",
+                                                "name": "SpiderSole",
                                                 "type": "uuid",
                                                 "kind": "tc_mesh"
                                               },
@@ -1394,8 +1594,8 @@
                                               "fixed_update_priority": 0.0,
                                               "late_update_priority": 0.0,
                                               "material": {
-                                                "uuid": "spider-leg-material",
-                                                "name": "Leg",
+                                                "uuid": "spider-joint-material",
+                                                "name": "Joint",
                                                 "type": "uuid",
                                                 "kind": "tc_material"
                                               },
@@ -1573,8 +1773,8 @@
                       "late_update_priority": 0.0,
                       "mesh_generated": false,
                       "mesh": {
-                        "uuid": "00000000-0000-0000-0003-000000000002",
-                        "name": "Sphere",
+                        "uuid": "68639ab4-7bd6-503d-b9a2-83c103db01aa",
+                        "name": "SpiderBearing",
                         "type": "uuid",
                         "kind": "tc_mesh"
                       },
@@ -1585,7 +1785,7 @@
                         0.0
                       ],
                       "mesh_offset_euler": [
-                        0.0,
+                        -0.0,
                         0.0,
                         0.0
                       ],
@@ -1743,8 +1943,8 @@
                           "late_update_priority": 0.0,
                           "mesh_generated": false,
                           "mesh": {
-                            "uuid": "00000000-0000-0000-0003-000000000001",
-                            "name": "Cube",
+                            "uuid": "8fe5025f-aa6d-5136-a455-e5128a7e5b80",
+                            "name": "SpiderCoupling",
                             "type": "uuid",
                             "kind": "tc_mesh"
                           },
@@ -1875,8 +2075,8 @@
                               "late_update_priority": 0.0,
                               "mesh_generated": false,
                               "mesh": {
-                                "uuid": "00000000-0000-0000-0003-000000000002",
-                                "name": "Sphere",
+                                "uuid": "68639ab4-7bd6-503d-b9a2-83c103db01aa",
+                                "name": "SpiderBearing",
                                 "type": "uuid",
                                 "kind": "tc_mesh"
                               },
@@ -1887,7 +2087,7 @@
                                 0.0
                               ],
                               "mesh_offset_euler": [
-                                0.0,
+                                -90.0,
                                 0.0,
                                 0.0
                               ],
@@ -2045,8 +2245,8 @@
                                   "late_update_priority": 0.0,
                                   "mesh_generated": false,
                                   "mesh": {
-                                    "uuid": "00000000-0000-0000-0003-000000000001",
-                                    "name": "Cube",
+                                    "uuid": "a003d390-f388-55fa-9174-be5b1bcd9371",
+                                    "name": "SpiderThigh",
                                     "type": "uuid",
                                     "kind": "tc_mesh"
                                   },
@@ -2177,8 +2377,8 @@
                                       "late_update_priority": 0.0,
                                       "mesh_generated": false,
                                       "mesh": {
-                                        "uuid": "00000000-0000-0000-0003-000000000002",
-                                        "name": "Sphere",
+                                        "uuid": "68639ab4-7bd6-503d-b9a2-83c103db01aa",
+                                        "name": "SpiderBearing",
                                         "type": "uuid",
                                         "kind": "tc_mesh"
                                       },
@@ -2189,7 +2389,7 @@
                                         0.0
                                       ],
                                       "mesh_offset_euler": [
-                                        0.0,
+                                        -90.0,
                                         0.0,
                                         0.0
                                       ],
@@ -2347,8 +2547,8 @@
                                           "late_update_priority": 0.0,
                                           "mesh_generated": false,
                                           "mesh": {
-                                            "uuid": "00000000-0000-0000-0003-000000000001",
-                                            "name": "Cube",
+                                            "uuid": "a909fa4d-0b19-5c80-be5f-f362c77992e8",
+                                            "name": "SpiderShank",
                                             "type": "uuid",
                                             "kind": "tc_mesh"
                                           },
@@ -2479,8 +2679,8 @@
                                               "late_update_priority": 0.0,
                                               "mesh_generated": false,
                                               "mesh": {
-                                                "uuid": "00000000-0000-0000-0003-000000000002",
-                                                "name": "Sphere",
+                                                "uuid": "e94608d6-a545-5072-8f9d-6e7f2724226e",
+                                                "name": "SpiderSole",
                                                 "type": "uuid",
                                                 "kind": "tc_mesh"
                                               },
@@ -2511,8 +2711,8 @@
                                               "fixed_update_priority": 0.0,
                                               "late_update_priority": 0.0,
                                               "material": {
-                                                "uuid": "spider-leg-material",
-                                                "name": "Leg",
+                                                "uuid": "spider-joint-material",
+                                                "name": "Joint",
                                                 "type": "uuid",
                                                 "kind": "tc_material"
                                               },
@@ -2690,8 +2890,8 @@
                       "late_update_priority": 0.0,
                       "mesh_generated": false,
                       "mesh": {
-                        "uuid": "00000000-0000-0000-0003-000000000002",
-                        "name": "Sphere",
+                        "uuid": "68639ab4-7bd6-503d-b9a2-83c103db01aa",
+                        "name": "SpiderBearing",
                         "type": "uuid",
                         "kind": "tc_mesh"
                       },
@@ -2702,7 +2902,7 @@
                         0.0
                       ],
                       "mesh_offset_euler": [
-                        0.0,
+                        -0.0,
                         0.0,
                         0.0
                       ],
@@ -2860,8 +3060,8 @@
                           "late_update_priority": 0.0,
                           "mesh_generated": false,
                           "mesh": {
-                            "uuid": "00000000-0000-0000-0003-000000000001",
-                            "name": "Cube",
+                            "uuid": "8fe5025f-aa6d-5136-a455-e5128a7e5b80",
+                            "name": "SpiderCoupling",
                             "type": "uuid",
                             "kind": "tc_mesh"
                           },
@@ -2992,8 +3192,8 @@
                               "late_update_priority": 0.0,
                               "mesh_generated": false,
                               "mesh": {
-                                "uuid": "00000000-0000-0000-0003-000000000002",
-                                "name": "Sphere",
+                                "uuid": "68639ab4-7bd6-503d-b9a2-83c103db01aa",
+                                "name": "SpiderBearing",
                                 "type": "uuid",
                                 "kind": "tc_mesh"
                               },
@@ -3004,7 +3204,7 @@
                                 0.0
                               ],
                               "mesh_offset_euler": [
-                                0.0,
+                                -90.0,
                                 0.0,
                                 0.0
                               ],
@@ -3162,8 +3362,8 @@
                                   "late_update_priority": 0.0,
                                   "mesh_generated": false,
                                   "mesh": {
-                                    "uuid": "00000000-0000-0000-0003-000000000001",
-                                    "name": "Cube",
+                                    "uuid": "a003d390-f388-55fa-9174-be5b1bcd9371",
+                                    "name": "SpiderThigh",
                                     "type": "uuid",
                                     "kind": "tc_mesh"
                                   },
@@ -3294,8 +3494,8 @@
                                       "late_update_priority": 0.0,
                                       "mesh_generated": false,
                                       "mesh": {
-                                        "uuid": "00000000-0000-0000-0003-000000000002",
-                                        "name": "Sphere",
+                                        "uuid": "68639ab4-7bd6-503d-b9a2-83c103db01aa",
+                                        "name": "SpiderBearing",
                                         "type": "uuid",
                                         "kind": "tc_mesh"
                                       },
@@ -3306,7 +3506,7 @@
                                         0.0
                                       ],
                                       "mesh_offset_euler": [
-                                        0.0,
+                                        -90.0,
                                         0.0,
                                         0.0
                                       ],
@@ -3464,8 +3664,8 @@
                                           "late_update_priority": 0.0,
                                           "mesh_generated": false,
                                           "mesh": {
-                                            "uuid": "00000000-0000-0000-0003-000000000001",
-                                            "name": "Cube",
+                                            "uuid": "a909fa4d-0b19-5c80-be5f-f362c77992e8",
+                                            "name": "SpiderShank",
                                             "type": "uuid",
                                             "kind": "tc_mesh"
                                           },
@@ -3596,8 +3796,8 @@
                                               "late_update_priority": 0.0,
                                               "mesh_generated": false,
                                               "mesh": {
-                                                "uuid": "00000000-0000-0000-0003-000000000002",
-                                                "name": "Sphere",
+                                                "uuid": "e94608d6-a545-5072-8f9d-6e7f2724226e",
+                                                "name": "SpiderSole",
                                                 "type": "uuid",
                                                 "kind": "tc_mesh"
                                               },
@@ -3628,8 +3828,8 @@
                                               "fixed_update_priority": 0.0,
                                               "late_update_priority": 0.0,
                                               "material": {
-                                                "uuid": "spider-leg-material",
-                                                "name": "Leg",
+                                                "uuid": "spider-joint-material",
+                                                "name": "Joint",
                                                 "type": "uuid",
                                                 "kind": "tc_material"
                                               },
@@ -3807,8 +4007,8 @@
                       "late_update_priority": 0.0,
                       "mesh_generated": false,
                       "mesh": {
-                        "uuid": "00000000-0000-0000-0003-000000000002",
-                        "name": "Sphere",
+                        "uuid": "68639ab4-7bd6-503d-b9a2-83c103db01aa",
+                        "name": "SpiderBearing",
                         "type": "uuid",
                         "kind": "tc_mesh"
                       },
@@ -3819,7 +4019,7 @@
                         0.0
                       ],
                       "mesh_offset_euler": [
-                        0.0,
+                        -0.0,
                         0.0,
                         0.0
                       ],
@@ -3977,8 +4177,8 @@
                           "late_update_priority": 0.0,
                           "mesh_generated": false,
                           "mesh": {
-                            "uuid": "00000000-0000-0000-0003-000000000001",
-                            "name": "Cube",
+                            "uuid": "8fe5025f-aa6d-5136-a455-e5128a7e5b80",
+                            "name": "SpiderCoupling",
                             "type": "uuid",
                             "kind": "tc_mesh"
                           },
@@ -4109,8 +4309,8 @@
                               "late_update_priority": 0.0,
                               "mesh_generated": false,
                               "mesh": {
-                                "uuid": "00000000-0000-0000-0003-000000000002",
-                                "name": "Sphere",
+                                "uuid": "68639ab4-7bd6-503d-b9a2-83c103db01aa",
+                                "name": "SpiderBearing",
                                 "type": "uuid",
                                 "kind": "tc_mesh"
                               },
@@ -4121,7 +4321,7 @@
                                 0.0
                               ],
                               "mesh_offset_euler": [
-                                0.0,
+                                -90.0,
                                 0.0,
                                 0.0
                               ],
@@ -4279,8 +4479,8 @@
                                   "late_update_priority": 0.0,
                                   "mesh_generated": false,
                                   "mesh": {
-                                    "uuid": "00000000-0000-0000-0003-000000000001",
-                                    "name": "Cube",
+                                    "uuid": "a003d390-f388-55fa-9174-be5b1bcd9371",
+                                    "name": "SpiderThigh",
                                     "type": "uuid",
                                     "kind": "tc_mesh"
                                   },
@@ -4411,8 +4611,8 @@
                                       "late_update_priority": 0.0,
                                       "mesh_generated": false,
                                       "mesh": {
-                                        "uuid": "00000000-0000-0000-0003-000000000002",
-                                        "name": "Sphere",
+                                        "uuid": "68639ab4-7bd6-503d-b9a2-83c103db01aa",
+                                        "name": "SpiderBearing",
                                         "type": "uuid",
                                         "kind": "tc_mesh"
                                       },
@@ -4423,7 +4623,7 @@
                                         0.0
                                       ],
                                       "mesh_offset_euler": [
-                                        0.0,
+                                        -90.0,
                                         0.0,
                                         0.0
                                       ],
@@ -4581,8 +4781,8 @@
                                           "late_update_priority": 0.0,
                                           "mesh_generated": false,
                                           "mesh": {
-                                            "uuid": "00000000-0000-0000-0003-000000000001",
-                                            "name": "Cube",
+                                            "uuid": "a909fa4d-0b19-5c80-be5f-f362c77992e8",
+                                            "name": "SpiderShank",
                                             "type": "uuid",
                                             "kind": "tc_mesh"
                                           },
@@ -4713,8 +4913,8 @@
                                               "late_update_priority": 0.0,
                                               "mesh_generated": false,
                                               "mesh": {
-                                                "uuid": "00000000-0000-0000-0003-000000000002",
-                                                "name": "Sphere",
+                                                "uuid": "e94608d6-a545-5072-8f9d-6e7f2724226e",
+                                                "name": "SpiderSole",
                                                 "type": "uuid",
                                                 "kind": "tc_mesh"
                                               },
@@ -4745,8 +4945,8 @@
                                               "fixed_update_priority": 0.0,
                                               "late_update_priority": 0.0,
                                               "material": {
-                                                "uuid": "spider-leg-material",
-                                                "name": "Leg",
+                                                "uuid": "spider-joint-material",
+                                                "name": "Joint",
                                                 "type": "uuid",
                                                 "kind": "tc_material"
                                               },
@@ -4924,8 +5124,8 @@
                       "late_update_priority": 0.0,
                       "mesh_generated": false,
                       "mesh": {
-                        "uuid": "00000000-0000-0000-0003-000000000002",
-                        "name": "Sphere",
+                        "uuid": "68639ab4-7bd6-503d-b9a2-83c103db01aa",
+                        "name": "SpiderBearing",
                         "type": "uuid",
                         "kind": "tc_mesh"
                       },
@@ -4936,7 +5136,7 @@
                         0.0
                       ],
                       "mesh_offset_euler": [
-                        0.0,
+                        -0.0,
                         0.0,
                         0.0
                       ],
@@ -5094,8 +5294,8 @@
                           "late_update_priority": 0.0,
                           "mesh_generated": false,
                           "mesh": {
-                            "uuid": "00000000-0000-0000-0003-000000000001",
-                            "name": "Cube",
+                            "uuid": "8fe5025f-aa6d-5136-a455-e5128a7e5b80",
+                            "name": "SpiderCoupling",
                             "type": "uuid",
                             "kind": "tc_mesh"
                           },
@@ -5226,8 +5426,8 @@
                               "late_update_priority": 0.0,
                               "mesh_generated": false,
                               "mesh": {
-                                "uuid": "00000000-0000-0000-0003-000000000002",
-                                "name": "Sphere",
+                                "uuid": "68639ab4-7bd6-503d-b9a2-83c103db01aa",
+                                "name": "SpiderBearing",
                                 "type": "uuid",
                                 "kind": "tc_mesh"
                               },
@@ -5238,7 +5438,7 @@
                                 0.0
                               ],
                               "mesh_offset_euler": [
-                                0.0,
+                                -90.0,
                                 0.0,
                                 0.0
                               ],
@@ -5396,8 +5596,8 @@
                                   "late_update_priority": 0.0,
                                   "mesh_generated": false,
                                   "mesh": {
-                                    "uuid": "00000000-0000-0000-0003-000000000001",
-                                    "name": "Cube",
+                                    "uuid": "a003d390-f388-55fa-9174-be5b1bcd9371",
+                                    "name": "SpiderThigh",
                                     "type": "uuid",
                                     "kind": "tc_mesh"
                                   },
@@ -5528,8 +5728,8 @@
                                       "late_update_priority": 0.0,
                                       "mesh_generated": false,
                                       "mesh": {
-                                        "uuid": "00000000-0000-0000-0003-000000000002",
-                                        "name": "Sphere",
+                                        "uuid": "68639ab4-7bd6-503d-b9a2-83c103db01aa",
+                                        "name": "SpiderBearing",
                                         "type": "uuid",
                                         "kind": "tc_mesh"
                                       },
@@ -5540,7 +5740,7 @@
                                         0.0
                                       ],
                                       "mesh_offset_euler": [
-                                        0.0,
+                                        -90.0,
                                         0.0,
                                         0.0
                                       ],
@@ -5698,8 +5898,8 @@
                                           "late_update_priority": 0.0,
                                           "mesh_generated": false,
                                           "mesh": {
-                                            "uuid": "00000000-0000-0000-0003-000000000001",
-                                            "name": "Cube",
+                                            "uuid": "a909fa4d-0b19-5c80-be5f-f362c77992e8",
+                                            "name": "SpiderShank",
                                             "type": "uuid",
                                             "kind": "tc_mesh"
                                           },
@@ -5830,8 +6030,8 @@
                                               "late_update_priority": 0.0,
                                               "mesh_generated": false,
                                               "mesh": {
-                                                "uuid": "00000000-0000-0000-0003-000000000002",
-                                                "name": "Sphere",
+                                                "uuid": "e94608d6-a545-5072-8f9d-6e7f2724226e",
+                                                "name": "SpiderSole",
                                                 "type": "uuid",
                                                 "kind": "tc_mesh"
                                               },
@@ -5862,8 +6062,8 @@
                                               "fixed_update_priority": 0.0,
                                               "late_update_priority": 0.0,
                                               "material": {
-                                                "uuid": "spider-leg-material",
-                                                "name": "Leg",
+                                                "uuid": "spider-joint-material",
+                                                "name": "Joint",
                                                 "type": "uuid",
                                                 "kind": "tc_material"
                                               },
@@ -6041,8 +6241,8 @@
                       "late_update_priority": 0.0,
                       "mesh_generated": false,
                       "mesh": {
-                        "uuid": "00000000-0000-0000-0003-000000000002",
-                        "name": "Sphere",
+                        "uuid": "68639ab4-7bd6-503d-b9a2-83c103db01aa",
+                        "name": "SpiderBearing",
                         "type": "uuid",
                         "kind": "tc_mesh"
                       },
@@ -6053,7 +6253,7 @@
                         0.0
                       ],
                       "mesh_offset_euler": [
-                        0.0,
+                        -0.0,
                         0.0,
                         0.0
                       ],
@@ -6211,8 +6411,8 @@
                           "late_update_priority": 0.0,
                           "mesh_generated": false,
                           "mesh": {
-                            "uuid": "00000000-0000-0000-0003-000000000001",
-                            "name": "Cube",
+                            "uuid": "8fe5025f-aa6d-5136-a455-e5128a7e5b80",
+                            "name": "SpiderCoupling",
                             "type": "uuid",
                             "kind": "tc_mesh"
                           },
@@ -6343,8 +6543,8 @@
                               "late_update_priority": 0.0,
                               "mesh_generated": false,
                               "mesh": {
-                                "uuid": "00000000-0000-0000-0003-000000000002",
-                                "name": "Sphere",
+                                "uuid": "68639ab4-7bd6-503d-b9a2-83c103db01aa",
+                                "name": "SpiderBearing",
                                 "type": "uuid",
                                 "kind": "tc_mesh"
                               },
@@ -6355,7 +6555,7 @@
                                 0.0
                               ],
                               "mesh_offset_euler": [
-                                0.0,
+                                -90.0,
                                 0.0,
                                 0.0
                               ],
@@ -6513,8 +6713,8 @@
                                   "late_update_priority": 0.0,
                                   "mesh_generated": false,
                                   "mesh": {
-                                    "uuid": "00000000-0000-0000-0003-000000000001",
-                                    "name": "Cube",
+                                    "uuid": "a003d390-f388-55fa-9174-be5b1bcd9371",
+                                    "name": "SpiderThigh",
                                     "type": "uuid",
                                     "kind": "tc_mesh"
                                   },
@@ -6645,8 +6845,8 @@
                                       "late_update_priority": 0.0,
                                       "mesh_generated": false,
                                       "mesh": {
-                                        "uuid": "00000000-0000-0000-0003-000000000002",
-                                        "name": "Sphere",
+                                        "uuid": "68639ab4-7bd6-503d-b9a2-83c103db01aa",
+                                        "name": "SpiderBearing",
                                         "type": "uuid",
                                         "kind": "tc_mesh"
                                       },
@@ -6657,7 +6857,7 @@
                                         0.0
                                       ],
                                       "mesh_offset_euler": [
-                                        0.0,
+                                        -90.0,
                                         0.0,
                                         0.0
                                       ],
@@ -6815,8 +7015,8 @@
                                           "late_update_priority": 0.0,
                                           "mesh_generated": false,
                                           "mesh": {
-                                            "uuid": "00000000-0000-0000-0003-000000000001",
-                                            "name": "Cube",
+                                            "uuid": "a909fa4d-0b19-5c80-be5f-f362c77992e8",
+                                            "name": "SpiderShank",
                                             "type": "uuid",
                                             "kind": "tc_mesh"
                                           },
@@ -6947,8 +7147,8 @@
                                               "late_update_priority": 0.0,
                                               "mesh_generated": false,
                                               "mesh": {
-                                                "uuid": "00000000-0000-0000-0003-000000000002",
-                                                "name": "Sphere",
+                                                "uuid": "e94608d6-a545-5072-8f9d-6e7f2724226e",
+                                                "name": "SpiderSole",
                                                 "type": "uuid",
                                                 "kind": "tc_mesh"
                                               },
@@ -6979,8 +7179,8 @@
                                               "fixed_update_priority": 0.0,
                                               "late_update_priority": 0.0,
                                               "material": {
-                                                "uuid": "spider-leg-material",
-                                                "name": "Leg",
+                                                "uuid": "spider-joint-material",
+                                                "name": "Joint",
                                                 "type": "uuid",
                                                 "kind": "tc_material"
                                               },
@@ -7158,8 +7358,8 @@
                       "late_update_priority": 0.0,
                       "mesh_generated": false,
                       "mesh": {
-                        "uuid": "00000000-0000-0000-0003-000000000002",
-                        "name": "Sphere",
+                        "uuid": "68639ab4-7bd6-503d-b9a2-83c103db01aa",
+                        "name": "SpiderBearing",
                         "type": "uuid",
                         "kind": "tc_mesh"
                       },
@@ -7170,8 +7370,8 @@
                         0.0
                       ],
                       "mesh_offset_euler": [
-                        0.0,
-                        0.0,
+                        -0.0,
+                        90.0,
                         0.0
                       ],
                       "mesh_offset_scale": [
@@ -7328,8 +7528,8 @@
                           "late_update_priority": 0.0,
                           "mesh_generated": false,
                           "mesh": {
-                            "uuid": "00000000-0000-0000-0003-000000000001",
-                            "name": "Cube",
+                            "uuid": "cba152de-45e3-5940-b63b-819f46b21051",
+                            "name": "SpiderManipulator",
                             "type": "uuid",
                             "kind": "tc_mesh"
                           },
@@ -7460,8 +7660,8 @@
                               "late_update_priority": 0.0,
                               "mesh_generated": false,
                               "mesh": {
-                                "uuid": "00000000-0000-0000-0003-000000000002",
-                                "name": "Sphere",
+                                "uuid": "68639ab4-7bd6-503d-b9a2-83c103db01aa",
+                                "name": "SpiderBearing",
                                 "type": "uuid",
                                 "kind": "tc_mesh"
                               },
@@ -7472,8 +7672,8 @@
                                 0.0
                               ],
                               "mesh_offset_euler": [
-                                0.0,
-                                0.0,
+                                -0.0,
+                                90.0,
                                 0.0
                               ],
                               "mesh_offset_scale": [
@@ -7630,8 +7830,8 @@
                                   "late_update_priority": 0.0,
                                   "mesh_generated": false,
                                   "mesh": {
-                                    "uuid": "00000000-0000-0000-0003-000000000001",
-                                    "name": "Cube",
+                                    "uuid": "cba152de-45e3-5940-b63b-819f46b21051",
+                                    "name": "SpiderManipulator",
                                     "type": "uuid",
                                     "kind": "tc_mesh"
                                   },
@@ -7762,8 +7962,8 @@
                                       "late_update_priority": 0.0,
                                       "mesh_generated": false,
                                       "mesh": {
-                                        "uuid": "00000000-0000-0000-0003-000000000002",
-                                        "name": "Sphere",
+                                        "uuid": "be269212-63c5-5dbc-b0e0-7eeb40e108b8",
+                                        "name": "SpiderPincer",
                                         "type": "uuid",
                                         "kind": "tc_mesh"
                                       },
@@ -7853,8 +8053,8 @@
                       "late_update_priority": 0.0,
                       "mesh_generated": false,
                       "mesh": {
-                        "uuid": "00000000-0000-0000-0003-000000000002",
-                        "name": "Sphere",
+                        "uuid": "68639ab4-7bd6-503d-b9a2-83c103db01aa",
+                        "name": "SpiderBearing",
                         "type": "uuid",
                         "kind": "tc_mesh"
                       },
@@ -7865,8 +8065,8 @@
                         0.0
                       ],
                       "mesh_offset_euler": [
-                        0.0,
-                        0.0,
+                        -0.0,
+                        90.0,
                         0.0
                       ],
                       "mesh_offset_scale": [
@@ -8023,8 +8223,8 @@
                           "late_update_priority": 0.0,
                           "mesh_generated": false,
                           "mesh": {
-                            "uuid": "00000000-0000-0000-0003-000000000001",
-                            "name": "Cube",
+                            "uuid": "cba152de-45e3-5940-b63b-819f46b21051",
+                            "name": "SpiderManipulator",
                             "type": "uuid",
                             "kind": "tc_mesh"
                           },
@@ -8155,8 +8355,8 @@
                               "late_update_priority": 0.0,
                               "mesh_generated": false,
                               "mesh": {
-                                "uuid": "00000000-0000-0000-0003-000000000002",
-                                "name": "Sphere",
+                                "uuid": "68639ab4-7bd6-503d-b9a2-83c103db01aa",
+                                "name": "SpiderBearing",
                                 "type": "uuid",
                                 "kind": "tc_mesh"
                               },
@@ -8167,8 +8367,8 @@
                                 0.0
                               ],
                               "mesh_offset_euler": [
-                                0.0,
-                                0.0,
+                                -0.0,
+                                90.0,
                                 0.0
                               ],
                               "mesh_offset_scale": [
@@ -8325,8 +8525,8 @@
                                   "late_update_priority": 0.0,
                                   "mesh_generated": false,
                                   "mesh": {
-                                    "uuid": "00000000-0000-0000-0003-000000000001",
-                                    "name": "Cube",
+                                    "uuid": "cba152de-45e3-5940-b63b-819f46b21051",
+                                    "name": "SpiderManipulator",
                                     "type": "uuid",
                                     "kind": "tc_mesh"
                                   },
@@ -8457,8 +8657,8 @@
                                       "late_update_priority": 0.0,
                                       "mesh_generated": false,
                                       "mesh": {
-                                        "uuid": "00000000-0000-0000-0003-000000000002",
-                                        "name": "Sphere",
+                                        "uuid": "be269212-63c5-5dbc-b0e0-7eeb40e108b8",
+                                        "name": "SpiderPincer",
                                         "type": "uuid",
                                         "kind": "tc_mesh"
                                       },

@@ -1,0 +1,15 @@
+{
+  "uuid": "spider-amber-material",
+  "shader": "CookTorrancePBR",
+  "uniforms": {
+    "u_color": [
+      0.99,
+      0.48,
+      0.078,
+      1.0
+    ],
+    "u_metallic": 0.38,
+    "u_roughness": 0.29,
+    "u_diffuse_mul": 1.0
+  }
+}

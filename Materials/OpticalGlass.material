@@ -1,0 +1,22 @@
+{
+  "uuid": "spider-opticalglass-material",
+  "shader": "CookTorrancePBR",
+  "uniforms": {
+    "u_color": [
+      0.065,
+      0.89,
+      0.93,
+      1.0
+    ],
+    "u_metallic": 0.5,
+    "u_roughness": 0.14,
+    "u_diffuse_mul": 1.0,
+    "u_emission_color": [
+      0.025,
+      0.78,
+      0.85,
+      1.0
+    ],
+    "u_emission_intensity": 0.65
+  }
+}
