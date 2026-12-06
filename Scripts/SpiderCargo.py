@@ -35,6 +35,7 @@ NORMAL_STEP_DURATION = .72
 FAST_STEP_DURATION = .48
 CAMERA_DRAG_ANGLE = math.radians(.3)  # radians per pixel
 LIFT = .15
+LEDGE_DURATION_SCALE = 1.4
 GAIT_STALLED = ("IK stalled", "Touchdown stalled")
 RIDGES = ((-5.0, -7.5, 0., .14), (-7.5, -10., .14, .02),
           (-10., -12.5, .02, .14), (-12.5, -15., .14, 0.))
@@ -336,6 +337,9 @@ class SpiderCargoComponent(InputComponent):
         rotation = rotation_xyz([0., 0., self._yaw])[:2, :2]
         velocity = rotation @ [0., -self._step_speed]
         landing = self._base_goal + velocity * (1.5 * self._step_duration) + self._home_feet @ rotation.T
+        # Preview the surface in front of each foot so the trunk can pitch
+        # before the first elevated foothold carries weight.
+        self._preview_ground = np.array([self.ground_height(*xy) for xy in landing])
         steps = {}
         for index in np.flatnonzero(TRIPODS == self._step_group):
             try:
@@ -370,6 +374,10 @@ class SpiderCargoComponent(InputComponent):
                 self.status = "IK stalled"
                 log.error("Cargo gait stopped: %s", error)
                 return
+            if self._ledge_steps:
+                # Allow time for vertical travel without increasing horizontal stride.
+                self._step_duration *= LEDGE_DURATION_SCALE
+                self._step_speed /= LEDGE_DURATION_SCALE
         self.status = "Walking"
         turn = np.clip(wrap(self.heading - self._yaw), -GAIT_TURN_RATE*dt, GAIT_TURN_RATE*dt)
         self._yaw = wrap(self._yaw + turn)
@@ -398,7 +406,7 @@ class SpiderCargoComponent(InputComponent):
         targets[mask, 2] = ground[mask] + self._tip_radius + clearance - preload_depth
         for index, step in self._ledge_steps.items():
             targets[index] = step.target(self._swing_start[index], progress, blend, preload_depth)
-            ground[index] = step.start_ground + blend * (step.landing_ground - step.start_ground)
+            ground[index] = step.trunk_level(progress, blend, LIFT)
         if self._terrain_world is None:
             level = min(ground)
         else:
@@ -407,8 +415,12 @@ class SpiderCargoComponent(InputComponent):
             # legs stretched even before the next transfer.
             offsets = (targets[:, :2] - self._base_goal) @ rotation[:2, :2]
             plane = np.column_stack((offsets, np.ones(len(offsets))))
-            grade_x, grade_y, level = np.linalg.lstsq(plane, ground, rcond=None)[0]
-            roll, pitch = np.clip(np.arctan([grade_y, -grade_x]), -.15, .15)
+            rise_ahead = self._preview_ground - ground
+            support = ground
+            if np.max(np.abs(rise_ahead)) > .17:
+                support = ground + .6 * np.maximum(rise_ahead, 0.)
+            grade_x, grade_y, level = np.linalg.lstsq(plane, support, rcond=None)[0]
+            roll, pitch = np.clip(np.arctan([grade_y, -grade_x]), -.24, .24)
             rotation = rotation_xyz([roll, pitch, self._yaw])
         desired = np.array([*self._base_goal, self._height + level])
         local = (targets - desired) @ rotation

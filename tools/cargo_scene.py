@@ -28,8 +28,8 @@ COURSE_WAYPOINTS = ((2.65, -4.5), (2.65, -6.5), (-2.65, -11.5), (-2.65, -13.5),
 YARD_DOCK_Y = -27.
 YARD_WAYPOINTS = ((.9, -4.5), (0., -9.), (0., -21.5), (-.6, -24.3))
 BRIDGE_HEIGHT = .42
-SERVICE_STEP_CENTER = (-5.7, -7.9, .08)
-SERVICE_STEP_SIZE = (3.8, 3.2, .16)
+SERVICE_STEP_SIZE = (3.8, 3.2, .30)
+SERVICE_STEP_CENTER = (-5.7, -7.9, SERVICE_STEP_SIZE[2] / 2)
 YARD_CHECKS = ("yard", "yard-crates", "yard-step")
 STAGING_CRATES = (
     ("Staging crate 1", (4.5, -3.1, .31)),
@@ -606,7 +606,8 @@ def check_service_step(runtime, body, world, controller, pace):
 
     stood_on_step = set()
     reached_apron = set()
-    for _ in range(500):
+    # Allow for deliberate vertical transfers at the taller step.
+    for _ in range(800):  # 40 simulated seconds
         for _ in range(50):
             runtime.step(.001)
         if not world.telemetry.initialized or controller.status in ("IK stalled", "Touchdown stalled", "Down"):
@@ -624,7 +625,7 @@ def check_service_step(runtime, body, world, controller, pace):
         upright = np.asarray(body.model_matrix()).reshape(4, 4)[2, 2] > .94
         if (reached_apron == feet.keys() and position(body)[1] < exit_y - 1.65
                 and controller.status == "Walking" and upright):
-            print(f"yard-step: all six feet climbed and descended; continued to y={position(body)[1]:.2f} m")
+            print(f"yard-step: all six feet climbed {height:.2f} m and descended; continued to y={position(body)[1]:.2f} m")
             return
     raise RuntimeError(f"yard-step: did not clear the step at y={position(body)[1]:.2f} m; "
                        f"missing descents: {sorted(feet.keys() - reached_apron)}")

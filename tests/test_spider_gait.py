@@ -41,6 +41,26 @@ class SpiderGaitTest(unittest.TestCase):
                 touchdown = step.target(start, 1., 1., 0.)
                 self.assertAlmostEqual(touchdown[2], ground(*touchdown[:2]) + TIP_RADIUS)
 
+    def test_high_ledge_uses_reachable_side_foothold_and_clears_its_path(self):
+        def ground(x, y):
+            if .08 < x < .16 and abs(y) > .025:
+                return .40
+            return .30 if x >= EDGE else 0.
+
+        step = spider_gait.plan_ledge_step(
+            np.array([0., 0., TIP_RADIUS]), np.array([.45, 0.]), TIP_RADIUS, .15,
+            ground, lambda foot: foot[1] > .1,
+        )
+        self.assertGreater(step.landing[1], .1)
+        self.assertGreater(step.apex - TIP_RADIUS, .40)
+        self.assertAlmostEqual(step.landing[2], .30 + TIP_RADIUS)
+        self.assertAlmostEqual(step.trunk_level(spider_gait.LIFT_END, 0., .15), .30)
+
+    def test_trunk_stays_above_a_high_ledge_until_lowering(self):
+        step = spider_gait.LedgeStep(np.array([.4, 0., TIP_RADIUS]), .30, 0., .39)
+        self.assertAlmostEqual(step.trunk_level(spider_gait.TRANSFER_END, 1., .15), .30)
+        self.assertAlmostEqual(step.trunk_level(1., 1., .15), 0.)
+
     def test_shortens_step_when_only_near_side_is_reachable(self):
         def ground(x, _y):
             return STEP_HEIGHT if x >= EDGE else 0.
