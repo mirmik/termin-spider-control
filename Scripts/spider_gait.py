@@ -53,6 +53,7 @@ def plan_ledge_step(
     lift: float,
     ground_height: Callable[[float, float], float],
     can_land: Callable[[np.ndarray], bool],
+    *, climbing: bool = False,
 ) -> LedgeStep | None:
     """Return a fixed trajectory for a ledge, or keep the normal gait on a continuous surface."""
     travel = ideal - start[:2]
@@ -66,7 +67,7 @@ def plan_ledge_step(
     heights = np.array([ground_height(*(start[:2] + direction * offset)) for offset in samples])
     jumps = np.abs(np.diff(heights))
     ledges = np.flatnonzero(jumps > LEDGE_HEIGHT)
-    clearance = margin + .5 * jumps
+    clearance = margin + (.25 if climbing else .5) * jumps
     ledges = ledges[samples[ledges] <= distance + clearance[ledges]]
     if not ledges.size:
         return None
@@ -76,12 +77,19 @@ def plan_ledge_step(
     far = samples[ledges[-1] + 1] + clearance[ledges[-1]]
     near = samples[ledges[0]] - clearance[ledges[0]]
     lateral = np.array([-direction[1], direction[0]])
-    for offset in dict.fromkeys((max(distance, far), far, near)):
+    offsets = [max(distance, far), far]
+    if climbing:
+        offsets.extend((far + .12, far + .24))
+    offsets.append(near)
+    spreads = (0., .12, -.12, .24, -.24)
+    if climbing:
+        spreads += (.38, -.38, .52, -.52)
+    for offset in dict.fromkeys(offsets):
         if offset < margin:
             continue
         center = start[:2] + direction * offset
         center_level = ground_height(*center)
-        for spread in (0., .12, -.12, .24, -.24):
+        for spread in spreads:
             xy = center + spread * lateral
             level = ground_height(*xy) if spread else center_level
             if abs(level - center_level) > LEDGE_HEIGHT:
@@ -100,4 +108,11 @@ def plan_ledge_step(
             apex = max(start[2], top + tip_radius) + min(lift, LIP_CLEARANCE)
             return LedgeStep(landing, heights[0], level, apex)
 
+    if climbing:
+        # A previous long step can put the foot ahead of its next nominal
+        # footprint. Keep its usable perch until the trunk catches up.
+        level = ground_height(*start[:2])
+        landing = np.array([*start[:2], level + tip_radius])
+        if abs(start[2] - landing[2]) < .045 and can_land(landing):
+            return LedgeStep(landing, level, level, landing[2] + LIP_CLEARANCE)
     raise NoReachableLanding(f"no safe reachable landing past {start[:2].round(3)} toward {ideal.round(3)}")

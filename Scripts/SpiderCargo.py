@@ -34,6 +34,9 @@ FAST_PACE = .85
 NORMAL_STEP_DURATION = .72
 FAST_STEP_DURATION = .48
 CAMERA_DRAG_ANGLE = math.radians(.3)  # radians per pixel
+CLIMB_PACE = .17
+CLIMB_STEP_DURATION = .50
+CLIMB_ORDER = (0, 1, 4, 5, 2, 3)
 LIFT = .15
 LEDGE_DURATION_SCALE = 1.4
 GAIT_STALLED = ("IK stalled", "Touchdown stalled")
@@ -87,6 +90,11 @@ class SpiderCargoComponent(InputComponent):
         self._camera_offset = None
         self._step_group = 0
         self._swing_time = None
+        self._climb_held = False
+        self._climb_step = False
+        self._climb_index = 0
+        self._downhill = False
+        self._foot_supports = [None] * len(LEG_LABELS)
         self._anchored = False
         self._dock_hold = 0.
         self._recovery_requested = False
@@ -109,14 +117,15 @@ class SpiderCargoComponent(InputComponent):
             self._dock = None
         terrain = lookup("Walkable Terrain")
         self._terrain_world = None
+        self._terrain_colliders = set()
+        self._climb_colliders = None
         if terrain is not None:
             from termin.colliders.collider_component import ColliderComponent
             from termin.collision import CollisionWorld
 
             self._terrain_world = CollisionWorld.from_scene(scene)
             surfaces = (entity.get_component(ColliderComponent) for entity in terrain.children())
-            self._terrain_colliders = {surface.attached_collider for surface in surfaces
-                                       if surface is not None}
+            self._terrain_colliders = {surface.attached_collider for surface in surfaces if surface is not None}
         physics = lookup("FEM Physics World")
         self._world = physics.get_component(FEMPhysicsWorldComponent) if physics.valid() else None
         if not self._body.valid() or builder is None:
@@ -158,6 +167,39 @@ class SpiderCargoComponent(InputComponent):
                 return hit.point.z
         return 0.
 
+    def _find_climb_surfaces(self):
+        from termin.colliders.collider_component import ColliderComponent
+        from termin.collision import CollisionWorld
+
+        scene = self.entity.scene
+        self._collision_world = self._terrain_world or CollisionWorld.from_scene(scene)
+        self._climb_colliders = {}
+        # A box attached to a robot or a rotating mechanism is not scenery.
+        for entity in scene.get_all_entities():
+            surface = entity.get_component(ColliderComponent)
+            if surface is None or surface.collider_type != "Box":
+                continue
+            if (surface.attached_collider not in self._terrain_colliders
+                    and not any(parent.has_component_type("SpiderBuilderComponent")
+                                or parent.has_tc_component("RotatorComponent") for parent in entity.ancestors())):
+                self._climb_colliders[surface.attached_collider] = entity
+
+    def _surface(self, index, x, y):
+        retained = self._foot_supports[index]
+        if not self._climb_step and retained is None:
+            return self.ground_height(x, y), None
+        floor = course_height(x, y) if self._terrain_world is None else 0.
+        ray = Ray3(Vec3(x, y, 5.), Vec3(0., 0., -1.))
+        for hit in self._collision_world.raycast(ray):
+            if hit.normal.z <= .5:
+                continue
+            if hit.collider in self._terrain_colliders:
+                return hit.point.z, None
+            if hit.collider == retained or (self._climb_step and hit.collider in self._climb_colliders):
+                if self._terrain_world is not None or hit.point.z >= floor:
+                    return hit.point.z, hit.collider
+        return floor, None
+
     def _read_angles(self) -> np.ndarray:
         return np.radians([[joint.require_field("coordinate")[0] for joint in leg]
                            for leg in self._rotators])
@@ -197,6 +239,13 @@ class SpiderCargoComponent(InputComponent):
     def on_key(self, event) -> None:
         if self.computer_controlled or self.race_finished:
             return
+        if event.key == Key.C.value:
+            if event.action == Action.PRESS.value:
+                self._climb_held = True
+            elif event.action == Action.RELEASE.value:
+                self._climb_held = False
+            event.handled = True
+            return
         pace_key = event.key in (Key.W.value, Key.S.value)
         turn_key = event.key in (Key.A.value, Key.D.value)
         if self.status == "Physics unavailable" or (
@@ -220,6 +269,7 @@ class SpiderCargoComponent(InputComponent):
             self._last_turn_time = self.elapsed
             self.heading = self._limit_heading(self.heading + (angle if event.key == Key.A.value else -angle))
         elif event.key == Key.SPACE.value:
+            self._climb_held = False
             self.speed = 0.
             self.heading = self._limit_heading(getattr(self, "_yaw", self._forward_heading))
         else:
@@ -244,7 +294,12 @@ class SpiderCargoComponent(InputComponent):
         body = np.asarray(self._body.model_matrix()).reshape(4, 4)
         self._forward_heading = math.atan2(-body[0, 1], body[1, 1])
         xy, z = body[:2, 3], body[2, 3]
-        height = z - self.ground_height(*xy)
+        ground = self.ground_height(*xy)
+        if self._anchored and (self._climb_step or any(self._foot_supports)):
+            # An edge under the belly can be well above the legs that still
+            # bear the load. Compare the body with its stance on that edge.
+            ground = np.median(self._anchors[:, 2]) - self._tip_radius
+        height = z - ground
         fallen = body[2, 2] < .53 or (self._anchored and height < .8)
         if self.status not in ("Down", "Getting up") and fallen:
             self.status = "Down"
@@ -308,6 +363,10 @@ class SpiderCargoComponent(InputComponent):
             offset = np.linalg.norm(self._home_feet - nominal_feet, axis=1)
             self._step_group = TRIPODS[np.argmax(offset)]
             self._home_feet = nominal_feet
+        self._foot_supports = [None] * len(LEG_LABELS)
+        self._support_local = np.zeros_like(self._anchors)
+        self._climb_index = 0
+        self._downhill = False
         self._height = 1.33
         self._angles = self._read_angles()
         self._swing_time = None
@@ -318,6 +377,10 @@ class SpiderCargoComponent(InputComponent):
     def _can_land(self, index: int, landing: np.ndarray, body: np.ndarray, velocity: np.ndarray) -> bool:
         future_body = body[:3, 3].copy()
         future_body[:2] += velocity * self._step_duration
+        if self._climb_step:
+            drop = self._swing_start[index, 2] - landing[2]
+            if drop > .15:
+                future_body[2] -= min(.23, .5 * drop)
         local = (landing - future_body) @ body[:3, :3]
         angles = self._angles[index:index + 1].copy()
         nominal = self._nominal[index:index + 1]
@@ -333,19 +396,30 @@ class SpiderCargoComponent(InputComponent):
         positions, _ = self._kinematics.evaluate(angles, legs)
         return np.linalg.norm(positions[0] - local) < .035
 
+    def _track_planted_supports(self):
+        for i, support in enumerate(self._foot_supports):
+            if support is None:
+                continue
+            pose = np.asarray(self._climb_colliders[support].model_matrix()).reshape(4, 4)
+            anchored = pose[:3, :3] @ self._support_local[i] + pose[:3, 3]
+            if np.linalg.norm(anchored - self._anchors[i]) > .003:
+                self._anchors[i] = anchored
+
     def _plan_ledge_steps(self, body: np.ndarray) -> dict[int, LedgeStep]:
         rotation = rotation_xyz([0., 0., self._yaw])[:2, :2]
         velocity = rotation @ [0., -self._step_speed]
-        landing = self._base_goal + velocity * (1.5 * self._step_duration) + self._home_feet @ rotation.T
+        lead = (1. + self._stance_lead) * self._step_duration
+        landing = self._base_goal + velocity * lead + self._step_home @ rotation.T
         # Preview the surface in front of each foot so the trunk can pitch
         # before the first elevated foothold carries weight.
-        self._preview_ground = np.array([self.ground_height(*xy) for xy in landing])
+        self._preview_ground = np.array([self._surface(i, *xy)[0] for i, xy in enumerate(landing)])
         steps = {}
-        for index in np.flatnonzero(TRIPODS == self._step_group):
+        for index in np.flatnonzero(self._swing_mask):
             try:
                 step = plan_ledge_step(
-                    self._swing_start[index], landing[index], self._tip_radius, LIFT, self.ground_height,
-                    lambda point: self._can_land(index, point, body, velocity),
+                    self._swing_start[index], landing[index], self._tip_radius, LIFT,
+                    lambda x, y: self._surface(index, x, y)[0],
+                    lambda point: self._can_land(index, point, body, velocity), climbing=self._climb_step,
                 )
             except NoReachableLanding as error:
                 raise NoReachableLanding(f"{LEG_LABELS[index]}: {error}") from error
@@ -353,21 +427,50 @@ class SpiderCargoComponent(InputComponent):
                 steps[index] = step
         return steps
 
+    def _configure_transfer(self):
+        self._swing_time = 0.
+        self._swing_start = self._anchors.copy()
+        self._climb_step = self._climb_held
+        self._step_home = self._home_feet
+        self._step_speed = self.speed
+        if self._climb_step:
+            if self._climb_colliders is None:
+                self._find_climb_surfaces()
+            forward = np.array([math.sin(self._yaw), -math.cos(self._yaw)])
+            # Broaden the stance as the leading feet approach a drop. The
+            # trailing pair keeps this posture until it clears the edge.
+            for i in (0, 1):
+                probe = self._anchors[i, :2] + .55 * forward
+                if self._anchors[i, 2] - self._tip_radius - self._surface(i, *probe)[0] > .18:
+                    self._downhill = True
+            if self._downhill:
+                self._step_home = self._home_feet.copy()
+                self._step_home[:, 0] += .12 * np.sign(self._home_feet[:, 0])
+            self._step_speed = min(self.speed or CLIMB_PACE, CLIMB_PACE, self.speed_limit)
+            self._step_duration = CLIMB_STEP_DURATION
+            self._swing_mask = np.arange(len(LEG_LABELS)) == CLIMB_ORDER[self._climb_index]
+            self._stance_lead = 2.5
+        else:
+            self._downhill = False
+            self._step_duration = np.interp(self.speed, (NORMAL_PACE, FAST_PACE, MAX_SPEED, SPRINT_PACE),
+                                            (NORMAL_STEP_DURATION, FAST_STEP_DURATION, FAST_STEP_DURATION, .32))
+            self._swing_mask = TRIPODS == self._step_group
+            self._stance_lead = .5
+
     def _advance(self, dt: float, body: np.ndarray) -> None:
         if self.status == "Delivered":
             return
-        moving = abs(wrap(self.heading - self._yaw)) > .01 or self.speed > 0.
+        moving = abs(wrap(self.heading - self._yaw)) > .01 or self.speed > 0. or self._climb_held
+        if any(self._foot_supports):
+            self._track_planted_supports()
         if self._swing_time is None and not moving:
+            self.status = "Parked"
             return
         if self._swing_time is None:
-            self._swing_time = 0.
-            self._swing_start = self._anchors.copy()
-            self._step_speed = self.speed
-            # Keep the cadence fixed during each transfer, even if the command changes.
-            self._step_duration = np.interp(self.speed, (NORMAL_PACE, FAST_PACE, MAX_SPEED, SPRINT_PACE),
-                                            (NORMAL_STEP_DURATION, FAST_STEP_DURATION, FAST_STEP_DURATION, .32))
+            self._configure_transfer()
+            self._sampled_terrain = self._terrain_world is not None or self._climb_step or any(self._foot_supports)
             try:
-                self._ledge_steps = self._plan_ledge_steps(body) if self._terrain_world is not None else {}
+                self._ledge_steps = self._plan_ledge_steps(body) if self._sampled_terrain else {}
             except NoReachableLanding as error:
                 self.speed = 0.
                 self.heading = self._yaw
@@ -376,14 +479,15 @@ class SpiderCargoComponent(InputComponent):
                 return
             if self._ledge_steps:
                 # Allow time for vertical travel without increasing horizontal stride.
-                self._step_duration *= LEDGE_DURATION_SCALE
-                self._step_speed /= LEDGE_DURATION_SCALE
+                scale = 3.8 if self._climb_step else LEDGE_DURATION_SCALE
+                self._step_duration *= scale
+                self._step_speed /= scale
         self.status = "Walking"
         turn = np.clip(wrap(self.heading - self._yaw), -GAIT_TURN_RATE*dt, GAIT_TURN_RATE*dt)
         self._yaw = wrap(self._yaw + turn)
         rotation = rotation_xyz([0., 0., self._yaw])
         # Finish a transfer on the yard at its planned pace when braking.
-        step_speed = self.speed if self._terrain_world is None else self._step_speed
+        step_speed = self._step_speed if self._sampled_terrain else self.speed
         velocity = rotation[:2, :2] @ [0., -step_speed]
         if not self._ledge_steps or self._swing_time < self._step_duration:
             self._base_goal += velocity * dt
@@ -393,21 +497,22 @@ class SpiderCargoComponent(InputComponent):
             self._base_goal = body[:2, 3] + offset * (.14/np.linalg.norm(offset))
 
         self._swing_time += dt
-        mask = TRIPODS == self._step_group
+        mask = self._swing_mask
         progress = min(1., self._swing_time / self._step_duration)
         transfer = np.clip((progress - LIFT_END) / (TRANSFER_END - LIFT_END), 0., 1.)
         blend = transfer**2 * (3 - 2*transfer)
         clearance = LIFT * min(1., progress/.22, (1-progress)/.23)
         preload_depth = .03 * np.clip((progress - .78)/.22, 0., 1.)
-        ideal = self._base_goal + velocity * (.5*self._step_duration) + self._home_feet @ rotation[:2, :2].T
+        stride_lead = self._stance_lead * self._step_duration
+        ideal = self._base_goal + velocity * stride_lead + self._step_home @ rotation[:2, :2].T
         targets = self._anchors.copy()
         targets[mask, :2] = (1-blend)*self._swing_start[mask, :2] + blend*ideal[mask]
-        ground = np.array([self.ground_height(x, y) for x, y in targets[:, :2]])
+        ground = np.array([self._surface(i, *xy)[0] for i, xy in enumerate(targets[:, :2])])
         targets[mask, 2] = ground[mask] + self._tip_radius + clearance - preload_depth
         for index, step in self._ledge_steps.items():
             targets[index] = step.target(self._swing_start[index], progress, blend, preload_depth)
             ground[index] = step.trunk_level(progress, blend, LIFT)
-        if self._terrain_world is None:
+        if not self._sampled_terrain:
             level = min(ground)
         else:
             # Fit the nearby surface in heading coordinates. On a slope, a
@@ -419,10 +524,33 @@ class SpiderCargoComponent(InputComponent):
             support = ground
             if np.max(np.abs(rise_ahead)) > .17:
                 support = ground + .6 * np.maximum(rise_ahead, 0.)
+                if self._climb_step and self._downhill:
+                    support += .05 * np.minimum(rise_ahead, 0.)
             grade_x, grade_y, level = np.linalg.lstsq(plane, support, rcond=None)[0]
             roll, pitch = np.clip(np.arctan([grade_y, -grade_x]), -.24, .24)
+            if self._climb_step:
+                descent = np.max(self._anchors[:, 2] - self._tip_radius - self._preview_ground)
+                if descent > .15:
+                    level -= min(.04, .20 * descent)
             rotation = rotation_xyz([roll, pitch, self._yaw])
+        if self._climb_step:
+            # At the knee stop, a raised foot must swing outboard to clear
+            # the lip. Bring it back over the selected foothold on descent.
+            bow = min(1., progress / LIFT_END, (1. - progress) / (1. - TRANSFER_END))
+            excess = np.maximum(0., targets[mask, 2] - level - .12)
+            outboard = np.array([math.cos(self._yaw), math.sin(self._yaw)])
+            targets[mask, :2] += (bow * excess * np.sign(self._home_feet[mask, 0]))[:, None] * outboard
         desired = np.array([*self._base_goal, self._height + level])
+        if self._climb_step and progress >= 1. and self._ledge_steps:
+            index, step = next(iter(self._ledge_steps.items()))
+            if step.start_ground - step.landing_ground > .15:
+                # The sole can still hang above the floor at full extension.
+                # Transfer weight toward it gradually while the other feet hold.
+                load = min(1., (self._swing_time - self._step_duration) / .55)
+                toward = targets[index, :2] - self._base_goal
+                toward /= max(np.linalg.norm(toward), .01)
+                desired[:2] += .10 * load * toward
+                desired[2] -= .10 * load
         local = (targets - desired) @ rotation
         # A swinging foot tracks the world target from the measured trunk pose.
         local[mask] = (targets[mask] - body[:3, 3]) @ body[:3, :3]
@@ -439,15 +567,30 @@ class SpiderCargoComponent(InputComponent):
             log.error("Cargo gait stopped: IK residual %.3f m", residual)
         elif progress >= 1.:
             feet = np.stack([position(foot) for foot in self._feet])
-            support_heights = np.array([self.ground_height(*foot[:2]) for foot in feet])
+            surfaces = [self._surface(i, *foot[:2]) for i, foot in enumerate(feet)]
+            support_heights = np.array([z for z, _ in surfaces])
             contact = feet[:, 2] - self._tip_radius - support_heights
-            landed = contact <= .035
+            landed = np.abs(contact) <= .035 if self._climb_step else contact <= .035
             for index, step in self._ledge_steps.items():
                 landed[index] = (abs(contact[index]) <= .035
                                  and abs(support_heights[index] - step.landing_ground) <= .035)
             if np.all(landed[mask]):
+                for i in np.flatnonzero(mask):
+                    support = surfaces[i][1]
+                    self._foot_supports[i] = support
+                    if support is not None:
+                        pose = np.asarray(self._climb_colliders[support].model_matrix()).reshape(4, 4)
+                        self._support_local[i] = np.linalg.solve(pose[:3, :3], feet[i] - pose[:3, 3])
                 self._anchors[mask] = feet[mask]
-                self._step_group = 1-self._step_group
+                if self._climb_step:
+                    if (self._downhill and CLIMB_ORDER[self._climb_index] in (4, 5)
+                            and any(s.start_ground - s.landing_ground > .18 for s in self._ledge_steps.values())
+                            and np.ptp(self._anchors[:, 2]) < .10):
+                        self._downhill = False
+                    self._step_group = 1 - TRIPODS[CLIMB_ORDER[self._climb_index]]
+                    self._climb_index = (self._climb_index + 1) % len(CLIMB_ORDER)
+                else:
+                    self._step_group = 1 - self._step_group
                 self._swing_time = None
                 if not moving:
                     self.status = "Parked"

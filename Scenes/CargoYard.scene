@@ -13837,6 +13837,132 @@
         ]
       },
       {
+        "uuid": "1093167b-52a6-5af5-9abd-897d1c46a821",
+        "name": "Training crate",
+        "priority": 0.0,
+        "visible": true,
+        "enabled": true,
+        "pickable": true,
+        "selectable": true,
+        "layer": 0.0,
+        "flags": 0.0,
+        "pose": {
+          "position": [
+            -4.8,
+            1.8,
+            0.25
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "source_id": "1093167b-52a6-5af5-9abd-897d1c46a821-MeshComponent",
+            "type": "MeshComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "mesh_generated": false,
+              "mesh": {
+                "uuid": "00000000-0000-0000-0003-000000000001",
+                "name": "Cube",
+                "type": "uuid",
+                "kind": "tc_mesh"
+              },
+              "mesh_offset_enabled": true,
+              "mesh_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mesh_offset_scale": [
+                4.25,
+                3.6,
+                0.5
+              ]
+            }
+          },
+          {
+            "source_id": "1093167b-52a6-5af5-9abd-897d1c46a821-MeshRenderer",
+            "type": "MeshRenderer",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "material": {
+                "uuid": "spider-yardwood-material",
+                "name": "YardWood",
+                "type": "uuid",
+                "kind": "tc_material"
+              },
+              "cast_shadow": true,
+              "_override_material": false,
+              "materials": []
+            }
+          },
+          {
+            "source_id": "1093167b-52a6-5af5-9abd-897d1c46a821-ColliderComponent",
+            "type": "ColliderComponent",
+            "data": {
+              "enabled": true,
+              "update_priority": 0.0,
+              "fixed_update_priority": 0.0,
+              "late_update_priority": 0.0,
+              "collider_type": "Box",
+              "convex_hull_mesh_source": "Field",
+              "box_size": [
+                4.25,
+                3.6,
+                0.5
+              ],
+              "convex_hull_mesh": {
+                "type": "none"
+              },
+              "collider_offset_enabled": false,
+              "collider_offset_position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "collider_offset_euler": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "source_id": "1093167b-52a6-5af5-9abd-897d1c46a821-FEMRigidBodyComponent",
+            "type": "FEMRigidBodyComponent",
+            "data": {
+              "mass": 3.0,
+              "inertia_diagonal": [
+                3.3025,
+                4.578125,
+                7.755624999999999
+              ]
+            }
+          }
+        ]
+      },
+      {
         "uuid": "d606de16-5312-57ec-82dc-4f8dc9e02835",
         "name": "Staging crate 1",
         "priority": 0.0,
