@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from dataclasses import dataclass
 import math
 import importlib.util
 from pathlib import Path
@@ -15,10 +16,43 @@ spider_ik_math = importlib.util.module_from_spec(SPEC)
 sys.modules[SPEC.name] = spider_ik_math
 SPEC.loader.exec_module(spider_ik_math)
 
-LegGeometry = spider_ik_math.LegGeometry
 hierarchical_leg_step = spider_ik_math.hierarchical_leg_step
-leg_forward = spider_ik_math.leg_forward
 rotation_xyz = spider_ik_math.rotation_xyz
+
+
+@dataclass(frozen=True)
+class LegGeometry:
+    attachment: np.ndarray
+    side: float
+    coxa_length: float
+    femur_length: float
+    tibia_length: float
+
+
+def leg_forward(coordinates: np.ndarray, geometry: LegGeometry) -> np.ndarray:
+    """Return the foot point in body coordinates for yaw/pitch/pitch angles."""
+    yaw, hip, knee = (float(value) for value in coordinates)
+    rz = rotation_xyz(np.array([0.0, 0.0, yaw]))
+    ry_hip = rotation_xyz(np.array([0.0, hip, 0.0]))
+    ry_lower = rotation_xyz(np.array([0.0, hip + knee, 0.0]))
+    coxa = np.array([geometry.side * geometry.coxa_length, 0.0, 0.0])
+    femur = np.array([0.0, 0.0, -geometry.femur_length])
+    tibia = np.array([0.0, 0.0, -geometry.tibia_length])
+    return geometry.attachment + rz @ (coxa + ry_hip @ femur + ry_lower @ tibia)
+
+
+def leg_jacobian(coordinates: np.ndarray, geometry: LegGeometry) -> np.ndarray:
+    """Numerical 3x3 Jacobian in metres per radian."""
+    epsilon = 1.0e-6
+    result = np.zeros((3, 3), dtype=float)
+    for index in range(3):
+        delta = np.zeros(3, dtype=float)
+        delta[index] = epsilon
+        result[:, index] = (
+            leg_forward(coordinates + delta, geometry)
+            - leg_forward(coordinates - delta, geometry)
+        ) / (2.0 * epsilon)
+    return result
 
 
 class SpiderIkMathTest(unittest.TestCase):
@@ -63,13 +97,85 @@ class SpiderIkMathTest(unittest.TestCase):
             coordinates, error = hierarchical_leg_step(
                 coordinates,
                 targets,
-                self.geometries,
+                np.array([leg_forward(q, g) for q, g in zip(coordinates, self.geometries)]),
+                np.array([leg_jacobian(q, g) for q, g in zip(coordinates, self.geometries)]),
                 self.coordinates,
                 damping=0.01,
                 posture_gain=0.05,
                 max_step=math.radians(5.0),
             )
         self.assertLess(error, 1.0e-4)
+
+    @unittest.skipUnless(importlib.util.find_spec("termin"), "requires the Termin SDK player")
+    def test_articulation_matches_numerical_stance_and_landing(self) -> None:
+        from termin.player.headless import HeadlessRuntime
+
+        runtime = HeadlessRuntime(MODULE_PATH.parents[1], "Scenes/SpiderRace.scene")
+        try:
+            runtime.initialize()
+            for _ in range(75):
+                runtime.step(1 / 60)
+            for name in ("Spider Generator", "Computer Spider"):
+                driver = runtime.scene.find_entity_by_name(name).get_python_component("SpiderCargoComponent")
+                self.assertTrue(driver._anchored)
+                self.check_articulation(driver)
+                del driver
+        finally:
+            runtime.shutdown()
+
+    @unittest.skipUnless(importlib.util.find_spec("termin"), "requires the Termin SDK player")
+    def test_pose_controller_survives_startup_and_commands_stance(self) -> None:
+        from termin.player.headless import HeadlessRuntime
+
+        runtime = HeadlessRuntime(MODULE_PATH.parents[1], "Scenes/Main.scene")
+        try:
+            runtime.initialize()
+            driver = runtime.scene.find_entity_by_name("Spider Generator").get_python_component("SpiderPoseIKComponent")
+            # Exercise capture and a nonzero pose target regardless of demo settings.
+            driver.settle_time = .5
+            driver.demo_enabled = False
+            for _ in range(90):
+                runtime.step(1 / 60)
+            self.assertTrue(driver._captured)
+            from termin.geombase import Vec3
+            driver.target_offset = Vec3(.015, 0., 0.)
+            for _ in range(12):
+                runtime.step(1 / 60)
+            self.assertGreater(np.max(np.abs(driver._coordinates - driver._nominal_coordinates)), .001)
+            self.assertTrue(np.isfinite(driver.last_foot_error))
+            del driver
+        finally:
+            runtime.shutdown()
+
+    def check_articulation(self, driver) -> None:
+        kinematics = driver._kinematics
+        model = kinematics.owner.articulation
+        state = model.coordinates, model.velocities
+        for angles in (self.coordinates, self.coordinates + [0.23, -0.13, 0.19]):
+            positions, blocks = kinematics.evaluate(angles)
+            expected = np.array([leg_forward(q, g) for q, g in zip(angles, self.geometries)])
+            numeric = [leg_jacobian(q, g) for q, g in zip(angles, self.geometries)]
+            np.testing.assert_allclose(positions, expected, atol=1e-8, rtol=0)
+            np.testing.assert_allclose(blocks, numeric, atol=1e-8, rtol=0)
+            # Original stacked 18-coordinate calculation, including the posture term.
+            dense = np.zeros((18, 18))
+            for i, block in enumerate(numeric):
+                dense[3*i:3*i+3, 3*i:3*i+3] = block
+            targets = expected + [0.018, -0.012, 0.015]
+            pinv = dense.T @ np.linalg.solve(dense @ dense.T + .03**2 * np.eye(18), np.eye(18))
+            posture = .05 * (self.coordinates - angles).ravel()
+            step = pinv @ (targets - expected).ravel() + (np.eye(18) - pinv @ dense) @ posture
+            updated, error = kinematics.step(angles, targets, self.coordinates, damping=.03,
+                                             posture_gain=.05, max_step=.045)
+            np.testing.assert_allclose(updated, angles + np.clip(step.reshape(6, 3), -.045, .045),
+                                       atol=1e-8, rtol=0)
+            self.assertAlmostEqual(error, .018)
+            # A landing trial replaces only the candidate leg's command.
+            for i in (0, 5):
+                point, jacobian = kinematics.evaluate(angles[i:i+1], (i,))
+                np.testing.assert_allclose(point[0], expected[i], atol=1e-8, rtol=0)
+                np.testing.assert_allclose(jacobian[0], numeric[i], atol=1e-8, rtol=0)
+        self.assertEqual((model.coordinates, model.velocities), state)
 
 
 if __name__ == "__main__":

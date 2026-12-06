@@ -12,9 +12,9 @@ from termin.geombase import Pose3, Quat, Ray3, Vec3
 from termin.input import InputComponent
 from termin.inspect import InspectField
 
-from .SpiderPoseIK import LEG_LABELS
+from .spider_leg_kinematics import LEG_LABELS, SpiderLegKinematics, robot_parts
 from .spider_gait import LIFT_END, TRANSFER_END, LedgeStep, NoReachableLanding, plan_ledge_step
-from .spider_ik_math import LegGeometry, hierarchical_leg_step, leg_forward, rotation_xyz
+from .spider_ik_math import hierarchical_leg_step, rotation_xyz
 from .spider_recovery import SpiderRecovery
 
 log = logging.getLogger(__name__)
@@ -98,12 +98,7 @@ class SpiderCargoComponent(InputComponent):
         lookup = scene.find_entity_by_name
         builder = self.entity.get_python_component("SpiderBuilderComponent")
         # A race can contain several identically named robot subtrees.
-        parts = {}
-        pending = list(self.entity.children())
-        while pending:
-            part = pending.pop()
-            parts[part.name] = part
-            pending.extend(part.children())
+        parts = robot_parts(self.entity)
         self._body = parts["Spider Body"]
         self._camera = None if self.computer_controlled else lookup("Main Camera")
         self._heading_marker = None if self.computer_controlled else lookup("Target heading")
@@ -132,23 +127,14 @@ class SpiderCargoComponent(InputComponent):
         self._tip_radius = float(builder.contact_tip_radius)
         self._servos = []
         self._rotators = []
-        geometries = []
         for label in LEG_LABELS:
             joints = [parts[f"{label} {name}"] for name in JOINT_NAMES]
             rotators = [joint.get_tc_component("RotatorComponent") for joint in joints]
             servos = [joint.get_tc_component("FEMJointServoComponent") for joint in joints]
             self._rotators.append(rotators)
             self._servos.append(servos)
-            geometries.append(LegGeometry(
-                attachment=np.asarray(rotators[0].require_field("origin_position"), dtype=float),
-                side=-1. if label.endswith("Left") else 1.,
-                coxa_length=float(builder.coxa_length),
-                femur_length=float(builder.femur_length),
-                tibia_length=float(builder.tibia_length + builder.foot_radius),
-            ))
         self._limits = np.radians([[joint.require_field("coordinate")[1:] for joint in leg]
                                    for leg in self._rotators])
-        self._geometry = tuple(geometries)
         self._nominal = np.radians([[servo.require_field("target_coordinate") for servo in leg]
                                     for leg in self._servos])
         arms = [parts[f"{side} {joint}"] for side in ("Left", "Right")
@@ -306,6 +292,7 @@ class SpiderCargoComponent(InputComponent):
             marker.transform.set_global_orientation(Pose3.rotateZ(self.heading).ang)
 
     def _capture(self, body: np.ndarray, recovered: bool = False) -> None:
+        self._kinematics = SpiderLegKinematics(self._body, robot_parts(self.entity))
         self._anchors = np.stack([position(foot) for foot in self._feet])
         self._base_goal = body[:2, 3].copy()
         self._yaw = math.atan2(body[1, 0], body[0, 0])
@@ -315,8 +302,8 @@ class SpiderCargoComponent(InputComponent):
         if recovered:
             # Keep the actual contacts as anchors and restore the usual footprint
             # during the next transfers, starting with the most displaced foot.
-            nominal_feet = np.array([leg_forward(angles, geometry)
-                                     for angles, geometry in zip(self._nominal, self._geometry)])[:, :2]
+            positions, _ = self._kinematics.evaluate(self._nominal)
+            nominal_feet = positions[:, :2]
             offset = np.linalg.norm(self._home_feet - nominal_feet, axis=1)
             self._step_group = TRIPODS[np.argmax(offset)]
             self._home_feet = nominal_feet
@@ -332,16 +319,18 @@ class SpiderCargoComponent(InputComponent):
         future_body[:2] += velocity * self._step_duration
         local = (landing - future_body) @ body[:3, :3]
         angles = self._angles[index:index + 1].copy()
-        geometry = (self._geometry[index],)
         nominal = self._nominal[index:index + 1]
+        legs = (index,)
         for _ in range(12):
-            if np.linalg.norm(leg_forward(angles[0], geometry[0]) - local) < .035:
+            positions, jacobians = self._kinematics.evaluate(angles, legs)
+            if np.linalg.norm(positions[0] - local) < .035:
                 return True
             angles, _ = hierarchical_leg_step(
-                angles, local[None, :], geometry, nominal, damping=.03, posture_gain=0., max_step=.18,
+                angles, local[None, :], positions, jacobians, nominal, damping=.03, posture_gain=0., max_step=.18,
             )
             angles = np.clip(angles, self._limits[index, :, 0], self._limits[index, :, 1])
-        return np.linalg.norm(leg_forward(angles[0], geometry[0]) - local) < .035
+        positions, _ = self._kinematics.evaluate(angles, legs)
+        return np.linalg.norm(positions[0] - local) < .035
 
     def _plan_ledge_steps(self, body: np.ndarray) -> dict[int, LedgeStep]:
         rotation = rotation_xyz([0., 0., self._yaw])[:2, :2]
@@ -425,8 +414,8 @@ class SpiderCargoComponent(InputComponent):
         local = (targets - desired) @ rotation
         # A swinging foot tracks the world target from the measured trunk pose.
         local[mask] = (targets[mask] - body[:3, 3]) @ body[:3, :3]
-        self._angles, residual = hierarchical_leg_step(
-            self._angles, local, self._geometry, self._nominal, damping=.03,
+        self._angles, residual = self._kinematics.step(
+            self._angles, local, self._nominal, damping=.03,
             posture_gain=.05, max_step=.045,
         )
         self._angles = np.clip(self._angles, self._limits[:, :, 0], self._limits[:, :, 1])

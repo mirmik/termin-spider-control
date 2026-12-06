@@ -12,20 +12,12 @@ from termin.geombase import Vec3
 from termin.inspect import InspectField
 from termin.scene import PythonComponent
 
-from .SpiderBuilder import ROBOT_ENTITY_NAME, SpiderBuilderComponent
-from .spider_ik_math import LegGeometry, hierarchical_leg_step, rotation_xyz
+from .SpiderBuilder import ROBOT_ENTITY_NAME
+from .spider_leg_kinematics import LEG_LABELS, SpiderLegKinematics, robot_parts
+from .spider_ik_math import rotation_xyz
 
 
 log = logging.getLogger(__name__)
-
-LEG_LABELS = (
-    "Front Left",
-    "Front Right",
-    "Middle Left",
-    "Middle Right",
-    "Rear Left",
-    "Rear Right",
-)
 
 
 def _capture_button(component: "SpiderPoseIKComponent") -> None:
@@ -103,7 +95,6 @@ class SpiderPoseIKComponent(PythonComponent):
         self._anchors = np.zeros((6, 3))
         self._coordinates = np.zeros((6, 3))
         self._nominal_coordinates = np.zeros((6, 3))
-        self._geometries: tuple[LegGeometry, ...] = ()
         self._servos: list[tuple[object, object, object]] = []
         self._last_residual_warning_time = -math.inf
 
@@ -115,9 +106,9 @@ class SpiderPoseIKComponent(PythonComponent):
         self._last_residual_warning_time = -math.inf
 
     def update(self, dt: float) -> None:
-        if not self.control_enabled:
+        if not self.control_enabled or dt == 0.0:
             return
-        if not math.isfinite(dt) or dt <= 0.0:
+        if not math.isfinite(dt) or dt < 0.0:
             log.error("SpiderPoseIK received invalid dt=%s", dt)
             self.control_enabled = False
             return
@@ -137,12 +128,7 @@ class SpiderPoseIKComponent(PythonComponent):
         self._solve_once()
 
     def capture_stance(self) -> None:
-        scene = self.entity.scene
-        builder = self.entity.get_python_component("SpiderBuilderComponent")
-        if builder is None or not isinstance(builder, SpiderBuilderComponent):
-            raise RuntimeError("SpiderPoseIKComponent requires SpiderBuilderComponent")
-
-        entities = {entity.name: entity for entity in scene.get_all_entities()}
+        entities = robot_parts(self.entity)
         body = entities.get(ROBOT_ENTITY_NAME)
         if body is None:
             raise RuntimeError("Spider Body was not found")
@@ -155,7 +141,6 @@ class SpiderPoseIKComponent(PythonComponent):
         coordinates = []
         limits = []
         anchors = []
-        geometries = []
         servos = []
         for label in LEG_LABELS:
             coxa = entities[f"{label} Coxa Yaw"]
@@ -176,30 +161,16 @@ class SpiderPoseIKComponent(PythonComponent):
                 joint_limits.append([lower, upper])
                 joint_servos.append(servo)
 
-            origin = np.asarray(
-                coxa.get_tc_component("RotatorComponent").get_field("origin_position"),
-                dtype=float,
-            )
-            side = -1.0 if "Left" in label else 1.0
             coordinates.append(np.radians(joint_coordinates))
             limits.append(joint_limits)
             anchors.append(self._position(foot_contact))
-            geometries.append(
-                LegGeometry(
-                    attachment=origin,
-                    side=side,
-                    coxa_length=float(builder.coxa_length),
-                    femur_length=float(builder.femur_length),
-                    tibia_length=float(builder.tibia_length + builder.foot_radius),
-                )
-            )
             servos.append(tuple(joint_servos))
 
         self._limits = np.radians(limits)
         self._coordinates = np.asarray(coordinates, dtype=float)
         self._nominal_coordinates = self._coordinates.copy()
         self._anchors = np.asarray(anchors, dtype=float)
-        self._geometries = tuple(geometries)
+        self._kinematics = SpiderLegKinematics(body, entities)
         self._servos = servos
         self._control_accumulator = 0.0
         self._elapsed = 0.0
@@ -234,10 +205,9 @@ class SpiderPoseIKComponent(PythonComponent):
             [desired_rotation.T @ (anchor - desired_position) for anchor in self._anchors]
         )
 
-        self._coordinates, self.last_foot_error = hierarchical_leg_step(
+        self._coordinates, self.last_foot_error = self._kinematics.step(
             self._coordinates,
             targets,
-            self._geometries,
             self._nominal_coordinates,
             damping=max(float(self.damping), 1.0e-4),
             posture_gain=0.08,
