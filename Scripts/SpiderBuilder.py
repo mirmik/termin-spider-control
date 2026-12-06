@@ -240,7 +240,7 @@ class SpiderBuilderComponent(PythonComponent):
             [x, y, z],
             [0.0, 0.0, 1.0],
             yaw,
-            [-95.0, 95.0],
+            [-110.0, 110.0],
             80.0,
             LEG_SERVO_GAINS,
         )
@@ -267,7 +267,7 @@ class SpiderBuilderComponent(PythonComponent):
             [side * self.coxa_length * 0.5, 0.0, 0.0],
             [0.0, 1.0, 0.0],
             -hip_pitch * side,
-            [-110.0, 110.0],
+            [-145.0, 145.0],
             80.0,
             LEG_SERVO_GAINS,
         )
@@ -294,7 +294,7 @@ class SpiderBuilderComponent(PythonComponent):
             [0.0, 0.0, -self.femur_length * 0.5],
             [0.0, 1.0, 0.0],
             hip_pitch * side,
-            [-130.0, 0.0] if side < 0 else [0.0, 130.0],
+            [-150.0, 0.0] if side < 0 else [0.0, 150.0],
             80.0,
             LEG_SERVO_GAINS,
         )
@@ -362,7 +362,7 @@ class SpiderBuilderComponent(PythonComponent):
             f"{key}-shoulder",
             [x, y, self.body_height * 0.03],
             [1.0, 0.0, 0.0],
-            -58.0,
+            -70.0,
             [-85.0, 85.0],
             24.0,
         )
@@ -387,7 +387,7 @@ class SpiderBuilderComponent(PythonComponent):
             f"{key}-elbow",
             [0.0, 0.0, -self.arm_length * 0.5],
             [1.0, 0.0, 0.0],
-            72.0,
+            -55.0,
             [-85.0, 85.0],
             24.0,
         )

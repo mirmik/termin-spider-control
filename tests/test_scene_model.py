@@ -67,11 +67,11 @@ class SpiderSceneModelTest(unittest.TestCase):
                         self.assertLessEqual(value, bounds[1])
                         name = entity["name"]
                         if name.endswith("Knee Pitch"):
-                            self.assertEqual(bounds, [-130., 0.] if "Left" in name else [0., 130.])
+                            self.assertEqual(bounds, [-150., 0.] if "Left" in name else [0., 150.])
                         elif name.endswith("Hip Pitch"):
-                            self.assertEqual(bounds, [-110., 110.])
+                            self.assertEqual(bounds, [-145., 145.])
                         elif name.endswith("Coxa Yaw"):
-                            self.assertEqual(bounds, [-95., 95.])
+                            self.assertEqual(bounds, [-110., 110.])
                 self.assertEqual(joints, 22, path.name)
 
     def test_only_support_feet_own_sphere_colliders(self) -> None:
