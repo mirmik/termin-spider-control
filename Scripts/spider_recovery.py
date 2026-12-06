@@ -83,6 +83,8 @@ class SpiderRecovery:
         self._servos = servos
         self._rotators = rotators
         self._nominal = np.array([servo.require_field("target_coordinate") for servo in servos])
+        self._standing_gains = [(servo.require_field("position_gain"), servo.require_field("velocity_gain"))
+                                for servo in servos]
 
     def release_legs(self):
         for servo in self._servos[:18]:
@@ -92,7 +94,8 @@ class SpiderRecovery:
     def start(self, body):
         for servo in self._servos:
             servo.set_field("position_control_enabled", True)
-            servo.set_field("velocity_gain", 10.)
+            servo.set_field("position_gain", 200.)
+            servo.set_field("velocity_gain", 15.)
         from_back = body[2, 2] < -.5
         poses = BACK_ROLL if from_back else RIGHT_ROLL
         self._rise_duration, self._roll_threshold = BACK_RISE if from_back else RIGHT_RISE
@@ -110,6 +113,9 @@ class SpiderRecovery:
         if self._rising:
             self._steady = self._steady + dt if supported else 0.
             if self._steady >= .3 and self._elapsed >= self._duration:
+                for servo, (kp, kd) in zip(self._servos, self._standing_gains):
+                    servo.set_field("position_gain", kp)
+                    servo.set_field("velocity_gain", kd)
                 return "standing"
             if self._elapsed >= self._duration + 1.8:
                 return "failed"

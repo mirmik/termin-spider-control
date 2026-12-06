@@ -17,6 +17,7 @@ log = logging.getLogger(__name__)
 
 ROBOT_ENTITY_NAME = "Spider Body"
 DEG_TO_RAD = "0.017453292519943295"
+LEG_SERVO_GAINS = (720., 32.4)
 
 
 def _rebuild_button(component: "SpiderBuilderComponent") -> None:
@@ -239,8 +240,9 @@ class SpiderBuilderComponent(PythonComponent):
             [x, y, z],
             [0.0, 0.0, 1.0],
             yaw,
-            [-65.0, 65.0],
+            [-95.0, 95.0],
             80.0,
+            LEG_SERVO_GAINS,
         )
         coxa_link = coxa.create_child(name=f"{label} Coxa Link")
         coxa_link.transform.set_local_position(Vec3(side * self.coxa_length * 0.5, 0.0, 0.0))
@@ -265,8 +267,9 @@ class SpiderBuilderComponent(PythonComponent):
             [side * self.coxa_length * 0.5, 0.0, 0.0],
             [0.0, 1.0, 0.0],
             -hip_pitch * side,
-            [-85.0, 85.0],
+            [-110.0, 110.0],
             80.0,
+            LEG_SERVO_GAINS,
         )
         femur = hip.create_child(name=f"{label} Femur")
         femur.transform.set_local_position(Vec3(0.0, 0.0, -self.femur_length * 0.5))
@@ -291,8 +294,9 @@ class SpiderBuilderComponent(PythonComponent):
             [0.0, 0.0, -self.femur_length * 0.5],
             [0.0, 1.0, 0.0],
             hip_pitch * side,
-            [-85.0, 0.0] if side < 0 else [0.0, 85.0],
+            [-130.0, 0.0] if side < 0 else [0.0, 130.0],
             80.0,
+            LEG_SERVO_GAINS,
         )
         tibia = knee.create_child(name=f"{label} Tibia")
         tibia.transform.set_local_position(Vec3(0.0, 0.0, -self.tibia_length * 0.5))
@@ -422,6 +426,7 @@ class SpiderBuilderComponent(PythonComponent):
         coordinate: float,
         limits: list[float],
         effort: float,
+        servo_gains: tuple[float, float] = (120., 18.),
     ):
         joint = parent.create_child(name=name)
         joint.transform.set_local_position(Vec3(*origin))
@@ -464,10 +469,10 @@ class SpiderBuilderComponent(PythonComponent):
                 "integral_control_enabled": False,
                 "target_coordinate": coordinate,
                 "target_velocity": 0.0,
-                "position_gain": 120.0,
+                "position_gain": servo_gains[0],
                 "integral_gain": 0.0,
                 "maximum_integral_effort": 10.0,
-                "velocity_gain": 18.0,
+                "velocity_gain": servo_gains[1],
                 "feed_forward_effort": 0.0,
             },
             f"{key}-servo",
