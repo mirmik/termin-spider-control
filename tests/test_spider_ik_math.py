@@ -76,6 +76,16 @@ class SpiderIkMathTest(unittest.TestCase):
             np.array([[yaw, -55.0 * side, 55.0 * side] for _, _, side, yaw in specs])
         )
 
+    def test_bounded_step_uses_free_joint_at_a_stop(self):
+        angles = np.zeros((1, 3))
+        jacobian = np.array([[[1., 1., 0.], [0., 0., 0.], [0., 0., 1.]]])
+        limits = np.array([[[-1., 0.], [-1., 1.], [-1., 1.]]])
+        result = spider_ik_math.bounded_leg_step(
+            angles, np.array([[.2, 0., 0.]]), np.zeros_like(angles), jacobian, angles, limits,
+            max_step=.3, posture_gain=0.,
+        )
+        np.testing.assert_allclose(result[0], [0., .2, 0.], atol=.001)
+
     def test_initial_feet_are_symmetric(self) -> None:
         feet = np.asarray(
             [leg_forward(q, geometry) for q, geometry in zip(self.coordinates, self.geometries)]

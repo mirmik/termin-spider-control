@@ -38,3 +38,27 @@ def hierarchical_leg_step(
     rhs = residual[..., None] - jacobians @ posture[..., None]
     step = posture + (jt @ np.linalg.solve(regularized, rhs))[..., 0]
     return coordinates + np.clip(step, -max_step, max_step), float(np.max(np.abs(residual)))
+
+
+def bounded_leg_step(angles, targets, positions, jacobians, nominal, limits, *, max_step, posture_gain):
+    """Redistribute Cartesian tracking to the free joints when a joint hits a stop."""
+    error = targets - positions
+    lower = np.maximum(limits[:, :, 0] - angles, -max_step)
+    upper = np.minimum(limits[:, :, 1] - angles, max_step)
+    step = np.zeros_like(angles)
+    free = np.ones_like(angles, dtype=bool)
+    for _ in range(3):
+        active = jacobians * free[:, None, :]
+        jt = active.transpose(0, 2, 1)
+        bias = posture_gain * (nominal - angles) * free
+        rhs = error - (jacobians @ (step + bias)[:, :, None])[:, :, 0]
+        trial = step + bias + (jt @ np.linalg.solve(active @ jt + .03**2 * np.eye(3), rhs[:, :, None]))[:, :, 0]
+        clipped = np.clip(trial, lower, upper)
+        excess = np.abs(trial - clipped)
+        joint = np.argmax(excess, axis=1)
+        rows = np.flatnonzero(excess.max(axis=1) > 1.e-8)
+        if not len(rows):
+            break
+        step[rows, joint[rows]] = clipped[rows, joint[rows]]
+        free[rows, joint[rows]] = False
+    return angles + clipped

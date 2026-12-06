@@ -16,7 +16,8 @@ sys.path.insert(0, str(ROOT))
 
 from Scripts.SpiderCargo import DOCK_Y, LEG_LABELS, MAX_SPEED, RIDGES, course_height, position, wrap
 
-RECOVERY_TILTS = {"right": 90, "left": -90, "belly": 70, "back": 180}
+# At 95 degrees the raised manipulators settle onto the side after a free drop.
+RECOVERY_TILTS = {"right": 95, "left": -95, "belly": 70, "back": 180}
 COURSE_DOCK_Y = -88.
 ROLLER_LANES = ((1., -44.), (-1., -52.))
 PENDULUM_GATES = ((-1., -65.), (1., -76.))
@@ -32,7 +33,8 @@ SERVICE_STEP_SIZE = (3.8, 3.2, .30)
 SERVICE_STEP_CENTER = (-5.7, -7.9, SERVICE_STEP_SIZE[2] / 2)
 CLIMB_CRATE_SIZE = (4.25, 3.6, .50)
 CLIMB_CRATE_CENTER = (-4.8, 1.8, CLIMB_CRATE_SIZE[2] / 2)
-YARD_CHECKS = ("yard", "yard-crates", "yard-step", "yard-climb", "yard-push")
+YARD_CHECKS = ("yard", "yard-crates", "yard-step", "yard-climb", "yard-climb-from-start",
+               "yard-climb-release", "yard-climb-release-from-start", "yard-push")
 STAGING_CRATES = (
     ("Staging crate 1", (4.5, -3.1, .31)),
     ("Staging crate 2", (5.35, -3.55, .31)),
@@ -412,7 +414,6 @@ def prepare_recovery_trial(body, recovery_pose):
         if any(c["type"] == "FEMJointServoComponent" for c in entity["components"]):
             servo = component(entity, "FEMJointServoComponent")
             servo["position_control_enabled"] = False
-            servo["velocity_gain"] = 4.
         for child in entity.get("children", []):
             prepare(child)
 
@@ -432,7 +433,7 @@ def check(package, route, pace, recovery_pose=None):
         generator = next(e for e in package["scene"]["entities"] if e["name"] == "Spider Generator")
         half_yaw = math.radians(175.) / 2
         generator["children"][0]["pose"]["rotation"] = [0., 0., math.sin(half_yaw), math.cos(half_yaw)]
-    if route in ("yard-crates", "yard-step", "yard-climb", "yard-push"):
+    if route in ("yard-crates", "yard-step", "yard-climb", "yard-climb-release", "yard-push"):
         generator = next(entity for entity in package["scene"]["entities"] if entity["name"] == "Spider Generator")
         # Start each comparison at the same distance from the training crate.
         approach = [CLIMB_CRATE_CENTER[0], CLIMB_CRATE_CENTER[1] + CLIMB_CRATE_SIZE[1]/2 + 1.6]
@@ -633,7 +634,7 @@ def check_service_step(runtime, body, world, controller, pace):
                        f"missing descents: {sorted(feet.keys() - reached_apron)}")
 
 
-def check_training_crate(runtime, body, controller, *, climbing):
+def check_training_crate(runtime, body, controller, *, climbing, from_start=False, early_release=False):
     from types import SimpleNamespace
     from termin.base import Action, Key
     from termin.colliders.collider_component import ColliderComponent
@@ -650,18 +651,59 @@ def check_training_crate(runtime, body, controller, *, climbing):
     lid = crate.get_component(ColliderComponent).attached_collider
     contacts = CollisionWorld.from_scene(scene)
     feet = {foot.get_component(ColliderComponent).attached_collider: i for i, foot in enumerate(controller._feet)}
+
+    def lid_contacts():
+        pose = np.asarray(crate.model_matrix()).reshape(4, 4)
+        up = pose[:3, 2] / np.linalg.norm(pose[:3, 2])
+        touching = set()
+        for patch in contacts.detect_contacts():
+            a, b = patch.collider_a, patch.collider_b
+            normal = np.asarray(tuple(patch.normal_world))
+            if a == lid and b in feet and normal @ up > .85:
+                touching.add(feet[b])
+            elif b == lid and a in feet and -normal @ up > .85:
+                touching.add(feet[a])
+        return touching
+
     for _ in range(1200):
         runtime.step(.001)
+    if from_start:
+        # Use the saved player spawn. Turn towards the crate and walk up to its near corner.
+        direction = position(crate)[:2] - position(body)[:2]
+        heading = math.atan2(direction[0], -direction[1])
+        for _ in range(500):
+            error = wrap(heading - controller.heading)
+            if abs(error) <= math.radians(2.55):
+                break
+            key(Key.D if error < 0. else Key.A, Action.PRESS)
+            for _ in range(80):
+                runtime.step(.001)
+        else:
+            raise RuntimeError("Could not turn towards the training crate from spawn")
+        for _ in range(1200):
+            runtime.step(.001)
+        key(Key.W, Action.PRESS)
+        key(Key.W, Action.PRESS)
+        for _ in range(4000):
+            runtime.step(.001)
     initial = position(crate)
     initial_z = position(body)[2]
     if climbing:
         key(Key.C, Action.PRESS)
-    else:
+    if not from_start:
+        if climbing:
+            for _ in range(1000):
+                runtime.step(.001)
+            if controller.status != "Parked":
+                raise RuntimeError("C alone started a gait transfer")
         key(Key.W, Action.PRESS)
         key(Key.W, Action.PRESS)
     seen = set()
     parked_on_lid = False
     released = False
+    crossing_start = None
+    walking_contacts = set()
+    front_plants = set()
     for _ in range(2300):
         for _ in range(40):
             runtime.step(.001)
@@ -675,18 +717,47 @@ def check_training_crate(runtime, body, controller, *, climbing):
         if not climbing:
             continue
         top = position(crate)[2] + CLIMB_CRATE_SIZE[2] / 2
-        first_contact = not seen
-        for patch in contacts.detect_contacts():
-            a, b = patch.collider_a, patch.collider_b
-            if b == lid:
-                a, b = b, a
-            if a == lid and b in feet and any(abs(p.point_on_a_world.z - top) < .02 for p in patch.points):
-                seen.add(feet[b])
-        if first_contact and seen and (len(seen) != 1 or not seen.issubset({0, 1})):
-            raise RuntimeError(f"Expected a single leading foot on the lid first, got {seen}")
+        touching = lid_contacts()
+        seen.update(touching)
+        if early_release:
+            for i in (touching & {0, 1}) - front_plants:
+                if controller._foot_supports[i] != lid:
+                    continue
+                pose = np.asarray(body.model_matrix()).reshape(4, 4)
+                xy = ((position(controller._feet[i]) - pose[:3, 3]) @ pose[:3, :3])[:2]
+                home = controller._home_feet[i]
+                if abs(xy[0]) > abs(home[0]) + controller._tip_radius or xy[1] >= home[1]:
+                    raise RuntimeError(f"Front foot {i} planted outboard or short: {xy.round(2)}, home {home.round(2)}")
+                front_plants.add(i)
+            if not released and touching == {0, 1}:
+                key(Key.C, Action.RELEASE)
+                released = True
+            elif released:
+                pose = np.asarray(crate.model_matrix()).reshape(4, 4)
+                up = pose[:3, 2]
+                soles = np.stack([position(foot) for foot in controller._feet])
+                above_lid = np.all((soles - pose[:3, 3]) @ up >= CLIMB_CRATE_SIZE[2] / 2 - .02)
+                if above_lid and len(touching) >= 3:
+                    # In walking gait each tripod swings in turn. Require real lid
+                    # contact by both tripods while the trunk travels over the lid.
+                    local = (position(body) - pose[:3, 3]) @ pose[:3, :3]
+                    if crossing_start is None:
+                        crossing_start = local
+                    walking_contacts.update(touching)
+                    travel = np.linalg.norm(local[:2] - crossing_start[:2])
+                    if travel >= .25 and walking_contacts == set(feet.values()) and front_plants == {0, 1}:
+                        print(f"Released C on the two front contacts; walked {travel:.2f} m on the lid "
+                              "in tripod gait with contacts from all six feet")
+                        return
+                elif not above_lid:
+                    crossing_start = None
+                    walking_contacts.clear()
+            continue
         if (not parked_on_lid and not released and len(seen) == len(feet)
+                and all(position(foot)[2] >= top - .02 for foot in controller._feet)
                 and position(body)[2] > initial_z + .75 * CLIMB_CRATE_SIZE[2]):
             key(Key.C, Action.RELEASE)
+            key(Key.SPACE, Action.PRESS)
             released = True
         if released and controller.status == "Parked":
             for _ in range(1000):
@@ -694,9 +765,18 @@ def check_training_crate(runtime, body, controller, *, climbing):
             soles = np.array([position(foot)[2] - controller._tip_radius for foot in controller._feet])
             if (np.max(np.abs(soles - top)) > .05 or controller.status != "Parked"
                     or np.asarray(body.model_matrix()).reshape(4, 4)[2, 2] < .95):
-                raise RuntimeError("The spider did not hold its stance after releasing C")
+                raise RuntimeError(f"Stance after releasing C: {controller.status}, soles {soles.round(2)}, lid {top:.2f}")
             rise = position(body)[2] - initial_z
+            if from_start:
+                held = lid_contacts()
+                if held != set(feet.values()):
+                    raise RuntimeError(f"Parked without all six feet in contact with the lid: {held}")
+                print(f"yard-climb-from-start: all six feet contacted the lid, body rose {rise:.2f} m "
+                      "and parked on top")
+                return
             key(Key.C, Action.PRESS)
+            key(Key.W, Action.PRESS)
+            key(Key.W, Action.PRESS)
             parked_on_lid = True
             released = False
         if parked_on_lid:
@@ -704,6 +784,7 @@ def check_training_crate(runtime, body, controller, *, climbing):
             tips = np.stack([position(foot) for foot in controller._feet])
             if np.all(tips[:, 1] < edge) and np.all(abs(tips[:, 2] - controller._tip_radius) < .04):
                 key(Key.C, Action.RELEASE)
+                key(Key.SPACE, Action.PRESS)
                 for _ in range(1800):
                     runtime.step(.001)
                 if controller.status != "Parked" or abs(position(body)[2] - initial_z) > .12:
@@ -712,6 +793,83 @@ def check_training_crate(runtime, body, controller, *, climbing):
                       f"body rose {rise:.2f} m, parked on top and climbed down the far side")
                 return
     raise RuntimeError(f"Training crate check timed out, contacted feet {sorted(seen)}, crate moved {delta:.3f} m")
+
+
+def spider_climb_scene(*, standing=False):
+    """Put the two independent race articulations on the same flat approach."""
+    package = json.loads((ROOT / "Scenes/SpiderRace.scene").read_text())
+    entities = package["scene"]["entities"]
+    keep = {"Spider Generator", "Computer Spider", "FEM Physics World", "Walkable Terrain",
+            "Main Camera", "Directional Key Light", "Target heading"}
+    entities[:] = [e for e in entities if e["name"] in keep]
+    player = next(e for e in entities if e["name"] == "Spider Generator")
+    other = next(e for e in entities if e["name"] == "Computer Spider")
+    player["children"][0]["pose"]["position"][:2] = [0., 0.]
+    body = other["children"][0]
+    body["pose"]["position"][:2] = [0., -3.6]
+    body["pose"]["rotation"] = [0., 0., math.sin(math.pi / 4), math.cos(math.pi / 4)]
+    if not standing:
+        # A prone, passive spider settles freely under gravity on spread legs.
+        other["components"] = [c for c in other["components"] if c["type"] != "SpiderCargoComponent"]
+        body["pose"]["position"][2] = .7
+        pending = [body]
+        while pending:
+            part = pending.pop()
+            pending.extend(part.get("children", ()))
+            for entry in part["components"]:
+                if entry["type"] == "FEMJointServoComponent":
+                    entry["data"].update(position_control_enabled=False, velocity_gain=4.)
+            if part["name"].endswith(("Hip Pitch", "Knee Pitch")):
+                angle = 0.
+                if part["name"].endswith("Hip Pitch"):
+                    angle = -80. if "Right" in part["name"] else 80.
+                component(part, "RotatorComponent")["coordinate"][0] = angle
+                half = math.radians(angle) / 2
+                part["pose"]["rotation"] = [0., math.sin(half), 0., math.cos(half)]
+    return package
+
+
+def check_spider_climb(runtime, controller):
+    from types import SimpleNamespace
+    from termin.base import Action, Key
+    from termin.colliders.collider_component import ColliderComponent
+    from termin.collision import CollisionWorld
+    from Scripts.spider_leg_kinematics import robot_parts
+
+    parts = robot_parts(runtime.scene.find_entity_by_name("Computer Spider"))
+    other = {cc.attached_collider: name for name, part in parts.items()
+             if (cc := part.get_component(ColliderComponent)) is not None}
+    tips = {foot.get_component(ColliderComponent).attached_collider for foot in controller._feet}
+    collision = CollisionWorld.from_scene(runtime.scene)
+    for _ in range(6000):
+        runtime.step(.001)
+    initial_z = position(controller._body)[2]
+    for key in (Key.C, Key.W, Key.W):
+        controller.on_key(SimpleNamespace(key=key.value, action=Action.PRESS.value, handled=False))
+    seen = set()
+    peak = initial_z
+    for _ in range(5000):
+        for _ in range(40):
+            runtime.step(.001)
+        for patch in collision.detect_contacts():
+            a, b = patch.collider_a, patch.collider_b
+            if a in tips and b in other and patch.normal_world.z < -.35:
+                seen.add(other[b])
+            if b in tips and a in other and patch.normal_world.z > .35:
+                seen.add(other[a])
+        p = position(controller._body)
+        peak = max(peak, p[2])
+        dy = position(parts["Spider Body"])[1] - p[1]
+        if dy > 2.5 and controller.status == "Walking":
+            if "Spider Body" not in seen or len(seen) < 3 or peak - initial_z < .2:
+                raise RuntimeError(f"Passed without climbing the second spider: {sorted(seen)}")
+            print(f"Crossed a free spider on course, contacted {len(seen)} parts including its body; "
+                  f"trunk rose {peak - initial_z:.2f} m")
+            return
+        if controller.status in ("Down", "IK stalled", "Touchdown stalled", "Physics unavailable"):
+            break
+    raise RuntimeError(f"Spider crossing: {controller.status}, progress relative to second body {dy:.2f} m, "
+                       f"trunk rise {peak - initial_z:.2f} m, contacts {sorted(seen)}")
 
 
 def check_runtime(runtime, route, pace, recovery_pose):
@@ -725,6 +883,8 @@ def check_runtime(runtime, route, pace, recovery_pose):
         raise RuntimeError("The MuJoCo physics world did not initialize. Check the project module and SDK compatibility.")
     if controller is None:
         raise RuntimeError("Cargo controller failed to load")
+    if route.startswith("spider-climb"):
+        return check_spider_climb(runtime, controller)
     if route == "recovery":
         return check_recovery(runtime, recovery_pose, body, world, controller)
     if route == "steering":
@@ -737,6 +897,11 @@ def check_runtime(runtime, route, pace, recovery_pose):
             raise RuntimeError(f"Pendulum did not knock the spider off the bridge: {x:.2f}, {y:.2f}, {z:.2f}")
         print(f"course-impact: body at x={x:.2f}, z={z:.2f} after 2.5 s")
         return
+    if route in ("yard-climb-from-start", "yard-climb-release-from-start"):
+        return check_training_crate(runtime, body, controller, climbing=True, from_start=True,
+                                    early_release=route == "yard-climb-release-from-start")
+    if route == "yard-climb-release":
+        return check_training_crate(runtime, body, controller, climbing=True, early_release=True)
     if route in ("yard-climb", "yard-push"):
         return check_training_crate(runtime, body, controller, climbing=route == "yard-climb")
     if route == "yard-crates":
@@ -829,7 +994,7 @@ def check_runtime(runtime, route, pace, recovery_pose):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--check", choices=("direct", "bypass", "recovery", "course", "course-impact", "steering", *YARD_CHECKS))
+    parser.add_argument("--check", choices=("direct", "bypass", "recovery", "course", "course-impact", "steering", "spider-climb", "spider-climb-standing", *YARD_CHECKS))
     parser.add_argument("--pace", type=float, help="Target speed in m/s for a route check")
     scene_kind = parser.add_mutually_exclusive_group()
     scene_kind.add_argument("--side-trial", action="store_true")
@@ -849,6 +1014,10 @@ def main():
                            check=True)
     elif args.check == "recovery":
         check(cargo_scene(args.recovery_pose), args.check, 0., args.recovery_pose)
+    elif args.check in ("spider-climb", "spider-climb-standing"):
+        check(spider_climb_scene(standing=args.check.endswith("-standing")), args.check, 0.)
+    elif args.check in ("yard-climb-from-start", "yard-climb-release-from-start"):
+        check(json.loads((ROOT / "Scenes/CargoYard.scene").read_text()), args.check, 0.)
     elif args.check:
         default_pace = {"course": .45, "yard": .35, "yard-crates": .30, "yard-step": .35}.get(args.check, .20)
         check(cargo_scene(yard=args.check in YARD_CHECKS, course=args.check in ("course", "course-impact", "steering")), args.check,

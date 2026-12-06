@@ -54,7 +54,41 @@ class SpiderGaitTest(unittest.TestCase):
         self.assertGreater(step.landing[1], .1)
         self.assertGreater(step.apex - TIP_RADIUS, .40)
         self.assertAlmostEqual(step.landing[2], .30 + TIP_RADIUS)
-        self.assertAlmostEqual(step.trunk_level(spider_gait.LIFT_END, 0., .15), .30)
+        self.assertAlmostEqual(step.trunk_level(.5, 0., .15), .15)
+        self.assertAlmostEqual(step.trunk_level(1., 1., .15), .30)
+
+    def test_raised_landing_only_selects_a_reachable_point_above_the_floor(self):
+        start = np.array([0., 0., TIP_RADIUS])
+        ideal = np.array([.30, 0.])
+        axes = (np.array([1., 0.]), np.array([0., 1.]))
+
+        def height(x, y):
+            return .5 if x > .40 and y > .1 else 0.
+
+        point = spider_gait.raised_landing(start, ideal, *axes, TIP_RADIUS, height, lambda p: p[1] < .3)
+        self.assertAlmostEqual(point[2], .5 + TIP_RADIUS)
+        self.assertGreater(point[1], .1)
+        self.assertLess(point[1], .3)
+        self.assertIsNone(spider_gait.raised_landing(start, ideal, *axes, TIP_RADIUS, height, lambda _: False))
+        self.assertIsNone(spider_gait.raised_landing(start, ideal, *axes, TIP_RADIUS, lambda x, y: 0., lambda _: True))
+
+    def test_high_front_target_is_further_forward_and_closer_to_the_midline(self):
+        forward = np.array([.6, -.8])
+        for side in (-1., 1.):
+            inward = side * np.array([.8, .6])
+            ideal = -inward + .4 * forward
+            start = np.r_[ideal - .2 * forward, TIP_RADIUS]
+
+            def landing(height, high_step=None, reachable=lambda p: True):
+                return spider_gait.raised_landing(start, ideal, forward, inward, TIP_RADIUS,
+                                                  lambda x, y: height, reachable, high_step=high_step)
+
+            p1 = landing(.5)
+            p2 = landing(.5, .15)
+            self.assertGreater((p2 - p1)[:2] @ inward, 0.)
+            self.assertGreater((p2 - p1)[:2] @ forward, 0.)
+            np.testing.assert_allclose(landing(.10, .15), landing(.10))
+            np.testing.assert_allclose(landing(.5, .15, lambda p: (p[:2] - ideal) @ forward < .1), p1)
 
     def test_trunk_stays_above_a_high_ledge_until_lowering(self):
         step = spider_gait.LedgeStep(np.array([.4, 0., TIP_RADIUS]), .30, 0., .39)
@@ -81,3 +115,26 @@ class SpiderGaitTest(unittest.TestCase):
             np.array([0., 0., TIP_RADIUS]), np.array([.5, 0.]), TIP_RADIUS, .15,
             lambda x, _y: .25 * x, lambda _: True,
         ))
+
+    def test_drop_beyond_requested_foothold_keeps_tip_on_the_lid(self):
+        def surface(x, _y):
+            return .55 if x < .20 else 0.
+
+        start = np.array([0., 0., .55 + TIP_RADIUS])
+        step = spider_gait.plan_ledge_step(
+            start, np.array([.15, 0.]), TIP_RADIUS, .15, surface, lambda _: True,
+        )
+        self.assertIsNotNone(step)
+        self.assertEqual(step.landing_ground, .55)
+        self.assertLess(step.landing[0] + TIP_RADIUS, .20)
+
+    def test_front_foot_waits_when_only_an_outboard_high_point_is_reachable(self):
+        def surface(x, y):
+            return .55 if abs(x) < .15 and y > .48 else 0.
+
+        point = spider_gait.raised_landing(
+            np.array([0., 0., TIP_RADIUS]), np.array([0., .20]),
+            np.array([0., 1.]), np.array([1., 0.]), TIP_RADIUS,
+            surface, lambda _: True, high_step=.15,
+        )
+        self.assertIsNone(point)

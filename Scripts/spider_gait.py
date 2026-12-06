@@ -40,10 +40,48 @@ class LedgeStep:
     def trunk_level(self, progress: float, blend: float, high_step: float) -> float:
         rise = self.landing_ground - self.start_ground
         if rise > high_step:
-            blend = min(1., progress / LIFT_END)
+            blend = progress**2 * (3. - 2. * progress)
         elif rise < -high_step:
             blend = max(0., (progress - TRANSFER_END) / (1. - TRANSFER_END))
         return self.start_ground + blend * rise
+
+
+def raised_landing(start, ideal, forward, inward, tip_radius, ground_height, can_land, *, high_step=None):
+    """Choose a supported, reachable point near the nominal footprint."""
+    floor = min(start[2] - tip_radius, ground_height(*ideal))
+
+    def candidate(advance, inset, min_z, ceiling=math.inf):
+        xy = ideal + advance * forward + inset * inward
+        z = ground_height(*xy)
+        if z < min_z or z >= ceiling:
+            return None
+        # Allow for tracking error and slip as the tip loads the upper surface.
+        rim = (xy + (tip_radius + LIP_CLEARANCE) * axis for axis in (forward, -forward, inward, -inward))
+        if any(abs(ground_height(*p) - z) > LEDGE_HEIGHT for p in rim):
+            return None
+        point = np.array([*xy, z + tip_radius])
+        return point if can_land(point) else None
+
+    fallback_ceiling = math.inf
+    if high_step is not None:
+        # Sweep forward along the innermost lane before trying a wider foothold.
+        min_z = start[2] - tip_radius + high_step
+        for inset in (.48, .36, .24, .18):
+            for advance in (.40, .60, .80, .20):
+                point = candidate(advance, inset, min_z)
+                if point is not None:
+                    return point
+        # A distant lid may only be reachable beside the body. Advancing on the
+        # current surface gives the next front foot a closer starting point.
+        if ground_height(*ideal) < min_z:
+            fallback_ceiling = min_z
+
+    for advance in (0., .20, -.20, .40, -.40):
+        for inset in (.24, 0., -.24, .48, -.48):
+            point = candidate(advance, inset, floor + LEDGE_HEIGHT, fallback_ceiling)
+            if point is not None:
+                return point
+    return None
 
 
 def plan_ledge_step(
@@ -53,7 +91,6 @@ def plan_ledge_step(
     lift: float,
     ground_height: Callable[[float, float], float],
     can_land: Callable[[np.ndarray], bool],
-    *, climbing: bool = False,
 ) -> LedgeStep | None:
     """Return a fixed trajectory for a ledge, or keep the normal gait on a continuous surface."""
     travel = ideal - start[:2]
@@ -67,7 +104,7 @@ def plan_ledge_step(
     heights = np.array([ground_height(*(start[:2] + direction * offset)) for offset in samples])
     jumps = np.abs(np.diff(heights))
     ledges = np.flatnonzero(jumps > LEDGE_HEIGHT)
-    clearance = margin + (.25 if climbing else .5) * jumps
+    clearance = margin + .5 * jumps
     ledges = ledges[samples[ledges] <= distance + clearance[ledges]]
     if not ledges.size:
         return None
@@ -77,22 +114,21 @@ def plan_ledge_step(
     far = samples[ledges[-1] + 1] + clearance[ledges[-1]]
     near = samples[ledges[0]] - clearance[ledges[0]]
     lateral = np.array([-direction[1], direction[0]])
-    offsets = [max(distance, far), far]
-    if climbing:
-        offsets.extend((far + .12, far + .24))
-    offsets.append(near)
-    spreads = (0., .12, -.12, .24, -.24)
-    if climbing:
-        spreads += (.38, -.38, .52, -.52)
+    first = ledges[0]
+    keep_level = (heights[first] > heights[first + 1]
+                  and abs(ground_height(*ideal) - heights[0]) < LEDGE_HEIGHT)
+    # The lookahead can see a drop beyond a requested foothold on the lid.
+    # Keep that step on the upper surface until the footprint crosses the lip.
+    offsets = (distance, min(distance, near), 0.) if keep_level else (max(distance, far), far, near)
     for offset in dict.fromkeys(offsets):
-        if offset < margin:
+        if offset < (0. if keep_level else margin):
             continue
         center = start[:2] + direction * offset
         center_level = ground_height(*center)
-        for spread in spreads:
+        for spread in (0., .12, -.12, .24, -.24):
             xy = center + spread * lateral
             level = ground_height(*xy) if spread else center_level
-            if abs(level - center_level) > LEDGE_HEIGHT:
+            if abs(level - center_level) > LEDGE_HEIGHT or (keep_level and abs(level - heights[0]) > LEDGE_HEIGHT):
                 continue
             rim = (xy + tip_radius * axis for axis in (direction, -direction, lateral, -lateral))
             if any(abs(ground_height(*point) - level) > LEDGE_HEIGHT for point in rim):
@@ -108,11 +144,4 @@ def plan_ledge_step(
             apex = max(start[2], top + tip_radius) + min(lift, LIP_CLEARANCE)
             return LedgeStep(landing, heights[0], level, apex)
 
-    if climbing:
-        # A previous long step can put the foot ahead of its next nominal
-        # footprint. Keep its usable perch until the trunk catches up.
-        level = ground_height(*start[:2])
-        landing = np.array([*start[:2], level + tip_radius])
-        if abs(start[2] - landing[2]) < .045 and can_land(landing):
-            return LedgeStep(landing, level, level, landing[2] + LIP_CLEARANCE)
     raise NoReachableLanding(f"no safe reachable landing past {start[:2].round(3)} toward {ideal.round(3)}")
